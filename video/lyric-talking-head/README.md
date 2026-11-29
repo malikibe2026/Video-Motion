@@ -55,3 +55,20 @@ ffmpeg -i master.mp4 -c:v libx264 -b:v 1200k -pass 2 -c:a aac -b:a 128k \
 
 `ffmpeg`, `numpy`, `opencv-python-headless` (5.x, untuk `FaceDetectorYN`),
 `Pillow` dengan sokongan raqm (untuk teks Arab), dan `faster-whisper`.
+
+## Muzik latar karaoke yang ikut penyanyi
+
+Kalau penyanyi menyanyi tanpa muzik (tempo bebas), regangkan muzik karaoke
+supaya setiap baris bermula serentak dengan nyanyian. Suara tidak diubah,
+jadi penyegerakan bibir dalam video kekal tepat:
+
+```bash
+python3 align_backing.py anchors.json karaoke.mp3 backing.wav --pitch -3.8 --duration 115.6
+```
+
+`anchors.json` memadankan masa mula setiap baris dalam video (`v`) dengan
+masa mula baris yang sama dalam karaoke (`k`). Masa karaoke boleh didapati
+dengan menjalankan `transcribe.py` pada lagu karaoke (jika ada vokal latar)
+dan grid rentak (`librosa.beat.beat_track`). Nilai `--pitch` ialah anggaran
+beza nada dalam semiton. Penyanyi tanpa iringan biasanya lari nada, jadi
+semak dengan telinga.
