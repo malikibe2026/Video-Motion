@@ -1,0 +1,481 @@
+{
+ "source": "input/source.mp4",
+ "faces": "input/faces.json",
+ "duration": 115.6,
+ "fonts": {
+  "playfair": "fonts/Playfair.ttf",
+  "playfair_i": "fonts/PlayfairItalic.ttf",
+  "cinzel": "fonts/Cinzel.ttf",
+  "poppins_b": "fonts/Poppins-Bold.ttf",
+  "poppins_xb": "fonts/Poppins-ExtraBold.ttf",
+  "poppins_m": "fonts/Poppins-Medium.ttf",
+  "script": "fonts/GreatVibes-Regular.ttf",
+  "amiri": "fonts/Amiri-Regular.ttf"
+ },
+ "title": {
+  "text": "Tajuk Lagu",
+  "font": "playfair_i",
+  "var": "Bold",
+  "size": 66,
+  "y": 140,
+  "grad": [
+   "#FFF4D2",
+   "#E2AE4C"
+  ],
+  "glow": "#FFB547"
+ },
+ "subtitle": {
+  "text": "dinyanyikan untuk seseorang",
+  "font": "poppins_m",
+  "size": 28,
+  "y": 212,
+  "fill": "#F6E9D2"
+ },
+ "signature": {
+  "text": "Nama & Nama",
+  "font": "script",
+  "size": 74,
+  "y": 1665,
+  "grad": [
+   "#FFF4D2",
+   "#E2AE4C"
+  ],
+  "glow": "#FFB547"
+ },
+ "credit": {
+  "text": "Lagu asal: Tajuk — Artis",
+  "font": "poppins_m",
+  "size": 26,
+  "y": 1750
+ },
+ "lyrics": {
+  "file": "input/lyrics.json",
+  "font": "poppins_xb",
+  "size": 60,
+  "max_width": 860,
+  "y": 1392,
+  "preview_font": "poppins_m",
+  "preview_size": 34,
+  "preview_y": 1530,
+  "hi_grad": [
+   "#FFF1B8",
+   "#FFB938"
+  ],
+  "glow": "#FF9F1C"
+ },
+ "shots": [
+  {
+   "t": 0,
+   "mode": "both",
+   "z": 1.0
+  },
+  {
+   "t": 1.75,
+   "mode": "right",
+   "z": 1.18
+  },
+  {
+   "t": 4.3,
+   "mode": "right",
+   "z": 1.3
+  },
+  {
+   "t": 7.76,
+   "mode": "both",
+   "z": 1.05
+  },
+  {
+   "t": 13.56,
+   "mode": "both",
+   "z": 1.0
+  },
+  {
+   "t": 19.8,
+   "mode": "left",
+   "z": 1.3
+  },
+  {
+   "t": 26.7,
+   "mode": "both",
+   "z": 1.08
+  },
+  {
+   "t": 33.0,
+   "mode": "right",
+   "z": 1.22
+  },
+  {
+   "t": 40.3,
+   "mode": "left",
+   "z": 1.3
+  },
+  {
+   "t": 45.7,
+   "mode": "both",
+   "z": 1.0
+  },
+  {
+   "t": 53.1,
+   "mode": "both",
+   "z": 1.1
+  },
+  {
+   "t": 58.9,
+   "mode": "left",
+   "z": 1.35
+  },
+  {
+   "t": 66.0,
+   "mode": "both",
+   "z": 1.05
+  },
+  {
+   "t": 72.5,
+   "mode": "right",
+   "z": 1.25
+  },
+  {
+   "t": 78.4,
+   "mode": "both",
+   "z": 1.0
+  },
+  {
+   "t": 85.6,
+   "mode": "both",
+   "z": 1.12,
+   "dy": -70
+  },
+  {
+   "t": 92.0,
+   "mode": "right",
+   "z": 1.2
+  },
+  {
+   "t": 98.5,
+   "mode": "both",
+   "z": 1.0
+  },
+  {
+   "t": 103.8,
+   "mode": "left",
+   "z": 1.15
+  },
+  {
+   "t": 107.9,
+   "mode": "both",
+   "z": 1.0
+  }
+ ],
+ "bumps": [
+  4.32,
+  16.84,
+  21.5,
+  24.56,
+  49.72,
+  56.02,
+  69.54,
+  88.02,
+  94.34,
+  108.0
+ ],
+ "keywords": [
+  {
+   "t": 4.32,
+   "text": "KATA",
+   "font": "cinzel",
+   "var": "Bold",
+   "size": 118,
+   "y": 170,
+   "dur": 2.4
+  },
+  {
+   "t": 16.84,
+   "text": "الله",
+   "font": "amiri",
+   "size": 210,
+   "y": 175,
+   "dur": 3.0
+  },
+  {
+   "t": 21.5,
+   "text": "KUNCI",
+   "font": "cinzel",
+   "var": "Bold",
+   "size": 100,
+   "y": 170,
+   "dur": 2.2
+  },
+  {
+   "t": 24.56,
+   "text": "DUA",
+   "font": "cinzel",
+   "var": "Bold",
+   "size": 100,
+   "y": 170,
+   "dur": 2.0
+  },
+  {
+   "t": 49.72,
+   "text": "TIGA",
+   "font": "cinzel",
+   "var": "Bold",
+   "size": 104,
+   "y": 170,
+   "dur": 2.4
+  },
+  {
+   "t": 56.02,
+   "text": "POTONG",
+   "font": "cinzel",
+   "var": "Bold",
+   "size": 104,
+   "y": 170,
+   "dur": 2.6,
+   "strike": true
+  },
+  {
+   "t": 69.54,
+   "text": "POTONG",
+   "font": "cinzel",
+   "var": "Bold",
+   "size": 96,
+   "y": 170,
+   "dur": 2.4,
+   "strike": true
+  },
+  {
+   "t": 88.02,
+   "text": "EMPAT",
+   "font": "cinzel",
+   "var": "Bold",
+   "size": 112,
+   "y": 170,
+   "dur": 2.2
+  },
+  {
+   "t": 94.34,
+   "text": "API",
+   "font": "cinzel",
+   "var": "Bold",
+   "size": 104,
+   "y": 170,
+   "dur": 2.6,
+   "grad": [
+    "#FFE9A8",
+    "#FF6A1F"
+   ],
+   "glow": "#FF4D00"
+  },
+  {
+   "t": 108.0,
+   "text": "الله",
+   "font": "amiri",
+   "size": 230,
+   "y": 180,
+   "dur": 3.0
+  }
+ ],
+ "effects": [
+  {
+   "type": "pearls",
+   "t0": 0,
+   "t1": 9.0,
+   "amount": 1.0
+  },
+  {
+   "type": "pearls",
+   "t0": 103.8,
+   "t1": 116,
+   "amount": 1.0
+  },
+  {
+   "type": "hearts",
+   "t0": 7.8,
+   "t1": 13.6,
+   "at": "right"
+  },
+  {
+   "type": "rays",
+   "t0": 15.6,
+   "t1": 20.6,
+   "amount": 0.9
+  },
+  {
+   "type": "rays",
+   "t0": 47.8,
+   "t1": 52.6,
+   "amount": 0.7
+  },
+  {
+   "type": "rays",
+   "t0": 106.5,
+   "t1": 112.0,
+   "amount": 1.0
+  },
+  {
+   "type": "grade",
+   "t0": 26.7,
+   "t1": 40.0,
+   "sat": -0.15,
+   "warm": -0.25
+  },
+  {
+   "type": "grade",
+   "t0": 72.5,
+   "t1": 78.3,
+   "warm": -0.7,
+   "fi": 0.6
+  },
+  {
+   "type": "grade",
+   "t0": 92.0,
+   "t1": 98.4,
+   "warm": 0.9,
+   "sat": 0.1,
+   "fi": 0.5
+  },
+  {
+   "type": "grade",
+   "t0": 98.5,
+   "t1": 103.7,
+   "sat": -0.22
+  },
+  {
+   "type": "mountain",
+   "t0": 85.6,
+   "t1": 91.8,
+   "y": 860,
+   "points": [
+    [
+     0,
+     185
+    ],
+    [
+     120,
+     130
+    ],
+    [
+     210,
+     152
+    ],
+    [
+     360,
+     58
+    ],
+    [
+     470,
+     113
+    ],
+    [
+     560,
+     86
+    ],
+    [
+     700,
+     146
+    ],
+    [
+     820,
+     80
+    ],
+    [
+     940,
+     135
+    ],
+    [
+     1080,
+     108
+    ]
+   ]
+  },
+  {
+   "type": "waves",
+   "t0": 72.5,
+   "t1": 78.3,
+   "y": 790
+  },
+  {
+   "type": "embers",
+   "t0": 92.0,
+   "t1": 98.4,
+   "fi": 0.5,
+   "fo": 0.8
+  }
+ ],
+ "bursts": [
+  {
+   "t": 4.32,
+   "at": "right",
+   "count": 44
+  },
+  {
+   "t": 16.84,
+   "at": "center",
+   "count": 30,
+   "power": 0.9
+  },
+  {
+   "t": 49.72,
+   "at": "center",
+   "count": 26,
+   "power": 0.8
+  },
+  {
+   "t": 108.0,
+   "at": "center",
+   "count": 64,
+   "power": 1.3
+  },
+  {
+   "t": 111.4,
+   "at": [
+    540,
+    900
+   ],
+   "count": 40,
+   "power": 1.1
+  }
+ ],
+ "flashes": [
+  53.1,
+  78.4
+ ],
+ "leaks": [
+  26.4,
+  65.8,
+  98.3
+ ],
+ "outro": {
+  "t": 111.0,
+  "items": [
+   {
+    "t": 111.3,
+    "text": "Ayat penutup\nbaris kedua",
+    "font": "playfair_i",
+    "var": "SemiBold",
+    "size": 58,
+    "y": 860,
+    "grad": [
+     "#FFF6DC",
+     "#E9B95A"
+    ],
+    "glow": "#FFB547",
+    "spacing": 10
+   },
+   {
+    "t": 112.1,
+    "text": "— Nama",
+    "font": "script",
+    "size": 80,
+    "y": 1020,
+    "grad": [
+     "#FFF6DC",
+     "#E9B95A"
+    ],
+    "glow": "#FFB547"
+   }
+  ]
+ },
+ "audio_filter": "highpass=f=70,acompressor=threshold=-21dB:ratio=2.5:attack=15:release=250:makeup=2,aecho=0.8:0.5:55|85:0.10|0.06,loudnorm=I=-14:TP=-1.5:LRA=11,afade=t=in:d=0.25,afade=t=out:st=114.6:d=1.0",
+ "_note": "Track \"left\" = wajah paling kiri, \"right\" = wajah paling kanan dalam rakaman sumber."
+}
