@@ -1,0 +1,40 @@
+<template>
+  <style>
+#root{position:absolute;inset:0;overflow:hidden;background:#0b0a09;font-family:'Oswald',sans-serif;color:#fff}
+#s5-bg{position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover}
+.s5-win{position:absolute;left:0;top:0;width:1080px;height:1180px;overflow:hidden;-webkit-mask-image:linear-gradient(to bottom,#000 0,#000 700px,transparent 1180px);mask-image:linear-gradient(to bottom,#000 0,#000 700px,transparent 1180px)}
+.s5-win img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover}
+.s5-fade{position:absolute;left:0;top:560px;width:1080px;height:1360px;
+  background:linear-gradient(to bottom,rgba(8,7,6,0) 0%,rgba(8,7,6,.62) 30%,rgba(8,7,6,.72) 60%,rgba(8,7,6,.6) 100%)}
+.s5-ln{position:absolute;left:124px;width:650px;height:72px;font-weight:600;font-size:62px;line-height:72px;white-space:nowrap;
+  text-shadow:0 3px 14px rgba(0,0,0,.55)}
+.s5-ln > span{display:inline-block}
+.s5-ln .hl,.s5-hook .hl{color:#FFD21F}
+.s5-chip{position:absolute;left:124px;top:916px;height:56px}
+.s5-chip > span{display:inline-block;transform-origin:0 50%;font-weight:700;font-size:38px;line-height:56px;letter-spacing:.08em;
+  padding:0 18px;background:#FFD21F;color:#141210}
+.s5-chip.w > span{background:#fff}
+
+.s5-full{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden}
+.s5-full img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover}
+.s5-top{position:absolute;left:0;top:0;width:1080px;height:900px;
+  background:linear-gradient(to bottom,rgba(8,7,6,.88) 0%,rgba(8,7,6,.7) 55%,rgba(8,7,6,0) 100%)}
+  </style>
+  <div data-hf-id="hf-ejdb" id="root" data-composition-id="s5" data-width="1080" data-height="1920">
+    <img data-hf-id="hf-xmfv" id="s5-bg" src="assets/img/s5-bg.jpg" alt="">
+    <div data-hf-id="hf-0o1e" class="s5-full"><img data-color-grading="{&quot;preset&quot;:&quot;muted-editorial&quot;,&quot;intensity&quot;:0.45,&quot;adjust&quot;:{&quot;exposure&quot;:-0.02,&quot;contrast&quot;:0.08,&quot;highlights&quot;:-0.08,&quot;shadows&quot;:0.06,&quot;whites&quot;:0,&quot;blacks&quot;:-0.05,&quot;temperature&quot;:-0.03,&quot;tint&quot;:0,&quot;vibrance&quot;:0,&quot;saturation&quot;:-0.12},&quot;details&quot;:{&quot;vignette&quot;:0.28,&quot;vignetteMidpoint&quot;:0.5,&quot;vignetteRoundness&quot;:0,&quot;vignetteFeather&quot;:0.65,&quot;grain&quot;:0.1,&quot;grainSize&quot;:0.25,&quot;grainRoughness&quot;:0.5},&quot;effects&quot;:{&quot;blur&quot;:0,&quot;pixelate&quot;:0,&quot;chromaBleed&quot;:0,&quot;tapeDamage&quot;:0,&quot;tapeTracking&quot;:0,&quot;tapeNoise&quot;:1,&quot;tapeSpeed&quot;:0.5,&quot;filmArtifacts&quot;:0,&quot;halftone&quot;:0,&quot;halftoneSize&quot;:0,&quot;twoInkPrint&quot;:0,&quot;twoInkPrintSize&quot;:0,&quot;ascii&quot;:0,&quot;asciiSize&quot;:0.06578947368421052,&quot;asciiInvert&quot;:0,&quot;asciiStyle&quot;:0,&quot;asciiColor&quot;:1,&quot;asciiRotation&quot;:0,&quot;dither&quot;:0,&quot;ditherSize&quot;:0,&quot;bloom&quot;:0,&quot;bloomRadius&quot;:8,&quot;monoScreen&quot;:0,&quot;monoScreenSize&quot;:0,&quot;monoScreenAngle&quot;:0,&quot;monoScreenSpread&quot;:0,&quot;monoScreenShape&quot;:0,&quot;monoScreenInvert&quot;:0,&quot;scanlines&quot;:0,&quot;scanlineCount&quot;:0,&quot;scanlineSoftness&quot;:0,&quot;chromaticAberration&quot;:0,&quot;chromaticAngle&quot;:0,&quot;crtCurvature&quot;:0,&quot;digitalGlitch&quot;:0,&quot;digitalGlitchColorSplit&quot;:0,&quot;digitalGlitchLineTear&quot;:0,&quot;digitalGlitchPixelate&quot;:0,&quot;digitalGlitchBlockAmount&quot;:0,&quot;digitalGlitchBlockDisplacement&quot;:0,&quot;digitalGlitchBlockOpacity&quot;:0,&quot;digitalGlitchSpeed&quot;:0,&quot;engraving&quot;:0,&quot;engravingSpacing&quot;:0.4117647058823529,&quot;engravingMinThickness&quot;:0.2,&quot;engravingMaxThickness&quot;:0.4571428571428572,&quot;engravingAngle&quot;:0.25,&quot;engravingContrast&quot;:0.4666666666666667,&quot;engravingSharpness&quot;:0.59,&quot;engravingWave&quot;:0.2,&quot;engravingWaveFrequency&quot;:0.2222222222222222,&quot;crosshatch&quot;:0,&quot;crosshatchSpacing&quot;:0.28,&quot;crosshatchThickness&quot;:0.25,&quot;crosshatchAngle&quot;:0.25,&quot;crosshatchContrast&quot;:0.3333333333333333,&quot;crosshatchEdges&quot;:0.5,&quot;crosshatchLineWeight&quot;:0,&quot;crosshatchWave&quot;:0.33,&quot;crosshatchWaveFrequency&quot;:0.2222222222222222,&quot;kuwahara&quot;:0,&quot;kuwaharaRadius&quot;:0.14285714285714285,&quot;kuwaharaSharpness&quot;:0.3125,&quot;kuwaharaSaturation&quot;:0.5},&quot;lut&quot;:null,&quot;colorSpace&quot;:&quot;rec709&quot;}" data-hf-id="hf-mr1r" id="s5-photo" src="assets/img/s5.jpg" alt="" style="object-position:72% 50%"></div>
+    <div data-hf-id="hf-jyti" class="s5-top"></div>
+    <div data-hf-id="hf-glpw" id="s5-r0" class="clip s5-ln" data-start="0.15" data-duration="4.25" style="top:300px;font-size:62px;line-height:72px;height:72px"><span data-hf-id="hf-vb8v">Pakaian masih tersusun</span></div>
+    <div data-hf-id="hf-rgte" id="s5-r1" class="clip s5-ln" data-start="0.29" data-duration="4.11" style="top:372px;font-size:62px;line-height:72px;height:72px"><span data-hf-id="hf-7sti">di almari, kasut masih</span></div>
+    <div data-hf-id="hf-6oqc" id="s5-r2" class="clip s5-ln" data-start="0.43" data-duration="3.97" style="top:444px;font-size:62px;line-height:72px;height:72px"><span data-hf-id="hf-6ga0">berada di tempatnya,</span></div>
+  </div>
+  <script>
+  const tl = gsap.timeline({ paused: true });
+  tl.set("#s5-photo",{transformOrigin:"65% 88%"},0);
+  tl.fromTo("#s5-photo",{scale:1.0},{scale:1.07,duration:4.4,ease:"none"},0);
+  tl.fromTo("#s5-r0 > span",{clipPath:"inset(-20% 100% -20% 0)"},{clipPath:"inset(-20% 0% -20% 0)",duration:0.55,ease:"power3.out"},0.15);
+  tl.fromTo("#s5-r1 > span",{clipPath:"inset(-20% 100% -20% 0)"},{clipPath:"inset(-20% 0% -20% 0)",duration:0.55,ease:"power3.out"},0.29);
+  tl.fromTo("#s5-r2 > span",{clipPath:"inset(-20% 100% -20% 0)"},{clipPath:"inset(-20% 0% -20% 0)",duration:0.55,ease:"power3.out"},0.43);
+  window.__timelines["s5"] = tl;
+  </script>
+</template>

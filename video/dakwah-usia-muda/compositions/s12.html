@@ -1,0 +1,47 @@
+<template>
+  <style>
+#root{position:absolute;inset:0;overflow:hidden;background:#0b0a09;font-family:'Oswald',sans-serif;color:#fff}
+#s12-bg{position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover}
+.s12-win{position:absolute;left:0;top:0;width:1080px;height:1180px;overflow:hidden;-webkit-mask-image:linear-gradient(to bottom,#000 0,#000 700px,transparent 1180px);mask-image:linear-gradient(to bottom,#000 0,#000 700px,transparent 1180px)}
+.s12-win img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover}
+.s12-fade{position:absolute;left:0;top:560px;width:1080px;height:1360px;
+  background:linear-gradient(to bottom,rgba(8,7,6,0) 0%,rgba(8,7,6,.62) 30%,rgba(8,7,6,.72) 60%,rgba(8,7,6,.6) 100%)}
+.s12-ln{position:absolute;left:124px;width:650px;height:72px;font-weight:600;font-size:62px;line-height:72px;white-space:nowrap;
+  text-shadow:0 3px 14px rgba(0,0,0,.55)}
+.s12-ln > span{display:inline-block}
+.s12-ln .hl,.s12-hook .hl{color:#FFD21F}
+.s12-chip{position:absolute;left:124px;top:916px;height:56px}
+.s12-chip > span{display:inline-block;transform-origin:0 50%;font-weight:700;font-size:38px;line-height:56px;letter-spacing:.08em;
+  padding:0 18px;background:#FFD21F;color:#141210}
+.s12-chip.w > span{background:#fff}
+
+#s12-dim{position:absolute;inset:0;background:rgba(8,7,6,.45)}
+.s12-ing{position:absolute;left:124px;top:450px;font-family:'Playfair Display',serif;font-style:italic;font-weight:900;font-size:120px;line-height:140px}
+.s12-stripe{position:absolute;left:84px;top:640px;width:900px;height:210px;transform:rotate(-2.5deg)}
+.s12-paint{position:absolute;inset:0;z-index:1;background:#FFD21F;transform-origin:0 50%;
+  clip-path:polygon(1% 8%,12% 3%,30% 6%,52% 1%,74% 5%,96% 0,100% 14%,98% 40%,100% 70%,97% 96%,78% 92%,55% 99%,33% 94%,14% 100%,0 92%,2% 62%,0 34%)}
+.s12-st{position:absolute;z-index:2;left:44px;width:820px;font-weight:700;font-size:50px;line-height:64px;height:64px;color:#141210;white-space:nowrap}
+.s12-st > span{display:inline-block}
+.s12-cred{position:absolute;left:124px;top:930px;width:650px;font-weight:400;font-size:30px;line-height:42px;color:rgba(255,255,255,.78);letter-spacing:.02em}
+  </style>
+  <div id="root" data-composition-id="s12" data-width="1080" data-height="1920">
+    <img id="s12-bg" src="assets/img/s11-bg.jpg" alt="" />
+    <div id="s12-dim"></div>
+    <div id="s12-ing" class="clip s12-ing" data-start="0.15" data-duration="5.449999999999999"><span style="display:inline-block">Ingatlah,</span></div>
+    <div class="s12-stripe" data-layout-allow-occlusion="true">
+      <div id="s12-paint" class="s12-paint" data-layout-allow-occlusion="true"></div>
+      <div id="s12-a" class="clip s12-st" data-layout-allow-occlusion="true" data-start="0.9" data-duration="4.699999999999999" style="top:40px"><span>Dunia ini tempat persinggahan.</span></div>
+      <div id="s12-b" class="clip s12-st" data-layout-allow-occlusion="true" data-start="1.3" data-duration="4.3" style="top:106px"><span>Akhirat ialah destinasi yang kekal.</span></div>
+    </div>
+    <div id="s12-cred" class="clip s12-cred" data-start="2.0" data-duration="3.5999999999999996"><span style="display:inline-block">Petikan: Dr Mohd Afifuddin Mohamad<br>ruangan Addin</span></div>
+  </div>
+  <script>
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo("#s12-ing > span",{clipPath:"inset(-20% 100% -20% 0)"},{clipPath:"inset(-20% 0% -20% 0)",duration:0.6,ease:"power3.out"},0.15);
+  tl.fromTo("#s12-paint",{scaleX:0},{scaleX:1,duration:0.45,ease:"power4.out"},0.6);
+  tl.fromTo("#s12-a > span",{clipPath:"inset(-20% 100% -20% 0)"},{clipPath:"inset(-20% 0% -20% 0)",duration:0.55,ease:"power3.out"},0.9);
+  tl.fromTo("#s12-b > span",{clipPath:"inset(-20% 100% -20% 0)"},{clipPath:"inset(-20% 0% -20% 0)",duration:0.55,ease:"power3.out"},1.3);
+  tl.fromTo("#s12-cred > span",{opacity:0},{opacity:1,duration:0.6,ease:"sine.out"},2.0);
+  window.__timelines["s12"] = tl;
+  </script>
+</template>
