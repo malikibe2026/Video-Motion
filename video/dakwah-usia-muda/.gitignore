@@ -1,3 +1,4 @@
 .hyperframes/
 out/*.tmp
 out/work-*/
+out/.*hf-transaction*/
