@@ -1,214 +1,276 @@
 #!/usr/bin/env python3
-"""Generates the HyperFrames scene files for the dakwah video from one scene table."""
-import json, os
+"""v2 generator: full-screen panned photos, big word-by-word type, beat-replaced lines.
 
-P = "/home/user/Video-Motion/video/dakwah-usia-muda"
+Run from anywhere:  python3 tools/gen_scenes.py
+Then:               bash tools/grade.sh
+"""
+import json, os, re
+from PIL import Image, ImageFont
+
+P = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+FONT = os.path.join(P, "tools", "oswald700.woff")
 Y = "#FFD21F"
+W, H = 1080, 1920
+TOP_Y = 330          # first row of the top slot
+LOW_BOTTOM = 1206    # last row of the low slot ends here (TikTok/Shorts safe bottom)
+TOP_W, LOW_W = 730, 626   # safe widths above / below y=840 (Shorts right edge 888, TikTok 780 below 840)
 
-def hl(s):
-    # [text] -> accent span
-    out = ""
-    while "[" in s:
-        a, rest = s.split("[", 1)
-        b, s = rest.split("]", 1)
-        out += a + f'<span class="hl">{b}</span>'
-    return out + s
 
-SCENES = [
- dict(id="s1", dur=5.4, kind="photo", img="s1", cam=("scale", 1.0, 1.07, "55% 40%"),
-      hook=["JANGAN TERLALU", "YAKIN DENGAN", "[USIA MUDAMU]"], hook_end=2.6,
-      chip=("SEMALAM", 2.7, "y"), rows=[("Dia masih membalas", 2.8), ("mesej WhatsApp.", 2.94)],
-      bubble=2.95),
- dict(id="s2", dur=3.4, kind="photo", img="s2", cam=("scale", 1.06, 1.0, "45% 40%"),
-      chip=("PAGI TADI", 0.1, "y"), rows=[("Masih ketawa bersama", 0.2), ("[keluarga.]", 0.34)]),
- dict(id="s3", dur=4.4, kind="photo", img="s3", cam=("panx", 40, -40, 1.12),
-      chip=("BEBERAPA JAM SEBELUMNYA", 0.1, "y"),
-      rows=[("Dia masih berbicara", 0.2), ("tentang impian, kerjaya", 0.34), ("dan [masa depan.]", 0.48)]),
- dict(id="s4", dur=4.2, kind="photo", img="s4", cam=("scale", 1.0, 1.05, "60% 60%"),
-      chip=("HARI INI", 0.1, "w"), rows=[("Namun, telefonnya", 0.25), ("[tidak lagi berjawab.]", 0.45)],
-      shake=[0.6, 1.6, 2.6]),
- dict(id="s5", dur=4.4, kind="full", img="s5", pos="72% 50%", cam=("scale", 1.0, 1.07, "65% 88%"),
-      rows=[("Pakaian masih tersusun", 0.15), ("di almari, kasut masih", 0.29), ("berada di tempatnya,", 0.43)], size=62, lh=72),
- dict(id="s6", dur=4.2, kind="portrait", img="s6",
-      rows=[("tetapi pemiliknya", 0.3), ("[sudah pergi buat]", 0.44), ("[selama-lamanya.]", 0.58)]),
- dict(id="s7", dur=3.6, kind="photo", img="s7", cam=("scale", 1.0, 1.08, "40% 60%"),
-      rows=[("Begitulah hakikat", 0.15), ("kehidupan yang", 0.29), ("[sering kita lupakan.]", 0.43)]),
- dict(id="s8", dur=7.0, kind="split", imgA="s3", imgB="s7", cut=3.0,
-      rowsA=[("Kita terlalu sibuk", 0.15), ("merancang masa depan,", 0.29)],
-      rowsB=[("sehingga terlupa bahawa", 3.15), ("usia muda bukan", 3.29), ("[jaminan panjang umur.]", 3.43)]),
- dict(id="s9", dur=8.4, kind="tall", img="s9", word=("Kematian", 0.2),
-      rows=[("tidak pernah bertanya berapa", 1.4), ("usia seseorang, setinggi mana", 2.7),
-            ("pendidikannya atau sebanyak", 4.0), ("mana [harta] yang dimiliki.", 5.2)]),
- dict(id="s10", dur=3.6, kind="photo", img="s10", cam=("scale", 1.05, 1.0, "40% 55%"),
-      rows=[("Kita perlu bersedia", 0.15), ("untuk menghadapi", 0.29), ("[pengakhiran.]", 0.43)]),
- dict(id="s11", dur=7.8, kind="full", img="s11", cam=("scale", 1.1, 1.0, "50% 70%"),
-      rows=[("Oleh itu, marilah kita", 0.3), ("[lebih dekat dengan Allah,]", 0.9), ("perbanyakan amal soleh", 2.9),
-            ("dan bersedia menghadapi", 4.6), ("ajal yang pasti.", 5.2)]),
- dict(id="s12", dur=5.6, kind="end"),
+def measure(text, size):
+    return ImageFont.truetype(FONT, size).getlength(text)
+
+
+def plain(s):
+    return s.replace("[", "").replace("]", "")
+
+
+def fit(rows, base, maxw):
+    widest = max(measure(plain(r), 100) for r in rows) / 100.0
+    return int(min(base, maxw / widest))
+
+
+def words_html(row):
+    out, hl = [], False
+    for tok in row.split(" "):
+        start = tok.startswith("[")
+        end = tok.endswith("]") or tok.endswith("],") or tok.endswith("].")
+        hl = hl or start
+        t = tok.replace("[", "").replace("]", "")
+        out.append(f'<span class="w{" hl" if hl else ""}">{t}</span>')
+        if end:
+            hl = False
+    return " ".join(out)
+
+
+# ---------------------------------------------------------------- scenes
+# beat: (t0, t1, label or None, [rows], slot)
+SC = [
+ dict(id="s1", dur=5.6, img="s1", pan=(0.15, 0.75), grade="warm",
+      hook=(0, 2.4, ["JANGAN", "TERLALU YAKIN", "DENGAN", "[USIA MUDAMU]"]),
+      label=("SEMALAM", 2.5, "low"),
+      beats=[(2.75, 5.6, ["Dia masih", "membalas mesej", "WhatsApp."], "low")]),
+ dict(id="s2", dur=3.4, img="s2", pan=(0.0, 0.55), grade="warm", label=("PAGI TADI", 0.1, "low"),
+      beats=[(0.35, 3.4, ["Masih ketawa", "bersama", "[keluarga.]"], "low")]),
+ dict(id="s3", dur=4.6, img="s3", pan=(0.2, 0.7), grade="warm", label=("BEBERAPA JAM SEBELUMNYA", 0.1, "low"),
+      beats=[(0.35, 2.4, ["Dia masih berbicara", "tentang impian,"], "low"),
+             (2.4, 4.6, ["kerjaya dan", "[masa depan.]"], "low")]),
+ dict(id="s4", dur=4.2, img="s4", pan=(0.35, 0.55), grade="cool", extra_shade=0.55, shake=[0.7, 1.7, 2.7],
+      label=("HARI INI", 0.1, "top"), label_style="w",
+      beats=[(0.35, 1.95, ["Namun,", "telefonnya"], "top"),
+             (1.95, 4.2, ["[tidak lagi]", "[berjawab.]"], "top")]),
+ dict(id="s5", dur=4.4, img="s5", pan=(0.25, 0.75), grade="cool",
+      beats=[(0.15, 2.2, ["Pakaian masih", "tersusun", "di almari,"], "top"),
+             (2.2, 4.4, ["kasut masih", "berada di", "tempatnya,"], "top")]),
+ dict(id="s6", dur=4.4, kind="portrait", img="s6", grade="cool",
+      beats=[(0.3, 1.9, ["tetapi", "pemiliknya"], "low"),
+             (1.9, 4.4, ["[sudah pergi buat]", "[selama-lamanya.]"], "low")]),
+ dict(id="s7", dur=3.8, img="s7", pan=(0.2, 0.55), grade="cool",
+      beats=[(0.15, 1.9, ["Begitulah", "hakikat kehidupan"], "top"),
+             (1.9, 3.8, ["yang [sering]", "[kita lupakan.]"], "top")]),
+ dict(id="s8", dur=7.0, img="s3", imgB="s7", cut=2.6, pan=(0.15, 0.45), panB=(0.1, 0.4), grade="cool",
+      beats=[(0.15, 2.6, ["Kita terlalu sibuk", "merancang", "masa depan,"], "low"),
+             (2.75, 4.7, ["sehingga terlupa", "usia muda"], "top"),
+             (4.7, 7.0, ["[bukan jaminan]", "[panjang umur.]"], "top")]),
+ dict(id="s9", dur=8.4, img="s9", pan=(0.5, 0.5), grade="deep", header=("Kematian", 0.2),
+      beats=[(1.3, 2.8, ["tidak pernah", "bertanya"], "under"),
+             (2.8, 4.3, ["berapa [usia]", "seseorang,"], "under"),
+             (4.3, 5.9, ["setinggi mana", "[pendidikannya,]"], "under"),
+             (5.9, 8.4, ["atau sebanyak mana", "[harta] yang dimiliki."], "under")]),
+ dict(id="s10", dur=3.8, img="s10", pan=(0.0, 0.45), grade="cool",
+      beats=[(0.15, 1.8, ["Kita perlu", "bersedia"], "top"),
+             (1.8, 3.8, ["untuk menghadapi", "[pengakhiran.]"], "top")]),
+ dict(id="s11", dur=8.0, img="s11", pan=(0.5, 0.5), grade="hope",
+      beats=[(0.3, 2.3, ["Oleh itu,", "marilah kita"], "top"),
+             (2.3, 4.2, ["[lebih dekat]", "[dengan Allah,]"], "top"),
+             (4.2, 5.9, ["[perbanyakan]", "[amal soleh]"], "top"),
+             (5.9, 8.0, ["dan bersedia", "menghadapi ajal", "yang pasti."], "top")]),
+ dict(id="s12", dur=5.8, kind="end", img="s11", grade="hope"),
 ]
 
-BASE_CSS = """
+
+CSS = """
 #root{position:absolute;inset:0;overflow:hidden;background:#0b0a09;font-family:'Oswald',sans-serif;color:#fff}
-#ID-bg{position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover}
-.ID-win{position:absolute;left:0;top:0;width:1080px;height:1180px;overflow:hidden;-webkit-mask-image:linear-gradient(to bottom,#000 0,#000 700px,transparent 1180px);mask-image:linear-gradient(to bottom,#000 0,#000 700px,transparent 1180px)}
-.ID-win img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover}
-.ID-fade{position:absolute;left:0;top:560px;width:1080px;height:1360px;
-  background:linear-gradient(to bottom,rgba(8,7,6,0) 0%,rgba(8,7,6,.62) 30%,rgba(8,7,6,.72) 60%,rgba(8,7,6,.6) 100%)}
-.ID-ln{position:absolute;left:124px;width:650px;height:72px;font-weight:600;font-size:62px;line-height:72px;white-space:nowrap;
-  text-shadow:0 3px 14px rgba(0,0,0,.55)}
-.ID-ln > span{display:inline-block}
-.ID-ln .hl,.ID-hook .hl{color:""" + Y + """}
-.ID-chip{position:absolute;left:124px;top:916px;height:56px}
-.ID-chip > span{display:inline-block;transform-origin:0 50%;font-weight:700;font-size:38px;line-height:56px;letter-spacing:.08em;
-  padding:0 18px;background:""" + Y + """;color:#141210}
-.ID-chip.w > span{background:#fff}
+.ID-cam{position:absolute;inset:0;overflow:hidden}
+.ID-shk{position:absolute;inset:0}
+.ID-shade-top{position:absolute;left:0;top:0;width:1080px;height:1060px;
+  background:linear-gradient(to bottom,rgba(6,5,4,.66) 0%,rgba(6,5,4,.5) 45%,rgba(6,5,4,0) 100%)}
+.ID-shade-low{position:absolute;left:0;top:640px;width:1080px;height:1280px;
+  background:linear-gradient(to bottom,rgba(6,5,4,0) 0%,rgba(6,5,4,.55) 38%,rgba(6,5,4,.66) 100%)}
+.ID-row{position:absolute;left:136px;white-space:nowrap;font-weight:700;
+  text-shadow:0 4px 0 rgba(0,0,0,.28),0 6px 26px rgba(0,0,0,.6)}
+.ID-row .w{display:inline-block;transform-origin:50% 70%}
+.ID-row .hl{color:""" + Y + """}
+.ID-lab{position:absolute;left:136px;height:80px}
+.ID-lab > span{display:inline-block;transform-origin:0 50%;font-weight:700;font-size:50px;line-height:74px;letter-spacing:.06em;
+  padding:0 22px;background:""" + Y + """;color:#141210;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.ID-lab.w > span{background:#fff}
 """
 
-def row_divs(sid, rows, top, dur, size=None, lh=None, end=None):
-    h = ""
-    for i, (txt, t) in enumerate(rows):
-        e = end if end is not None else dur
-        style = f"top:{top + i * (lh or 72)}px"
-        if size:
-            style += f";font-size:{size}px;line-height:{lh}px;height:{lh}px"
-        h += (f'    <div id="{sid}-r{i}" class="clip {sid}-ln" data-start="{t}" data-duration="{round(e - t, 3)}" '
-              f'style="{style}"><span>{hl(txt)}</span></div>\n')
-    return h
 
-def row_js(sid, rows, prefix="r"):
-    js = ""
-    for i, (txt, t) in enumerate(rows):
-        js += (f'  tl.fromTo("#{sid}-{prefix}{i} > span",{{clipPath:"inset(-20% 100% -20% 0)"}},'
-               f'{{clipPath:"inset(-20% 0% -20% 0)",duration:0.55,ease:"power3.out"}},{t});\n')
-    return js
+def photo_layer(sid, name, img, pan, dur, start=0.0, window=None):
+    """Full-bleed photo: cam (punch-in) > shk (shake) > img (pan)."""
+    w, h = Image.open(os.path.join(P, "assets", "img", f"{img}.jpg")).size
+    s = max(W / w, H / h)
+    rw, rh = round(w * s), round(h * s)
+    slack = rw - W
+    top = -(rh - H) // 2
+    x0, x1 = -slack * pan[0], -slack * pan[1]
+    clip = ""
+    if window:
+        clip = f' class="clip {sid}-cam" data-start="{window[0]}" data-duration="{round(window[1] - window[0], 3)}"'
+    else:
+        clip = f' class="{sid}-cam"'
+    html = (f'    <div id="{sid}-{name}cam"{clip}><div class="{sid}-shk" id="{sid}-{name}shk">'
+            f'<img id="{sid}-{name}" src="assets/img/{img}.jpg" alt="" '
+            f'style="position:absolute;left:0;top:{top}px;width:{rw}px;height:{rh}px;max-width:none" /></div></div>\n')
+    js = (f'  tl.fromTo("#{sid}-{name}",{{x:{x0:.1f}}},{{x:{x1:.1f},duration:{round(dur, 3)},ease:"sine.inOut"}},{start});\n'
+          f'  tl.fromTo("#{sid}-{name}cam",{{scale:1.12}},{{scale:1,duration:0.75,ease:"expo.out"}},{start});\n')
+    return html, js
 
-def cam_js(sel, cam, dur, start=0):
-    if not cam:
-        return ""
-    if cam[0] == "scale":
-        _, a, b, origin = cam
-        return (f'  tl.set("{sel}",{{transformOrigin:"{origin}"}},0);\n'
-                f'  tl.fromTo("{sel}",{{scale:{a}}},{{scale:{b},duration:{dur},ease:"none"}},{start});\n')
-    _, a, b, s = cam
-    return f'  tl.fromTo("{sel}",{{x:{a},scale:{s}}},{{x:{b},scale:{s},duration:{dur},ease:"sine.inOut"}},{start});\n'
+
+def rows_block(sid, key, rows, t0, t1, slot, size=None):
+    """Rows for one beat. Returns html, js. Words pop one by one."""
+    if slot == "low":
+        sz = size or fit(rows, 112, LOW_W)
+    elif slot == "under":
+        sz = size or fit(rows, 104, TOP_W)
+    else:
+        sz = size or fit(rows, 124, TOP_W)
+    lh = round(sz * 1.12)
+    n = len(rows)
+    if slot == "low":
+        y0 = LOW_BOTTOM - n * lh
+    elif slot == "under":
+        y0 = 560
+    else:
+        y0 = TOP_Y
+    html, js, t = "", "", t0 + 0.12
+    for i, r in enumerate(rows):
+        rid = f"{sid}-{key}{i}"
+        html += (f'    <div id="{rid}" class="clip {sid}-row" data-start="{round(t0, 3)}" data-duration="{round(t1 - t0, 3)}" '
+                 f'style="top:{y0 + i * lh}px;font-size:{sz}px;line-height:{lh}px;height:{lh}px">{words_html(r)}</div>\n')
+        js += (f'  tl.fromTo("#{rid} .w",{{opacity:0,scale:0.55}},{{opacity:1,scale:1,duration:0.3,ease:"back.out(2.2)",stagger:0.07}},{round(t, 3)});\n')
+        t += 0.07 * len(r.split(" ")) + 0.05
+    return html, js, y0
+
 
 def scene(sc):
-    sid, dur, k = sc["id"], sc["dur"], sc["kind"]
-    css = BASE_CSS.replace("ID", sid)
+    sid, dur = sc["id"], sc["dur"]
+    kind = sc.get("kind", "photo")
+    css = CSS.replace("ID", sid)
     html, js = "", ""
-    bgimg = sc.get("img") or sc.get("imgA") or "s11"
-    html += f'    <img id="{sid}-bg" src="assets/img/{bgimg}-bg.jpg" alt="" />\n'
+    slots = {b[3] for b in sc.get("beats", [])}
 
-    if k == "photo":
-        html += (f'    <div class="{sid}-win"><img id="{sid}-photo" src="assets/img/{sc["img"]}.jpg" alt="" /></div>\n'
-                 f'    <div class="{sid}-fade"></div>\n')
-        js += cam_js(f"#{sid}-photo", sc["cam"], dur)
-    if k == "split":
-        c = sc["cut"]
-        html += (f'    <img id="{sid}-bgB" class="clip" data-start="{c}" data-duration="{dur - c}" src="assets/img/{sc["imgB"]}-bg.jpg" alt="" '
-                 f'style="position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover" />\n'
-                 f'    <div class="{sid}-win clip" id="{sid}-winA" data-start="0" data-duration="{c}"><img id="{sid}-photoA" src="assets/img/{sc["imgA"]}.jpg" alt="" /></div>\n'
-                 f'    <div class="{sid}-win clip" id="{sid}-winB" data-start="{c}" data-duration="{dur - c}"><img id="{sid}-photoB" src="assets/img/{sc["imgB"]}.jpg" alt="" /></div>\n'
-                 f'    <div class="{sid}-fade"></div>\n')
-        js += cam_js(f"#{sid}-photoA", ("panx", -30, 30, 1.1), c)
-        js += cam_js(f"#{sid}-photoB", ("scale", 1.14, 1.24, "45% 62%"), dur - c, c)
-        html += row_divs(sid, sc["rowsA"], 990, dur, end=c)
-        html += row_divs(sid, [(t, s) for t, s in sc["rowsB"]], 990, dur).replace(f'id="{sid}-r', f'id="{sid}-q')
-        js += row_js(sid, sc["rowsA"]) + row_js(sid, sc["rowsB"], "q")
-    if k == "portrait":
-        css += f"""
-.{sid}-frame{{position:absolute;left:226px;top:290px;width:628px;height:588px;background:#efe9df;padding:20px;
-  box-shadow:0 26px 60px rgba(0,0,0,.55)}}
-.{sid}-frame img{{position:absolute;left:20px;top:20px;width:588px;height:548px;object-fit:cover}}
-"""
-        html += (f'    <div class="{sid}-frame" id="{sid}-frame"><img id="{sid}-col" src="assets/img/s6.jpg" alt="" />'
-                 f'<img id="{sid}-grey" src="assets/img/s6-grey.jpg" alt="" /></div>\n')
-        js += (f'  tl.fromTo("#{sid}-frame",{{scale:1}},{{scale:1.04,duration:{dur},ease:"none"}},0);\n'
-               f'  tl.fromTo("#{sid}-grey",{{opacity:0}},{{opacity:1,duration:1.6,ease:"sine.inOut"}},0.8);\n')
-    if k in ("full", "tall"):
-        css += f"""
-.{sid}-full{{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden}}
-.{sid}-full img{{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover}}
-.{sid}-top{{position:absolute;left:0;top:0;width:1080px;height:900px;
-  background:linear-gradient(to bottom,rgba(8,7,6,.88) 0%,rgba(8,7,6,.7) 55%,rgba(8,7,6,0) 100%)}}
-"""
-        if k == "tall":
-            css += f".{sid}-full{{left:0;top:640px;width:1080px;height:1280px;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 260px);mask-image:linear-gradient(to bottom,transparent 0,#000 260px)}}\n"
-        pos = sc.get("pos", "50% 50%")
-        html += f'    <div class="{sid}-full"><img id="{sid}-photo" src="assets/img/{sc["img"]}.jpg" alt="" style="object-position:{pos}" /></div>\n'
-        if k == "full":
-            html += f'    <div class="{sid}-top"></div>\n'
-            js += cam_js(f"#{sid}-photo", sc["cam"], dur)
+    if kind == "photo":
+        if sc.get("imgB"):
+            c = sc["cut"]
+            h1, j1 = photo_layer(sid, "pa", sc["img"], sc["pan"], c, 0, (0, c))
+            h2, j2 = photo_layer(sid, "pb", sc["imgB"], sc["panB"], dur - c, c, (c, dur))
+            html += h1 + h2
+            js += j1 + j2
         else:
-            js += cam_js(f"#{sid}-photo", ("scale", 1.0, 1.06, "50% 55%"), dur)
-    if k == "end":
+            h1, j1 = photo_layer(sid, "p", sc["img"], sc["pan"], dur)
+            html += h1
+            js += j1
+    if kind == "portrait":
         css += f"""
-#{sid}-dim{{position:absolute;inset:0;background:rgba(8,7,6,.45)}}
-.{sid}-ing{{position:absolute;left:124px;top:450px;font-family:'Playfair Display',serif;font-style:italic;font-weight:900;font-size:120px;line-height:140px}}
-.{sid}-stripe{{position:absolute;left:84px;top:640px;width:900px;height:210px;transform:rotate(-2.5deg)}}
+#{sid}-bg{{position:absolute;left:-60px;top:-60px;width:1200px;height:2040px;object-fit:cover}}
+.{sid}-frame{{position:absolute;left:190px;top:300px;width:700px;height:654px;background:#efe9df;padding:22px;
+  box-shadow:0 30px 70px rgba(0,0,0,.6)}}
+.{sid}-frame img{{position:absolute;left:22px;top:22px;width:656px;height:610px;object-fit:cover}}
+"""
+        html += (f'    <img id="{sid}-bg" src="assets/img/s5.jpg" alt="" />\n'
+                 f'    <div style="position:absolute;inset:0;background:rgba(6,5,4,.62)"></div>\n'
+                 f'    <div class="{sid}-frame" id="{sid}-frame"><img id="{sid}-col" src="assets/img/s6.jpg" alt="" />'
+                 f'<img id="{sid}-grey" src="assets/img/s6-grey.jpg" alt="" /></div>\n')
+        js += (f'  tl.fromTo("#{sid}-bg",{{x:0}},{{x:50,duration:{dur},ease:"none"}},0);\n'
+               f'  tl.fromTo("#{sid}-frame",{{scale:1.08}},{{scale:1,duration:{dur},ease:"power2.out"}},0);\n'
+               f'  tl.fromTo("#{sid}-grey",{{opacity:0}},{{opacity:1,duration:1.6,ease:"sine.inOut"}},0.9);\n')
+    if kind == "end":
+        h1, j1 = photo_layer(sid, "p", sc["img"], (0.5, 0.5), dur)
+        html += h1
+        js += j1.replace("scale:1.12", "scale:1.06")
+        css += f"""
+#{sid}-dim{{position:absolute;left:0;top:0;width:1080px;height:1300px;
+  background:linear-gradient(to bottom,rgba(6,5,4,.75) 0%,rgba(6,5,4,.6) 60%,rgba(6,5,4,0) 100%)}}
+.{sid}-ing{{position:absolute;left:124px;top:330px;font-family:'Playfair Display',serif;font-style:italic;font-weight:900;font-size:130px;line-height:150px;
+  text-shadow:0 6px 26px rgba(0,0,0,.5)}}
+.{sid}-stripe{{position:absolute;left:84px;top:520px;width:860px;height:400px;transform:rotate(-2.5deg)}}
 .{sid}-paint{{position:absolute;inset:0;z-index:1;background:{Y};transform-origin:0 50%;
   clip-path:polygon(1% 8%,12% 3%,30% 6%,52% 1%,74% 5%,96% 0,100% 14%,98% 40%,100% 70%,97% 96%,78% 92%,55% 99%,33% 94%,14% 100%,0 92%,2% 62%,0 34%)}}
-.{sid}-st{{position:absolute;z-index:2;left:44px;width:820px;font-weight:700;font-size:50px;line-height:64px;height:64px;color:#141210;white-space:nowrap}}
+.{sid}-st{{position:absolute;z-index:2;left:44px;width:820px;font-weight:700;color:#141210;white-space:nowrap}}
 .{sid}-st > span{{display:inline-block}}
-.{sid}-cred{{position:absolute;left:124px;top:930px;width:650px;font-weight:400;font-size:30px;line-height:42px;color:rgba(255,255,255,.78);letter-spacing:.02em}}
+.{sid}-cred{{position:absolute;left:124px;top:980px;width:650px;font-weight:400;font-size:32px;line-height:44px;color:rgba(255,255,255,.85);
+  text-shadow:0 2px 10px rgba(0,0,0,.6)}}
 """
-        html = (f'    <img id="{sid}-bg" src="assets/img/s11-bg.jpg" alt="" />\n    <div id="{sid}-dim"></div>\n'
-                f'    <div id="{sid}-ing" class="clip {sid}-ing" data-start="0.15" data-duration="{dur - 0.15}"><span style="display:inline-block">Ingatlah,</span></div>\n'
-                f'    <div class="{sid}-stripe" data-layout-allow-occlusion="true">\n'
-                f'      <div id="{sid}-paint" class="{sid}-paint" data-layout-allow-occlusion="true"></div>\n'
-                f'      <div id="{sid}-a" class="clip {sid}-st" data-layout-allow-occlusion="true" data-start="0.9" data-duration="{dur - 0.9}" style="top:40px"><span>Dunia ini tempat persinggahan.</span></div>\n'
-                f'      <div id="{sid}-b" class="clip {sid}-st" data-layout-allow-occlusion="true" data-start="1.3" data-duration="{dur - 1.3}" style="top:106px"><span>Akhirat ialah destinasi yang kekal.</span></div>\n'
-                                f'    </div>\n'
-                f'    <div id="{sid}-cred" class="clip {sid}-cred" data-start="2.0" data-duration="{dur - 2.0}"><span style="display:inline-block">Petikan: Dr Mohd Afifuddin Mohamad<br>ruangan Addin</span></div>\n')
+        st = ["Dunia ini tempat", "persinggahan.", "Akhirat ialah destinasi", "yang kekal."]
+        sz = fit(st, 74, 730)
+        lh = round(sz * 1.2)
+        html += (f'    <div id="{sid}-dim"></div>\n'
+                 f'    <div id="{sid}-ing" class="clip {sid}-ing" data-start="0.15" data-duration="{dur - 0.15}"><span style="display:inline-block">Ingatlah,</span></div>\n'
+                 f'    <div class="{sid}-stripe" data-layout-allow-occlusion="true">\n'
+                 f'      <div id="{sid}-paint" class="{sid}-paint" data-layout-allow-occlusion="true"></div>\n')
+        for i, line in enumerate(st):
+            t = 0.95 + i * 0.3
+            html += (f'      <div id="{sid}-st{i}" class="clip {sid}-st" data-layout-allow-occlusion="true" data-start="{t}" data-duration="{round(dur - t, 3)}" '
+                     f'style="top:{(400 - 4 * lh) // 2 + i * lh}px;font-size:{sz}px;line-height:{lh}px;height:{lh}px"><span>{line}</span></div>\n')
+            js += (f'  tl.fromTo("#{sid}-st{i} > span",{{clipPath:"inset(-20% 100% -20% 0)"}},'
+                   f'{{clipPath:"inset(-20% 0% -20% 0)",duration:0.55,ease:"power3.out"}},{t});\n')
+        html += (f'    </div>\n'
+                 f'    <div id="{sid}-cred" class="clip {sid}-cred" data-start="2.0" data-duration="{dur - 2.0}"><span style="display:inline-block">Petikan: Dr Mohd Afifuddin Mohamad<br>ruangan Addin</span></div>\n')
         js += (f'  tl.fromTo("#{sid}-ing > span",{{clipPath:"inset(-20% 100% -20% 0)"}},{{clipPath:"inset(-20% 0% -20% 0)",duration:0.6,ease:"power3.out"}},0.15);\n'
                f'  tl.fromTo("#{sid}-paint",{{scaleX:0}},{{scaleX:1,duration:0.45,ease:"power4.out"}},0.6);\n'
-               + row_js(sid, [("", 0.9), ("", 1.3)]).replace(f"#{sid}-r0", f"#{sid}-a").replace(f"#{sid}-r1", f"#{sid}-b")
-               + f'  tl.fromTo("#{sid}-cred > span",{{opacity:0}},{{opacity:1,duration:0.6,ease:"sine.out"}},2.0);\n')
+               f'  tl.fromTo("#{sid}-cred > span",{{opacity:0}},{{opacity:1,duration:0.6,ease:"sine.out"}},2.0);\n')
 
-    # hook (frame 0, already on screen)
+    # readability shades (only where text sits)
+    if "top" in slots or "under" in slots or sc.get("header"):
+        html += f'    <div class="{sid}-shade-top"></div>\n'
+    if sc.get("extra_shade"):
+        html += (f'    <div style="position:absolute;left:0;top:0;width:1080px;height:980px;'
+                 f'background:linear-gradient(to bottom,rgba(6,5,4,{sc["extra_shade"]}) 0%,rgba(6,5,4,{sc["extra_shade"]}) 60%,rgba(6,5,4,0) 100%)"></div>\n')
+    if "low" in slots or sc.get("hook"):
+        html += f'    <div class="{sid}-shade-low"></div>\n'
+
     if sc.get("hook"):
-        css += f".{sid}-hook{{position:absolute;left:124px;width:650px;font-weight:700;font-size:84px;line-height:92px;height:92px;white-space:nowrap;text-shadow:0 4px 16px rgba(0,0,0,.6)}}\n"
-        for i, t in enumerate(sc["hook"]):
-            html += (f'    <div id="{sid}-h{i}" class="clip {sid}-hook" data-start="0" data-duration="{sc["hook_end"]}" '
-                     f'style="top:{950 + i * 92}px"><span>{hl(t)}</span></div>\n')
-    if sc.get("chip"):
-        txt, t, style = sc["chip"]
-        html += (f'    <div id="{sid}-chip" class="clip {sid}-chip {style}" data-start="{t}" data-duration="{round(dur - t, 3)}">'
-                 f'<span>{txt}</span></div>\n')
-        js += f'  tl.fromTo("#{sid}-chip > span",{{scaleX:0}},{{scaleX:1,duration:0.3,ease:"power4.out"}},{t});\n'
-    if sc.get("word"):
-        w, t = sc["word"]
-        css += (f".{sid}-word{{position:absolute;left:130px;top:318px;font-family:'Playfair Display',serif;font-style:italic;font-weight:900;"
-                f"font-size:170px;line-height:200px;color:{Y};text-shadow:0 6px 24px rgba(0,0,0,.55)}}\n")
-        html += f'    <div id="{sid}-word" class="clip {sid}-word" data-start="{t}" data-duration="{dur - t}"><span style="display:inline-block">{w}</span></div>\n'
-        js += (f'  tl.fromTo("#{sid}-word > span",{{scale:1.18,opacity:0}},{{scale:1,opacity:1,duration:0.35,ease:"power4.out"}},{t});\n')
-    if sc.get("bubble") is not None:
-        t = sc["bubble"]
-        css += f"""
-.{sid}-bub{{position:absolute;left:700px;top:560px;width:170px;height:84px}}
-.{sid}-bub > .b{{position:absolute;inset:0;background:#fff;border-radius:42px 42px 42px 10px;box-shadow:0 10px 26px rgba(0,0,0,.35);transform-origin:0 100%}}
-.{sid}-dot{{position:absolute;top:34px;width:18px;height:18px;border-radius:9px;background:#8a8f94}}
-"""
-        html += (f'    <div id="{sid}-bub" class="clip {sid}-bub" data-start="{t}" data-duration="{round(dur - t, 3)}"><div class="b" id="{sid}-bubb">'
-                 + "".join(f'<div class="{sid}-dot" id="{sid}-d{i}" style="left:{44 + i * 30}px"></div>' for i in range(3))
-                 + '</div></div>\n')
-        js += f'  tl.fromTo("#{sid}-bubb",{{scale:0}},{{scale:1,duration:0.35,ease:"back.out(2)"}},{t});\n'
-        for i in range(3):
-            js += f'  tl.fromTo("#{sid}-d{i}",{{y:0}},{{y:-12,duration:0.22,ease:"sine.inOut",repeat:7,yoyo:true}},{t + 0.35 + i * 0.12});\n'
-    if sc.get("shake"):
-        for t in sc["shake"]:
-            js += f'  tl.fromTo("#{sid}-photo",{{x:0}},{{x:9,duration:0.035,ease:"none",repeat:11,yoyo:true}},{t});\n'
-            js += f'  tl.set("#{sid}-photo",{{x:0}},{t + 0.46});\n'
+        t0, t1, rows = sc["hook"]
+        sz = fit(rows, 124, LOW_W)
+        lh = round(sz * 1.02)
+        y0 = LOW_BOTTOM - len(rows) * lh
+        for i, r in enumerate(rows):
+            html += (f'    <div id="{sid}-h{i}" class="clip {sid}-row" data-start="{t0}" data-duration="{t1 - t0}" '
+                     f'style="top:{y0 + i * lh}px;font-size:{sz}px;line-height:{lh}px;height:{lh}px">{words_html(r)}</div>\n')
 
-    if k in ("photo", "portrait"):
-        html += row_divs(sid, sc["rows"], 990, dur)
-        js += row_js(sid, sc["rows"])
-    if k == "tall":
-        html += row_divs(sid, sc["rows"], 508, dur, size=56, lh=68)
-        js += row_js(sid, sc["rows"])
-    if k == "full":
-        html += row_divs(sid, sc["rows"], 300, dur, size=sc.get("size", 58), lh=sc.get("lh", 70))
-        js += row_js(sid, sc["rows"])
+    if sc.get("header"):
+        w, t = sc["header"]
+        css += (f".{sid}-head{{position:absolute;left:120px;top:318px;font-family:'Playfair Display',serif;font-style:italic;font-weight:900;"
+                f"font-size:165px;line-height:200px;color:{Y};text-shadow:0 8px 30px rgba(0,0,0,.6)}}\n")
+        html += f'    <div id="{sid}-head" class="clip {sid}-head" data-start="{t}" data-duration="{dur - t}"><span style="display:inline-block">{w}</span></div>\n'
+        js += f'  tl.fromTo("#{sid}-head > span",{{scale:1.35,opacity:0}},{{scale:1,opacity:1,duration:0.4,ease:"expo.out"}},{t});\n'
+
+    low_tops = []
+    for bi, (t0, t1, rows, slot) in enumerate(sc.get("beats", [])):
+        hb, jb, y0 = rows_block(sid, f"b{bi}r", rows, t0, t1, slot)
+        if sc.get("label") and sc["label"][2] == "top" and slot == "top":
+            hb = re.sub(r'style="top:(\d+)px', lambda m: f'style="top:{int(m.group(1)) + 100}px', hb)
+        if slot == "low":
+            low_tops.append(y0)
+        html += hb
+        js += jb
+    if sc.get("label"):
+        label, lt0, lslot = sc["label"]
+        ly = (min(low_tops) - 96) if lslot == "low" else TOP_Y
+        style = sc.get("label_style", "")
+        maxw = LOW_W if lslot == "low" else TOP_W
+        lsz = int(min(56, (maxw - 50) / (measure(label, 100) / 100 * 1.08)))
+        html += (f'    <div id="{sid}-lab" class="clip {sid}-lab {style}" data-start="{lt0}" data-duration="{round(dur - lt0, 3)}" '
+                 f'style="top:{ly}px"><span style="font-size:{lsz}px;line-height:80px">{label}</span></div>\n')
+        js += f'  tl.fromTo("#{sid}-lab > span",{{scaleX:0}},{{scaleX:1,duration:0.32,ease:"power4.out"}},{lt0});\n'
+
+    if sc.get("shake"):
+        js += f'  tl.set("#{sid}-pshk",{{x:0,rotation:0}},0);\n'
+    for t in sc.get("shake", []):
+        js += (f'  tl.to("#{sid}-pshk",{{x:10,rotation:0.4,duration:0.035,ease:"none",repeat:11,yoyo:true}},{t});\n'
+               f'  tl.set("#{sid}-pshk",{{x:0,rotation:0}},{t + 0.46});\n')
 
     return f"""<template>
   <style>{css}  </style>
@@ -221,30 +283,57 @@ def scene(sc):
 </template>
 """
 
+
+GRADES = {
+    "warm": {"preset": "warm-daylight", "intensity": 0.55, "details": {"vignette": 0.12, "grain": 0.06}},
+    "cool": {"preset": "muted-editorial", "intensity": 0.4, "details": {"vignette": 0.16, "grain": 0.06}},
+    "deep": {"preset": "deep-contrast", "intensity": 0.35, "details": {"vignette": 0.2, "grain": 0.06}},
+    "hope": {"preset": "warm-daylight", "intensity": 0.45, "details": {"vignette": 0.12, "grain": 0.05}},
+}
+
 os.makedirs(f"{P}/compositions", exist_ok=True)
 t = 0.0
-hosts = ""
-for i, sc in enumerate(SCENES):
+hosts, grade_jobs = "", []
+for sc in SC:
     open(f"{P}/compositions/{sc['id']}.html", "w").write(scene(sc))
     hosts += (f'      <div id="{sc["id"]}" data-composition-id="{sc["id"]}" data-composition-src="compositions/{sc["id"]}.html" '
               f'data-start="{round(t, 3)}" data-duration="{sc["dur"]}" data-track-index="1" data-track-kind="graphics" '
               f'data-width="1080" data-height="1920"></div>\n')
     sc["start"] = round(t, 3)
+    sels = {"photo": ["p"], "end": ["p"], "portrait": ["col", "grey"]}[sc.get("kind", "photo")]
+    if sc.get("imgB"):
+        sels = ["pa", "pb"]
+    for s_ in sels:
+        grade_jobs.append((sc["id"], f'{sc["id"]}-{s_}', GRADES[sc["grade"]]))
     t += sc["dur"]
 TOTAL = round(t, 3)
+starts = {sc["id"]: sc["start"] for sc in SC}
 
-# sound: (id, file, start, duration, volume)  peaks measured with `hyperframes audio`
+# light leaks on the memory cuts and the turn to hope
+LEAKS = [("leak1", starts["s2"] - 0.7, 1.6), ("leak2", starts["s3"] - 0.7, 1.6), ("leak3", starts["s11"] - 0.6, 2.0)]
+src = open(os.path.join(P, "tools", "light-leak-template.html")).read()
+leak_hosts = ""
+for lid, s, d in LEAKS:
+    open(f"{P}/compositions/{lid}.html", "w").write(src.replace("LEAKID", lid))
+    leak_hosts += (f'      <div id="{lid}" data-composition-id="{lid}" data-composition-src="compositions/{lid}.html" '
+                   f'data-start="{round(s, 3)}" data-duration="{d}" data-track-index="2" data-track-kind="graphics" '
+                   f'data-width="1080" data-height="1920" style="z-index:5"></div>\n')
+
+# sound: (id, file, peak time on the timeline, peak offset in file, duration, volume)
 SFX = [
-    ("sfx-notif", "notification.mp3", 2.75, 1.6, 0.7),
-    ("sfx-turn", "whoosh-cinematic.mp3", 10.73, 3.9, 0.55),
-    ("sfx-rise", "riser.mp3", 33.36, 3.5, 0.6),
-    ("sfx-hit", "impact-bass-1.mp3", 36.79, 2.1, 0.85),
-    ("sfx-cut", "whoosh-short.mp3", 44.87, 0.57, 0.5),
-    ("sfx-end", "whoosh.mp3", 56.27, 0.57, 0.5),
+    ("sfx-notif", "notification.mp3", starts["s1"] + 3.3, 0.229, 1.6, 0.6),
+    ("sfx-w1", "whoosh-short.mp3", starts["s2"], 0.162, 0.57, 0.5),
+    ("sfx-w2", "whoosh.mp3", starts["s3"], 0.162, 0.57, 0.45),
+    ("sfx-turn", "whoosh-cinematic.mp3", starts["s4"], 2.503, 3.9, 0.55),
+    ("sfx-w3", "whoosh-short.mp3", starts["s8"] + 2.6, 0.162, 0.57, 0.4),
+    ("sfx-rise", "riser.mp3", starts["s9"] + 0.2, 3.472, 3.6, 0.55),
+    ("sfx-hit", "impact-bass-1.mp3", starts["s9"] + 0.2, 0.073, 2.1, 0.85),
+    ("sfx-w4", "whoosh.mp3", starts["s10"], 0.162, 0.57, 0.45),
+    ("sfx-w5", "whoosh-short.mp3", starts["s12"], 0.162, 0.57, 0.45),
 ]
 audio = "".join(
-    f'      <audio id="{i}" src="assets/sfx/{f}" data-start="{s}" data-duration="{d}" data-volume="{v}" data-track-index="{5 + n}"></audio>\n'
-    for n, (i, f, s, d, v) in enumerate(SFX))
+    f'      <audio id="{i}" src="assets/sfx/{f}" data-start="{round(p + 0.033 - off, 3)}" data-duration="{d}" data-volume="{v}" data-track-index="{5 + n}"></audio>\n'
+    for n, (i, f, p, off, d, v) in enumerate(SFX))
 
 index = f"""<!doctype html>
 <html lang="ms" data-resolution="portrait">
@@ -260,7 +349,7 @@ index = f"""<!doctype html>
   </head>
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="{TOTAL}" data-width="1080" data-height="1920">
-{hosts}{audio}    </div>
+{hosts}{leak_hosts}{audio}    </div>
     <script>
       window.__timelines = window.__timelines || {{}};
       window.__timelines["main"] = gsap.timeline({{ paused: true }});
@@ -269,6 +358,7 @@ index = f"""<!doctype html>
 </html>
 """
 open(f"{P}/index.html", "w").write(index)
+json.dump(grade_jobs, open(f"{P}/tools/grade_jobs.json", "w"), indent=1)
 print("total", TOTAL)
-for sc in SCENES:
+for sc in SC:
     print(sc["id"], sc["start"], sc["dur"])

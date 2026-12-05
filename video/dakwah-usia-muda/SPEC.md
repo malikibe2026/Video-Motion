@@ -38,3 +38,17 @@ BANNED:  void gelap kosong; glow/bloom/partikel; semua teks fade+slide-up; teks 
          logo di sudut; teks di bawah y=1330 atau di bawah rel kanan (x > 960); teks yang dibakar dalam panel asal.
 QA:      frame 0 (hook terbaca), 3.2 (gelembung), 14.5 (getaran), 24.5 (potret kelabu), 37.2 (Kematian),
          54.5 (5 baris), 60 (kad akhir) — tiada teks terpotong, tiada pertindihan, semua dalam jalur 168–1330.
+
+---
+## v2 (selepas maklum balas "video tak cantik")
+
+Masalah v1 (pengguna): separuh bawah kosong, gambar kabur, teks kecil & membosankan, terlalu gelap & statik.
+
+LOOK v2:  Foto PENUH SKRIN 1080x1920; panel dibesarkan 4x dengan ESRGAN (UpscalerJS esrgan-thick), bukan Lanczos.
+          Kamera: punch-in 1.12→1.00 (0.75 s expo.out) setiap babak + pan mendatar merentasi adegan sepanjang babak.
+          Gred ikut cerita: kenangan (s1–s3) warm-daylight .55 + light leak pada potongan; "hari ini" (s4–s10) muted-editorial .40;
+          jam pasir deep-contrast .35; masjid & kad akhir warm-daylight .45 (harapan). Vignette ≤ .20, grain ≤ .06.
+TYPE v2:  Oswald 700, 100–124 px (dikira ikut lebar sebenar fon), 2–3 frasa pendek satu masa, diganti setiap 1.6–2.5 s.
+          Perkataan muncul satu-satu: scale .55→1, back.out(2.2), stagger 0.07 s. Satu frasa kunci kuning setiap babak.
+          Slot atas (y 330+, lebar ≤ 730) atau slot bawah (berakhir y 1206, lebar ≤ 626) — dipilih supaya tidak menutup wajah.
+TIME v2:  63.4 s.

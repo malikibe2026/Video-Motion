@@ -1,36 +1,39 @@
 <template>
   <style>
 #root{position:absolute;inset:0;overflow:hidden;background:#0b0a09;font-family:'Oswald',sans-serif;color:#fff}
-#s3-bg{position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover}
-.s3-win{position:absolute;left:0;top:0;width:1080px;height:1180px;overflow:hidden;-webkit-mask-image:linear-gradient(to bottom,#000 0,#000 700px,transparent 1180px);mask-image:linear-gradient(to bottom,#000 0,#000 700px,transparent 1180px)}
-.s3-win img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover}
-.s3-fade{position:absolute;left:0;top:560px;width:1080px;height:1360px;
-  background:linear-gradient(to bottom,rgba(8,7,6,0) 0%,rgba(8,7,6,.62) 30%,rgba(8,7,6,.72) 60%,rgba(8,7,6,.6) 100%)}
-.s3-ln{position:absolute;left:124px;width:650px;height:72px;font-weight:600;font-size:62px;line-height:72px;white-space:nowrap;
-  text-shadow:0 3px 14px rgba(0,0,0,.55)}
-.s3-ln > span{display:inline-block}
-.s3-ln .hl,.s3-hook .hl{color:#FFD21F}
-.s3-chip{position:absolute;left:124px;top:916px;height:56px}
-.s3-chip > span{display:inline-block;transform-origin:0 50%;font-weight:700;font-size:38px;line-height:56px;letter-spacing:.08em;
-  padding:0 18px;background:#FFD21F;color:#141210}
-.s3-chip.w > span{background:#fff}
+.s3-cam{position:absolute;inset:0;overflow:hidden}
+.s3-shk{position:absolute;inset:0}
+.s3-shade-top{position:absolute;left:0;top:0;width:1080px;height:1060px;
+  background:linear-gradient(to bottom,rgba(6,5,4,.66) 0%,rgba(6,5,4,.5) 45%,rgba(6,5,4,0) 100%)}
+.s3-shade-low{position:absolute;left:0;top:640px;width:1080px;height:1280px;
+  background:linear-gradient(to bottom,rgba(6,5,4,0) 0%,rgba(6,5,4,.55) 38%,rgba(6,5,4,.66) 100%)}
+.s3-row{position:absolute;left:136px;white-space:nowrap;font-weight:700;
+  text-shadow:0 4px 0 rgba(0,0,0,.28),0 6px 26px rgba(0,0,0,.6)}
+.s3-row .w{display:inline-block;transform-origin:50% 70%}
+.s3-row .hl{color:#FFD21F}
+.s3-lab{position:absolute;left:136px;height:80px}
+.s3-lab > span{display:inline-block;transform-origin:0 50%;font-weight:700;font-size:50px;line-height:74px;letter-spacing:.06em;
+  padding:0 22px;background:#FFD21F;color:#141210;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.s3-lab.w > span{background:#fff}
   </style>
   <div data-hf-id="hf-vizh" id="root" data-composition-id="s3" data-width="1080" data-height="1920">
-    <img data-hf-id="hf-on27" id="s3-bg" src="assets/img/s3-bg.jpg" alt="">
-    <div data-hf-id="hf-vfsf" class="s3-win"><img data-color-grading="{&quot;preset&quot;:&quot;muted-editorial&quot;,&quot;intensity&quot;:0.45,&quot;adjust&quot;:{&quot;exposure&quot;:-0.02,&quot;contrast&quot;:0.08,&quot;highlights&quot;:-0.08,&quot;shadows&quot;:0.06,&quot;whites&quot;:0,&quot;blacks&quot;:-0.05,&quot;temperature&quot;:-0.03,&quot;tint&quot;:0,&quot;vibrance&quot;:0,&quot;saturation&quot;:-0.12},&quot;details&quot;:{&quot;vignette&quot;:0.28,&quot;vignetteMidpoint&quot;:0.5,&quot;vignetteRoundness&quot;:0,&quot;vignetteFeather&quot;:0.65,&quot;grain&quot;:0.1,&quot;grainSize&quot;:0.25,&quot;grainRoughness&quot;:0.5},&quot;effects&quot;:{&quot;blur&quot;:0,&quot;pixelate&quot;:0,&quot;chromaBleed&quot;:0,&quot;tapeDamage&quot;:0,&quot;tapeTracking&quot;:0,&quot;tapeNoise&quot;:1,&quot;tapeSpeed&quot;:0.5,&quot;filmArtifacts&quot;:0,&quot;halftone&quot;:0,&quot;halftoneSize&quot;:0,&quot;twoInkPrint&quot;:0,&quot;twoInkPrintSize&quot;:0,&quot;ascii&quot;:0,&quot;asciiSize&quot;:0.06578947368421052,&quot;asciiInvert&quot;:0,&quot;asciiStyle&quot;:0,&quot;asciiColor&quot;:1,&quot;asciiRotation&quot;:0,&quot;dither&quot;:0,&quot;ditherSize&quot;:0,&quot;bloom&quot;:0,&quot;bloomRadius&quot;:8,&quot;monoScreen&quot;:0,&quot;monoScreenSize&quot;:0,&quot;monoScreenAngle&quot;:0,&quot;monoScreenSpread&quot;:0,&quot;monoScreenShape&quot;:0,&quot;monoScreenInvert&quot;:0,&quot;scanlines&quot;:0,&quot;scanlineCount&quot;:0,&quot;scanlineSoftness&quot;:0,&quot;chromaticAberration&quot;:0,&quot;chromaticAngle&quot;:0,&quot;crtCurvature&quot;:0,&quot;digitalGlitch&quot;:0,&quot;digitalGlitchColorSplit&quot;:0,&quot;digitalGlitchLineTear&quot;:0,&quot;digitalGlitchPixelate&quot;:0,&quot;digitalGlitchBlockAmount&quot;:0,&quot;digitalGlitchBlockDisplacement&quot;:0,&quot;digitalGlitchBlockOpacity&quot;:0,&quot;digitalGlitchSpeed&quot;:0,&quot;engraving&quot;:0,&quot;engravingSpacing&quot;:0.4117647058823529,&quot;engravingMinThickness&quot;:0.2,&quot;engravingMaxThickness&quot;:0.4571428571428572,&quot;engravingAngle&quot;:0.25,&quot;engravingContrast&quot;:0.4666666666666667,&quot;engravingSharpness&quot;:0.59,&quot;engravingWave&quot;:0.2,&quot;engravingWaveFrequency&quot;:0.2222222222222222,&quot;crosshatch&quot;:0,&quot;crosshatchSpacing&quot;:0.28,&quot;crosshatchThickness&quot;:0.25,&quot;crosshatchAngle&quot;:0.25,&quot;crosshatchContrast&quot;:0.3333333333333333,&quot;crosshatchEdges&quot;:0.5,&quot;crosshatchLineWeight&quot;:0,&quot;crosshatchWave&quot;:0.33,&quot;crosshatchWaveFrequency&quot;:0.2222222222222222,&quot;kuwahara&quot;:0,&quot;kuwaharaRadius&quot;:0.14285714285714285,&quot;kuwaharaSharpness&quot;:0.3125,&quot;kuwaharaSaturation&quot;:0.5},&quot;lut&quot;:null,&quot;colorSpace&quot;:&quot;rec709&quot;}" data-hf-id="hf-e0cu" id="s3-photo" src="assets/img/s3.jpg" alt=""></div>
-    <div data-hf-id="hf-19rh" class="s3-fade"></div>
-    <div data-hf-id="hf-ogn1" id="s3-chip" class="clip s3-chip y" data-start="0.1" data-duration="4.3"><span data-hf-id="hf-b9gu">BEBERAPA JAM SEBELUMNYA</span></div>
-    <div data-hf-id="hf-x68l" id="s3-r0" class="clip s3-ln" data-start="0.2" data-duration="4.2" style="top:990px"><span data-hf-id="hf-1u9u">Dia masih berbicara</span></div>
-    <div data-hf-id="hf-swma" id="s3-r1" class="clip s3-ln" data-start="0.34" data-duration="4.06" style="top:1062px"><span data-hf-id="hf-ig5f">tentang impian, kerjaya</span></div>
-    <div data-hf-id="hf-lpew" id="s3-r2" class="clip s3-ln" data-start="0.48" data-duration="3.92" style="top:1134px"><span data-hf-id="hf-yr8c">dan <span data-hf-id="hf-yg25" class="hl">masa depan.</span></span></div>
+    <div data-hf-id="hf-l0uc" id="s3-pcam" class="s3-cam"><div data-hf-id="hf-zq22" class="s3-shk" id="s3-pshk"><img data-color-grading="{&quot;preset&quot;:&quot;warm-daylight&quot;,&quot;intensity&quot;:0.55,&quot;adjust&quot;:{&quot;exposure&quot;:0.06,&quot;contrast&quot;:0.07,&quot;highlights&quot;:-0.06,&quot;shadows&quot;:0.08,&quot;whites&quot;:0,&quot;blacks&quot;:0,&quot;temperature&quot;:0.18,&quot;tint&quot;:0,&quot;vibrance&quot;:0,&quot;saturation&quot;:0.08},&quot;details&quot;:{&quot;vignette&quot;:0.12,&quot;vignetteMidpoint&quot;:0.5,&quot;vignetteRoundness&quot;:0,&quot;vignetteFeather&quot;:0.65,&quot;grain&quot;:0.06,&quot;grainSize&quot;:0.25,&quot;grainRoughness&quot;:0.5},&quot;effects&quot;:{&quot;blur&quot;:0,&quot;pixelate&quot;:0,&quot;chromaBleed&quot;:0,&quot;tapeDamage&quot;:0,&quot;tapeTracking&quot;:0,&quot;tapeNoise&quot;:1,&quot;tapeSpeed&quot;:0.5,&quot;filmArtifacts&quot;:0,&quot;halftone&quot;:0,&quot;halftoneSize&quot;:0,&quot;twoInkPrint&quot;:0,&quot;twoInkPrintSize&quot;:0,&quot;ascii&quot;:0,&quot;asciiSize&quot;:0.06578947368421052,&quot;asciiInvert&quot;:0,&quot;asciiStyle&quot;:0,&quot;asciiColor&quot;:1,&quot;asciiRotation&quot;:0,&quot;dither&quot;:0,&quot;ditherSize&quot;:0,&quot;bloom&quot;:0,&quot;bloomRadius&quot;:8,&quot;monoScreen&quot;:0,&quot;monoScreenSize&quot;:0,&quot;monoScreenAngle&quot;:0,&quot;monoScreenSpread&quot;:0,&quot;monoScreenShape&quot;:0,&quot;monoScreenInvert&quot;:0,&quot;scanlines&quot;:0,&quot;scanlineCount&quot;:0,&quot;scanlineSoftness&quot;:0,&quot;chromaticAberration&quot;:0,&quot;chromaticAngle&quot;:0,&quot;crtCurvature&quot;:0,&quot;digitalGlitch&quot;:0,&quot;digitalGlitchColorSplit&quot;:0,&quot;digitalGlitchLineTear&quot;:0,&quot;digitalGlitchPixelate&quot;:0,&quot;digitalGlitchBlockAmount&quot;:0,&quot;digitalGlitchBlockDisplacement&quot;:0,&quot;digitalGlitchBlockOpacity&quot;:0,&quot;digitalGlitchSpeed&quot;:0,&quot;engraving&quot;:0,&quot;engravingSpacing&quot;:0.4117647058823529,&quot;engravingMinThickness&quot;:0.2,&quot;engravingMaxThickness&quot;:0.4571428571428572,&quot;engravingAngle&quot;:0.25,&quot;engravingContrast&quot;:0.4666666666666667,&quot;engravingSharpness&quot;:0.59,&quot;engravingWave&quot;:0.2,&quot;engravingWaveFrequency&quot;:0.2222222222222222,&quot;crosshatch&quot;:0,&quot;crosshatchSpacing&quot;:0.28,&quot;crosshatchThickness&quot;:0.25,&quot;crosshatchAngle&quot;:0.25,&quot;crosshatchContrast&quot;:0.3333333333333333,&quot;crosshatchEdges&quot;:0.5,&quot;crosshatchLineWeight&quot;:0,&quot;crosshatchWave&quot;:0.33,&quot;crosshatchWaveFrequency&quot;:0.2222222222222222,&quot;kuwahara&quot;:0,&quot;kuwaharaRadius&quot;:0.14285714285714285,&quot;kuwaharaSharpness&quot;:0.3125,&quot;kuwaharaSaturation&quot;:0.5},&quot;lut&quot;:null,&quot;colorSpace&quot;:&quot;rec709&quot;}" data-hf-id="hf-ulho" id="s3-p" src="assets/img/s3.jpg" alt="" style="position:absolute;left:0;top:0px;width:2429px;height:1920px;max-width:none"></div></div>
+    <div data-hf-id="hf-t513" class="s3-shade-low"></div>
+    <div data-hf-id="hf-l7zz" id="s3-b0r0" class="clip s3-row" data-start="0.35" data-duration="2.05" style="top:1034px;font-size:77px;line-height:86px;height:86px"><span data-hf-id="hf-ljaq" class="w">Dia</span> <span data-hf-id="hf-zb0a" class="w">masih</span> <span data-hf-id="hf-1ddh" class="w">berbicara</span></div>
+    <div data-hf-id="hf-p5ym" id="s3-b0r1" class="clip s3-row" data-start="0.35" data-duration="2.05" style="top:1120px;font-size:77px;line-height:86px;height:86px"><span data-hf-id="hf-vazj" class="w">tentang</span> <span data-hf-id="hf-lzzy" class="w">impian,</span></div>
+    <div data-hf-id="hf-mc7l" id="s3-b1r0" class="clip s3-row" data-start="2.4" data-duration="2.2" style="top:956px;font-size:112px;line-height:125px;height:125px"><span data-hf-id="hf-ppdx" class="w">kerjaya</span> <span data-hf-id="hf-zqmr" class="w">dan</span></div>
+    <div data-hf-id="hf-yyvi" id="s3-b1r1" class="clip s3-row" data-start="2.4" data-duration="2.2" style="top:1081px;font-size:112px;line-height:125px;height:125px"><span data-hf-id="hf-0h4y" class="w hl">masa</span> <span data-hf-id="hf-kco0" class="w hl">depan.</span></div>
+    <div data-hf-id="hf-56bv" id="s3-lab" class="clip s3-lab" data-start="0.1" data-duration="4.5" style="top:860px"><span data-hf-id="hf-mlp6" style="font-size:45px;line-height:80px">BEBERAPA JAM SEBELUMNYA</span></div>
   </div>
   <script>
   const tl = gsap.timeline({ paused: true });
-  tl.fromTo("#s3-photo",{x:40,scale:1.12},{x:-40,scale:1.12,duration:4.4,ease:"sine.inOut"},0);
-  tl.fromTo("#s3-chip > span",{scaleX:0},{scaleX:1,duration:0.3,ease:"power4.out"},0.1);
-  tl.fromTo("#s3-r0 > span",{clipPath:"inset(-20% 100% -20% 0)"},{clipPath:"inset(-20% 0% -20% 0)",duration:0.55,ease:"power3.out"},0.2);
-  tl.fromTo("#s3-r1 > span",{clipPath:"inset(-20% 100% -20% 0)"},{clipPath:"inset(-20% 0% -20% 0)",duration:0.55,ease:"power3.out"},0.34);
-  tl.fromTo("#s3-r2 > span",{clipPath:"inset(-20% 100% -20% 0)"},{clipPath:"inset(-20% 0% -20% 0)",duration:0.55,ease:"power3.out"},0.48);
+  tl.fromTo("#s3-p",{x:-269.8},{x:-944.3,duration:4.6,ease:"sine.inOut"},0.0);
+  tl.fromTo("#s3-pcam",{scale:1.12},{scale:1,duration:0.75,ease:"expo.out"},0.0);
+  tl.fromTo("#s3-b0r0 .w",{opacity:0,scale:0.55},{opacity:1,scale:1,duration:0.3,ease:"back.out(2.2)",stagger:0.07},0.47);
+  tl.fromTo("#s3-b0r1 .w",{opacity:0,scale:0.55},{opacity:1,scale:1,duration:0.3,ease:"back.out(2.2)",stagger:0.07},0.73);
+  tl.fromTo("#s3-b1r0 .w",{opacity:0,scale:0.55},{opacity:1,scale:1,duration:0.3,ease:"back.out(2.2)",stagger:0.07},2.52);
+  tl.fromTo("#s3-b1r1 .w",{opacity:0,scale:0.55},{opacity:1,scale:1,duration:0.3,ease:"back.out(2.2)",stagger:0.07},2.71);
+  tl.fromTo("#s3-lab > span",{scaleX:0},{scaleX:1,duration:0.32,ease:"power4.out"},0.1);
   window.__timelines["s3"] = tl;
   </script>
 </template>

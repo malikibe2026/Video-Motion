@@ -1,45 +1,48 @@
 <template>
   <style>
 #root{position:absolute;inset:0;overflow:hidden;background:#0b0a09;font-family:'Oswald',sans-serif;color:#fff}
-#s9-bg{position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover}
-.s9-win{position:absolute;left:0;top:0;width:1080px;height:1180px;overflow:hidden;-webkit-mask-image:linear-gradient(to bottom,#000 0,#000 700px,transparent 1180px);mask-image:linear-gradient(to bottom,#000 0,#000 700px,transparent 1180px)}
-.s9-win img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover}
-.s9-fade{position:absolute;left:0;top:560px;width:1080px;height:1360px;
-  background:linear-gradient(to bottom,rgba(8,7,6,0) 0%,rgba(8,7,6,.62) 30%,rgba(8,7,6,.72) 60%,rgba(8,7,6,.6) 100%)}
-.s9-ln{position:absolute;left:124px;width:650px;height:72px;font-weight:600;font-size:62px;line-height:72px;white-space:nowrap;
-  text-shadow:0 3px 14px rgba(0,0,0,.55)}
-.s9-ln > span{display:inline-block}
-.s9-ln .hl,.s9-hook .hl{color:#FFD21F}
-.s9-chip{position:absolute;left:124px;top:916px;height:56px}
-.s9-chip > span{display:inline-block;transform-origin:0 50%;font-weight:700;font-size:38px;line-height:56px;letter-spacing:.08em;
-  padding:0 18px;background:#FFD21F;color:#141210}
-.s9-chip.w > span{background:#fff}
-
-.s9-full{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden}
-.s9-full img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover}
-.s9-top{position:absolute;left:0;top:0;width:1080px;height:900px;
-  background:linear-gradient(to bottom,rgba(8,7,6,.88) 0%,rgba(8,7,6,.7) 55%,rgba(8,7,6,0) 100%)}
-.s9-full{left:0;top:640px;width:1080px;height:1280px;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 260px);mask-image:linear-gradient(to bottom,transparent 0,#000 260px)}
-.s9-word{position:absolute;left:130px;top:318px;font-family:'Playfair Display',serif;font-style:italic;font-weight:900;font-size:170px;line-height:200px;color:#FFD21F;text-shadow:0 6px 24px rgba(0,0,0,.55)}
+.s9-cam{position:absolute;inset:0;overflow:hidden}
+.s9-shk{position:absolute;inset:0}
+.s9-shade-top{position:absolute;left:0;top:0;width:1080px;height:1060px;
+  background:linear-gradient(to bottom,rgba(6,5,4,.66) 0%,rgba(6,5,4,.5) 45%,rgba(6,5,4,0) 100%)}
+.s9-shade-low{position:absolute;left:0;top:640px;width:1080px;height:1280px;
+  background:linear-gradient(to bottom,rgba(6,5,4,0) 0%,rgba(6,5,4,.55) 38%,rgba(6,5,4,.66) 100%)}
+.s9-row{position:absolute;left:136px;white-space:nowrap;font-weight:700;
+  text-shadow:0 4px 0 rgba(0,0,0,.28),0 6px 26px rgba(0,0,0,.6)}
+.s9-row .w{display:inline-block;transform-origin:50% 70%}
+.s9-row .hl{color:#FFD21F}
+.s9-lab{position:absolute;left:136px;height:80px}
+.s9-lab > span{display:inline-block;transform-origin:0 50%;font-weight:700;font-size:50px;line-height:74px;letter-spacing:.06em;
+  padding:0 22px;background:#FFD21F;color:#141210;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.s9-lab.w > span{background:#fff}
+.s9-head{position:absolute;left:120px;top:318px;font-family:'Playfair Display',serif;font-style:italic;font-weight:900;font-size:165px;line-height:200px;color:#FFD21F;text-shadow:0 8px 30px rgba(0,0,0,.6)}
   </style>
   <div data-hf-id="hf-0w2b" id="root" data-composition-id="s9" data-width="1080" data-height="1920">
-    <img data-hf-id="hf-o63v" id="s9-bg" src="assets/img/s9-bg.jpg" alt="">
-    <div data-hf-id="hf-jeye" class="s9-full"><img data-color-grading="{&quot;preset&quot;:&quot;muted-editorial&quot;,&quot;intensity&quot;:0.45,&quot;adjust&quot;:{&quot;exposure&quot;:-0.02,&quot;contrast&quot;:0.08,&quot;highlights&quot;:-0.08,&quot;shadows&quot;:0.06,&quot;whites&quot;:0,&quot;blacks&quot;:-0.05,&quot;temperature&quot;:-0.03,&quot;tint&quot;:0,&quot;vibrance&quot;:0,&quot;saturation&quot;:-0.12},&quot;details&quot;:{&quot;vignette&quot;:0.28,&quot;vignetteMidpoint&quot;:0.5,&quot;vignetteRoundness&quot;:0,&quot;vignetteFeather&quot;:0.65,&quot;grain&quot;:0.1,&quot;grainSize&quot;:0.25,&quot;grainRoughness&quot;:0.5},&quot;effects&quot;:{&quot;blur&quot;:0,&quot;pixelate&quot;:0,&quot;chromaBleed&quot;:0,&quot;tapeDamage&quot;:0,&quot;tapeTracking&quot;:0,&quot;tapeNoise&quot;:1,&quot;tapeSpeed&quot;:0.5,&quot;filmArtifacts&quot;:0,&quot;halftone&quot;:0,&quot;halftoneSize&quot;:0,&quot;twoInkPrint&quot;:0,&quot;twoInkPrintSize&quot;:0,&quot;ascii&quot;:0,&quot;asciiSize&quot;:0.06578947368421052,&quot;asciiInvert&quot;:0,&quot;asciiStyle&quot;:0,&quot;asciiColor&quot;:1,&quot;asciiRotation&quot;:0,&quot;dither&quot;:0,&quot;ditherSize&quot;:0,&quot;bloom&quot;:0,&quot;bloomRadius&quot;:8,&quot;monoScreen&quot;:0,&quot;monoScreenSize&quot;:0,&quot;monoScreenAngle&quot;:0,&quot;monoScreenSpread&quot;:0,&quot;monoScreenShape&quot;:0,&quot;monoScreenInvert&quot;:0,&quot;scanlines&quot;:0,&quot;scanlineCount&quot;:0,&quot;scanlineSoftness&quot;:0,&quot;chromaticAberration&quot;:0,&quot;chromaticAngle&quot;:0,&quot;crtCurvature&quot;:0,&quot;digitalGlitch&quot;:0,&quot;digitalGlitchColorSplit&quot;:0,&quot;digitalGlitchLineTear&quot;:0,&quot;digitalGlitchPixelate&quot;:0,&quot;digitalGlitchBlockAmount&quot;:0,&quot;digitalGlitchBlockDisplacement&quot;:0,&quot;digitalGlitchBlockOpacity&quot;:0,&quot;digitalGlitchSpeed&quot;:0,&quot;engraving&quot;:0,&quot;engravingSpacing&quot;:0.4117647058823529,&quot;engravingMinThickness&quot;:0.2,&quot;engravingMaxThickness&quot;:0.4571428571428572,&quot;engravingAngle&quot;:0.25,&quot;engravingContrast&quot;:0.4666666666666667,&quot;engravingSharpness&quot;:0.59,&quot;engravingWave&quot;:0.2,&quot;engravingWaveFrequency&quot;:0.2222222222222222,&quot;crosshatch&quot;:0,&quot;crosshatchSpacing&quot;:0.28,&quot;crosshatchThickness&quot;:0.25,&quot;crosshatchAngle&quot;:0.25,&quot;crosshatchContrast&quot;:0.3333333333333333,&quot;crosshatchEdges&quot;:0.5,&quot;crosshatchLineWeight&quot;:0,&quot;crosshatchWave&quot;:0.33,&quot;crosshatchWaveFrequency&quot;:0.2222222222222222,&quot;kuwahara&quot;:0,&quot;kuwaharaRadius&quot;:0.14285714285714285,&quot;kuwaharaSharpness&quot;:0.3125,&quot;kuwaharaSaturation&quot;:0.5},&quot;lut&quot;:null,&quot;colorSpace&quot;:&quot;rec709&quot;}" data-hf-id="hf-spib" id="s9-photo" src="assets/img/s9.jpg" alt="" style="object-position:50% 50%"></div>
-    <div data-hf-id="hf-2we1" id="s9-word" class="clip s9-word" data-start="0.2" data-duration="8.200000000000001"><span data-hf-id="hf-if6p" style="display:inline-block">Kematian</span></div>
-    <div data-hf-id="hf-1r0i" id="s9-r0" class="clip s9-ln" data-start="1.4" data-duration="7.0" style="top:508px;font-size:56px;line-height:68px;height:68px"><span data-hf-id="hf-61gd">tidak pernah bertanya berapa</span></div>
-    <div data-hf-id="hf-kflh" id="s9-r1" class="clip s9-ln" data-start="2.7" data-duration="5.7" style="top:576px;font-size:56px;line-height:68px;height:68px"><span data-hf-id="hf-6c77">usia seseorang, setinggi mana</span></div>
-    <div data-hf-id="hf-6npf" id="s9-r2" class="clip s9-ln" data-start="4.0" data-duration="4.4" style="top:644px;font-size:56px;line-height:68px;height:68px"><span data-hf-id="hf-qdjr">pendidikannya atau sebanyak</span></div>
-    <div data-hf-id="hf-j192" id="s9-r3" class="clip s9-ln" data-start="5.2" data-duration="3.2" style="top:712px;font-size:56px;line-height:68px;height:68px"><span data-hf-id="hf-uc5b">mana <span data-hf-id="hf-b2dn" class="hl">harta</span> yang dimiliki.</span></div>
+    <div data-hf-id="hf-htk4" id="s9-pcam" class="s9-cam"><div data-hf-id="hf-lkny" class="s9-shk" id="s9-pshk"><img data-color-grading="{&quot;preset&quot;:&quot;deep-contrast&quot;,&quot;intensity&quot;:0.35,&quot;adjust&quot;:{&quot;exposure&quot;:-0.03,&quot;contrast&quot;:0.2,&quot;highlights&quot;:-0.08,&quot;shadows&quot;:-0.08,&quot;whites&quot;:0,&quot;blacks&quot;:-0.12,&quot;temperature&quot;:0,&quot;tint&quot;:0,&quot;vibrance&quot;:0,&quot;saturation&quot;:0.06},&quot;details&quot;:{&quot;vignette&quot;:0.2,&quot;vignetteMidpoint&quot;:0.5,&quot;vignetteRoundness&quot;:0,&quot;vignetteFeather&quot;:0.65,&quot;grain&quot;:0.06,&quot;grainSize&quot;:0.25,&quot;grainRoughness&quot;:0.5},&quot;effects&quot;:{&quot;blur&quot;:0,&quot;pixelate&quot;:0,&quot;chromaBleed&quot;:0,&quot;tapeDamage&quot;:0,&quot;tapeTracking&quot;:0,&quot;tapeNoise&quot;:1,&quot;tapeSpeed&quot;:0.5,&quot;filmArtifacts&quot;:0,&quot;halftone&quot;:0,&quot;halftoneSize&quot;:0,&quot;twoInkPrint&quot;:0,&quot;twoInkPrintSize&quot;:0,&quot;ascii&quot;:0,&quot;asciiSize&quot;:0.06578947368421052,&quot;asciiInvert&quot;:0,&quot;asciiStyle&quot;:0,&quot;asciiColor&quot;:1,&quot;asciiRotation&quot;:0,&quot;dither&quot;:0,&quot;ditherSize&quot;:0,&quot;bloom&quot;:0,&quot;bloomRadius&quot;:8,&quot;monoScreen&quot;:0,&quot;monoScreenSize&quot;:0,&quot;monoScreenAngle&quot;:0,&quot;monoScreenSpread&quot;:0,&quot;monoScreenShape&quot;:0,&quot;monoScreenInvert&quot;:0,&quot;scanlines&quot;:0,&quot;scanlineCount&quot;:0,&quot;scanlineSoftness&quot;:0,&quot;chromaticAberration&quot;:0,&quot;chromaticAngle&quot;:0,&quot;crtCurvature&quot;:0,&quot;digitalGlitch&quot;:0,&quot;digitalGlitchColorSplit&quot;:0,&quot;digitalGlitchLineTear&quot;:0,&quot;digitalGlitchPixelate&quot;:0,&quot;digitalGlitchBlockAmount&quot;:0,&quot;digitalGlitchBlockDisplacement&quot;:0,&quot;digitalGlitchBlockOpacity&quot;:0,&quot;digitalGlitchSpeed&quot;:0,&quot;engraving&quot;:0,&quot;engravingSpacing&quot;:0.4117647058823529,&quot;engravingMinThickness&quot;:0.2,&quot;engravingMaxThickness&quot;:0.4571428571428572,&quot;engravingAngle&quot;:0.25,&quot;engravingContrast&quot;:0.4666666666666667,&quot;engravingSharpness&quot;:0.59,&quot;engravingWave&quot;:0.2,&quot;engravingWaveFrequency&quot;:0.2222222222222222,&quot;crosshatch&quot;:0,&quot;crosshatchSpacing&quot;:0.28,&quot;crosshatchThickness&quot;:0.25,&quot;crosshatchAngle&quot;:0.25,&quot;crosshatchContrast&quot;:0.3333333333333333,&quot;crosshatchEdges&quot;:0.5,&quot;crosshatchLineWeight&quot;:0,&quot;crosshatchWave&quot;:0.33,&quot;crosshatchWaveFrequency&quot;:0.2222222222222222,&quot;kuwahara&quot;:0,&quot;kuwaharaRadius&quot;:0.14285714285714285,&quot;kuwaharaSharpness&quot;:0.3125,&quot;kuwaharaSaturation&quot;:0.5},&quot;lut&quot;:null,&quot;colorSpace&quot;:&quot;rec709&quot;}" data-hf-id="hf-md3p" id="s9-p" src="assets/img/s9.jpg" alt="" style="position:absolute;left:0;top:0px;width:1261px;height:1920px;max-width:none"></div></div>
+    <div data-hf-id="hf-3gva" class="s9-shade-top"></div>
+    <div data-hf-id="hf-gp35" id="s9-head" class="clip s9-head" data-start="0.2" data-duration="8.200000000000001"><span data-hf-id="hf-if6p" style="display:inline-block">Kematian</span></div>
+    <div data-hf-id="hf-znw0" id="s9-b0r0" class="clip s9-row" data-start="1.3" data-duration="1.5" style="top:560px;font-size:104px;line-height:116px;height:116px"><span data-hf-id="hf-p495" class="w">tidak</span> <span data-hf-id="hf-rmyi" class="w">pernah</span></div>
+    <div data-hf-id="hf-csih" id="s9-b0r1" class="clip s9-row" data-start="1.3" data-duration="1.5" style="top:676px;font-size:104px;line-height:116px;height:116px"><span data-hf-id="hf-8rpu" class="w">bertanya</span></div>
+    <div data-hf-id="hf-lifz" id="s9-b1r0" class="clip s9-row" data-start="2.8" data-duration="1.5" style="top:560px;font-size:104px;line-height:116px;height:116px"><span data-hf-id="hf-ksp7" class="w">berapa</span> <span data-hf-id="hf-skjy" class="w hl">usia</span></div>
+    <div data-hf-id="hf-9kq6" id="s9-b1r1" class="clip s9-row" data-start="2.8" data-duration="1.5" style="top:676px;font-size:104px;line-height:116px;height:116px"><span data-hf-id="hf-ilul" class="w">seseorang,</span></div>
+    <div data-hf-id="hf-g41q" id="s9-b2r0" class="clip s9-row" data-start="4.3" data-duration="1.6" style="top:560px;font-size:104px;line-height:116px;height:116px"><span data-hf-id="hf-nhh0" class="w">setinggi</span> <span data-hf-id="hf-d6tz" class="w">mana</span></div>
+    <div data-hf-id="hf-pbp3" id="s9-b2r1" class="clip s9-row" data-start="4.3" data-duration="1.6" style="top:676px;font-size:104px;line-height:116px;height:116px"><span data-hf-id="hf-44d3" class="w hl">pendidikannya,</span></div>
+    <div data-hf-id="hf-mj6x" id="s9-b3r0" class="clip s9-row" data-start="5.9" data-duration="2.5" style="top:560px;font-size:88px;line-height:99px;height:99px"><span data-hf-id="hf-h5rn" class="w">atau</span> <span data-hf-id="hf-dzx0" class="w">sebanyak</span> <span data-hf-id="hf-olhz" class="w">mana</span></div>
+    <div data-hf-id="hf-ixr3" id="s9-b3r1" class="clip s9-row" data-start="5.9" data-duration="2.5" style="top:659px;font-size:88px;line-height:99px;height:99px"><span data-hf-id="hf-603s" class="w hl">harta</span> <span data-hf-id="hf-otod" class="w">yang</span> <span data-hf-id="hf-w28c" class="w">dimiliki.</span></div>
   </div>
   <script>
   const tl = gsap.timeline({ paused: true });
-  tl.set("#s9-photo",{transformOrigin:"50% 55%"},0);
-  tl.fromTo("#s9-photo",{scale:1.0},{scale:1.06,duration:8.4,ease:"none"},0);
-  tl.fromTo("#s9-word > span",{scale:1.18,opacity:0},{scale:1,opacity:1,duration:0.35,ease:"power4.out"},0.2);
-  tl.fromTo("#s9-r0 > span",{clipPath:"inset(-20% 100% -20% 0)"},{clipPath:"inset(-20% 0% -20% 0)",duration:0.55,ease:"power3.out"},1.4);
-  tl.fromTo("#s9-r1 > span",{clipPath:"inset(-20% 100% -20% 0)"},{clipPath:"inset(-20% 0% -20% 0)",duration:0.55,ease:"power3.out"},2.7);
-  tl.fromTo("#s9-r2 > span",{clipPath:"inset(-20% 100% -20% 0)"},{clipPath:"inset(-20% 0% -20% 0)",duration:0.55,ease:"power3.out"},4.0);
-  tl.fromTo("#s9-r3 > span",{clipPath:"inset(-20% 100% -20% 0)"},{clipPath:"inset(-20% 0% -20% 0)",duration:0.55,ease:"power3.out"},5.2);
+  tl.fromTo("#s9-p",{x:-90.5},{x:-90.5,duration:8.4,ease:"sine.inOut"},0.0);
+  tl.fromTo("#s9-pcam",{scale:1.12},{scale:1,duration:0.75,ease:"expo.out"},0.0);
+  tl.fromTo("#s9-head > span",{scale:1.35,opacity:0},{scale:1,opacity:1,duration:0.4,ease:"expo.out"},0.2);
+  tl.fromTo("#s9-b0r0 .w",{opacity:0,scale:0.55},{opacity:1,scale:1,duration:0.3,ease:"back.out(2.2)",stagger:0.07},1.42);
+  tl.fromTo("#s9-b0r1 .w",{opacity:0,scale:0.55},{opacity:1,scale:1,duration:0.3,ease:"back.out(2.2)",stagger:0.07},1.61);
+  tl.fromTo("#s9-b1r0 .w",{opacity:0,scale:0.55},{opacity:1,scale:1,duration:0.3,ease:"back.out(2.2)",stagger:0.07},2.92);
+  tl.fromTo("#s9-b1r1 .w",{opacity:0,scale:0.55},{opacity:1,scale:1,duration:0.3,ease:"back.out(2.2)",stagger:0.07},3.11);
+  tl.fromTo("#s9-b2r0 .w",{opacity:0,scale:0.55},{opacity:1,scale:1,duration:0.3,ease:"back.out(2.2)",stagger:0.07},4.42);
+  tl.fromTo("#s9-b2r1 .w",{opacity:0,scale:0.55},{opacity:1,scale:1,duration:0.3,ease:"back.out(2.2)",stagger:0.07},4.61);
+  tl.fromTo("#s9-b3r0 .w",{opacity:0,scale:0.55},{opacity:1,scale:1,duration:0.3,ease:"back.out(2.2)",stagger:0.07},6.02);
+  tl.fromTo("#s9-b3r1 .w",{opacity:0,scale:0.55},{opacity:1,scale:1,duration:0.3,ease:"back.out(2.2)",stagger:0.07},6.28);
   window.__timelines["s9"] = tl;
   </script>
 </template>
