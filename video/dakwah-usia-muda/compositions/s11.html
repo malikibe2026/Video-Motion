@@ -32,6 +32,7 @@
   <script>
   const tl = gsap.timeline({ paused: true });
   tl.fromTo("#s11-p",{x:-61.0},{x:-61.0,duration:8.0,ease:"sine.inOut"},0.0);
+  tl.fromTo("#s11-pshk",{scale:1},{scale:1.07,duration:8.0,ease:"none"},0.0);
   tl.fromTo("#s11-pcam",{scale:1.12},{scale:1,duration:0.75,ease:"expo.out"},0.0);
   tl.fromTo("#s11-b0r0 .w",{opacity:0,scale:0.55},{opacity:1,scale:1,duration:0.3,ease:"back.out(2.2)",stagger:0.07},0.42);
   tl.fromTo("#s11-b0r1 .w",{opacity:0,scale:0.55},{opacity:1,scale:1,duration:0.3,ease:"back.out(2.2)",stagger:0.07},0.61);

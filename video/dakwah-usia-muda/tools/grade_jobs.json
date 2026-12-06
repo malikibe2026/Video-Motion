@@ -24,8 +24,8 @@
   }
  ],
  [
-  "s3",
-  "s3-p",
+  "s2",
+  "s2-pimg",
   {
    "preset": "warm-daylight",
    "intensity": 0.55,
@@ -36,13 +36,13 @@
   }
  ],
  [
-  "s4",
-  "s4-p",
+  "s3",
+  "s3-p",
   {
-   "preset": "muted-editorial",
-   "intensity": 0.4,
+   "preset": "warm-daylight",
+   "intensity": 0.55,
    "details": {
-    "vignette": 0.16,
+    "vignette": 0.12,
     "grain": 0.06
    }
   }
@@ -97,36 +97,12 @@
  ],
  [
   "s8",
-  "s8-pa",
-  {
-   "preset": "muted-editorial",
-   "intensity": 0.4,
-   "details": {
-    "vignette": 0.16,
-    "grain": 0.06
-   }
-  }
- ],
- [
-  "s8",
   "s8-pb",
   {
    "preset": "muted-editorial",
    "intensity": 0.4,
    "details": {
     "vignette": 0.16,
-    "grain": 0.06
-   }
-  }
- ],
- [
-  "s9",
-  "s9-p",
-  {
-   "preset": "deep-contrast",
-   "intensity": 0.35,
-   "details": {
-    "vignette": 0.2,
     "grain": 0.06
    }
   }

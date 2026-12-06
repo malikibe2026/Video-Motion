@@ -44,6 +44,7 @@
   <script>
   const tl = gsap.timeline({ paused: true });
   tl.fromTo("#s12-p",{x:-61.0},{x:-61.0,duration:5.8,ease:"sine.inOut"},0.0);
+  tl.fromTo("#s12-pshk",{scale:1},{scale:1.07,duration:5.8,ease:"none"},0.0);
   tl.fromTo("#s12-pcam",{scale:1.06},{scale:1,duration:0.75,ease:"expo.out"},0.0);
   tl.fromTo("#s12-st0 > span",{clipPath:"inset(-20% 100% -20% 0)"},{clipPath:"inset(-20% 0% -20% 0)",duration:0.55,ease:"power3.out"},0.95);
   tl.fromTo("#s12-st1 > span",{clipPath:"inset(-20% 100% -20% 0)"},{clipPath:"inset(-20% 0% -20% 0)",duration:0.55,ease:"power3.out"},1.25);

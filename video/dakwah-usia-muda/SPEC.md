@@ -52,3 +52,19 @@ TYPE v2:  Oswald 700, 100–124 px (dikira ikut lebar sebenar fon), 2–3 frasa 
           Perkataan muncul satu-satu: scale .55→1, back.out(2.2), stagger 0.07 s. Satu frasa kunci kuning setiap babak.
           Slot atas (y 330+, lebar ≤ 730) atau slot bawah (berakhir y 1206, lebar ≤ 626) — dipilih supaya tidak menutup wajah.
 TIME v2:  63.4 s.
+
+---
+## v3 (selepas maklum balas "sepatutnya ada gerak-gerak, macam WhatsApp live menaip")
+
+Babak utama kini grafik bergerak sebenar (tools/mg.py), bukan foto statik:
+- s1  Hook atas foto → telefon naik; chat dengan "Mak": mesej masuk, menaip secara langsung dalam kotak input
+      (kekunci papan kekunci menyala), hantar, tanda ✓✓ kelabu → biru, "sedang menaip..." + titik, balasan masuk.
+- s2  Jejantas kamera (bingkai fokus) → denyar → polaroid jatuh & "terdedah" perlahan.
+- s3  Foto kerja + notifikasi bertindan (Kalendar, "Bos: Tolong siapkan ini ASAP", Nota impian) dengan getaran.
+- s4  Skrin panggilan "Memanggil... Along" (gelang berdenyut) → "Tiada jawapan" → chat: kaunter panggilan
+      tidak dijawab (1→2→3), mesej Mak dengan satu ✓ kelabu (tidak sampai), "terakhir dilihat semalam".
+- s8  Senarai "Rancangan hidup" ditulis satu-satu (2027/2028/2030/"Nanti — Bertaubat") → potong ke kubur.
+- s9  Jam pasir vektor berpusing masuk, pasir mengalir sepanjang babak.
+- Semua foto lain: tolak masuk berterusan 1.00→1.07 + pan.
+- Bunyi: pop, menaip, klik hantar, ping notifikasi, ralat panggilan, klik senarai.
+TIME v3: 70.0 s.

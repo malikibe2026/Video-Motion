@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
-"""v2 generator: full-screen panned photos, big word-by-word type, beat-replaced lines.
+"""v3 generator: motion-graphic scenes (live WhatsApp typing, call, notifications, polaroid,
+planner, hourglass) + full-screen photos with continuous camera, big word-by-word type.
 
 Run from anywhere:  python3 tools/gen_scenes.py
 Then:               bash tools/grade.sh
 """
-import json, os, re
+import json, os, re, sys
 from PIL import Image, ImageFont
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import mg
 
 P = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FONT = os.path.join(P, "tools", "oswald700.woff")
@@ -45,19 +48,21 @@ def words_html(row):
 # ---------------------------------------------------------------- scenes
 # beat: (t0, t1, label or None, [rows], slot)
 SC = [
- dict(id="s1", dur=5.6, img="s1", pan=(0.15, 0.75), grade="warm",
+ dict(id="s1", dur=9.2, kind="chat", img="s1", pan=(0.15, 0.6), grade="warm",
       hook=(0, 2.4, ["JANGAN", "TERLALU YAKIN", "DENGAN", "[USIA MUDAMU]"]),
-      label=("SEMALAM", 2.5, "low"),
-      beats=[(2.75, 5.6, ["Dia masih", "membalas mesej", "WhatsApp."], "low")]),
- dict(id="s2", dur=3.4, img="s2", pan=(0.0, 0.55), grade="warm", label=("PAGI TADI", 0.1, "low"),
-      beats=[(0.35, 3.4, ["Masih ketawa", "bersama", "[keluarga.]"], "low")]),
- dict(id="s3", dur=4.6, img="s3", pan=(0.2, 0.7), grade="warm", label=("BEBERAPA JAM SEBELUMNYA", 0.1, "low"),
+      beats=[(2.95, 9.2, ["Dia masih membalas", "mesej [WhatsApp.]"], "cap")]),
+ dict(id="s2", dur=4.0, kind="polaroid", snap=0.55, grade="warm", label=("PAGI TADI", 0.75, "top"),
+      beats=[(0.9, 4.0, ["Masih ketawa", "bersama [keluarga.]"], "top")]),
+ dict(id="s3", dur=4.8, img="s3", pan=(0.2, 0.7), grade="warm", label=("BEBERAPA JAM SEBELUMNYA", 0.1, "low"),
+      notifs=[(0.45, "#2f6fed", "K", "KALENDAR", "Temuduga naik pangkat", "Isnin, 10:00 pagi"),
+              (1.35, "#00a884", "B", "BOS", "Tolong siapkan ini ASAP", "Laporan untuk klien"),
+              (2.55, "#f29d0c", "N", "NOTA", "Impian 2030", "Rumah sendiri. Bawa mak umrah.")],
       beats=[(0.35, 2.4, ["Dia masih berbicara", "tentang impian,"], "low"),
-             (2.4, 4.6, ["kerjaya dan", "[masa depan.]"], "low")]),
- dict(id="s4", dur=4.2, img="s4", pan=(0.35, 0.55), grade="cool", extra_shade=0.55, shake=[0.7, 1.7, 2.7],
+             (2.4, 4.8, ["kerjaya dan", "[masa depan.]"], "low")]),
+ dict(id="s4", dur=6.4, kind="call", flip=2.9, grade="cool",
       label=("HARI INI", 0.1, "top"), label_style="w",
-      beats=[(0.35, 1.95, ["Namun,", "telefonnya"], "top"),
-             (1.95, 4.2, ["[tidak lagi]", "[berjawab.]"], "top")]),
+      beats=[(0.35, 2.7, ["Namun, telefonnya"], "cap"),
+             (2.7, 6.4, ["[tidak lagi berjawab.]"], "cap")]),
  dict(id="s5", dur=4.4, img="s5", pan=(0.25, 0.75), grade="cool",
       beats=[(0.15, 2.2, ["Pakaian masih", "tersusun", "di almari,"], "top"),
              (2.2, 4.4, ["kasut masih", "berada di", "tempatnya,"], "top")]),
@@ -67,11 +72,13 @@ SC = [
  dict(id="s7", dur=3.8, img="s7", pan=(0.2, 0.55), grade="cool",
       beats=[(0.15, 1.9, ["Begitulah", "hakikat kehidupan"], "top"),
              (1.9, 3.8, ["yang [sering]", "[kita lupakan.]"], "top")]),
- dict(id="s8", dur=7.0, img="s3", imgB="s7", cut=2.6, pan=(0.15, 0.45), panB=(0.1, 0.4), grade="cool",
+ dict(id="s8", dur=7.0, kind="planner", imgB="s7", cut=2.6, panB=(0.1, 0.4), grade="cool",
+      plan=[(0.45, "2027", "Naik pangkat", False), (0.8, "2028", "Beli rumah", False),
+            (1.15, "2030", "Bawa mak umrah", False), (1.6, "Nanti", "Bertaubat", True)],
       beats=[(0.15, 2.6, ["Kita terlalu sibuk", "merancang", "masa depan,"], "low"),
              (2.75, 4.7, ["sehingga terlupa", "usia muda"], "top"),
              (4.7, 7.0, ["[bukan jaminan]", "[panjang umur.]"], "top")]),
- dict(id="s9", dur=8.4, img="s9", pan=(0.5, 0.5), grade="deep", header=("Kematian", 0.2),
+ dict(id="s9", dur=8.4, kind="hourglass", grade="deep", header=("Kematian", 0.2),
       beats=[(1.3, 2.8, ["tidak pernah", "bertanya"], "under"),
              (2.8, 4.3, ["berapa [usia]", "seseorang,"], "under"),
              (4.3, 5.9, ["setinggi mana", "[pendidikannya,]"], "under"),
@@ -124,6 +131,7 @@ def photo_layer(sid, name, img, pan, dur, start=0.0, window=None):
             f'<img id="{sid}-{name}" src="assets/img/{img}.jpg" alt="" '
             f'style="position:absolute;left:0;top:{top}px;width:{rw}px;height:{rh}px;max-width:none" /></div></div>\n')
     js = (f'  tl.fromTo("#{sid}-{name}",{{x:{x0:.1f}}},{{x:{x1:.1f},duration:{round(dur, 3)},ease:"sine.inOut"}},{start});\n'
+          f'  tl.fromTo("#{sid}-{name}shk",{{scale:1}},{{scale:1.07,duration:{round(dur, 3)},ease:"none"}},{start});\n'
           f'  tl.fromTo("#{sid}-{name}cam",{{scale:1.12}},{{scale:1,duration:0.75,ease:"expo.out"}},{start});\n')
     return html, js
 
@@ -134,6 +142,8 @@ def rows_block(sid, key, rows, t0, t1, slot, size=None):
         sz = size or fit(rows, 112, LOW_W)
     elif slot == "under":
         sz = size or fit(rows, 104, TOP_W)
+    elif slot == "cap":
+        sz = size or fit(rows, 92, TOP_W)
     else:
         sz = size or fit(rows, 124, TOP_W)
     lh = round(sz * 1.12)
@@ -142,6 +152,8 @@ def rows_block(sid, key, rows, t0, t1, slot, size=None):
         y0 = LOW_BOTTOM - n * lh
     elif slot == "under":
         y0 = 560
+    elif slot == "cap":
+        y0 = 312
     else:
         y0 = TOP_Y
     html, js, t = "", "", t0 + 0.12
@@ -172,6 +184,43 @@ def scene(sc):
             h1, j1 = photo_layer(sid, "p", sc["img"], sc["pan"], dur)
             html += h1
             js += j1
+    def blur_bg(img, z0=1.0, z1=1.1, start=0.0, fade=None):
+        h_ = f'    <img id="{sid}-bgb" src="assets/img/{img}-blur.jpg" alt="" style="position:absolute;left:0;top:0;width:1080px;height:1920px" />\n'
+        j_ = f'  tl.fromTo("#{sid}-bgb",{{scale:{z0}}},{{scale:{z1},duration:{dur},ease:"none"}},0);\n'
+        if fade is not None:
+            j_ += f'  tl.fromTo("#{sid}-bgb",{{opacity:0}},{{opacity:1,duration:0.4,ease:"sine.inOut"}},{fade});\n'
+        return h_, j_
+
+    sc["_t"] = {}
+    tail_html = ""          # MG layers that must sit above the shades
+    if kind == "chat":
+        h1, j1 = photo_layer(sid, "p", sc["img"], sc["pan"], dur)
+        hb, jb = blur_bg("s1", 1.0, 1.06, fade=2.15)
+        c_, h_, j_, t_ = mg.chat_scene(sid, 2.3)
+        css += c_; html += h1 + hb; js += j1 + jb + j_; tail_html = h_; sc["_t"] = t_
+    if kind == "call":
+        hb, jb = blur_bg("s4", 1.12, 1.0)
+        c_, h_, j_, t_ = mg.call_scene(sid, 0.05, sc["flip"])
+        css += c_; html += hb; js += jb + j_; tail_html = h_; sc["_t"] = t_
+    if kind == "polaroid":
+        h1, j1 = photo_layer(sid, "p", "s2", (0.0, 0.2), sc["snap"] + 0.1, 0, (0, sc["snap"] + 0.1))
+        c_, h_, j_ = mg.polaroid_scene(sid, sc["snap"])
+        css += c_; html += h1; tail_html = h_; js += j1 + j_
+    if kind == "planner":
+        hb, jb = blur_bg("s3", 1.0, 1.08)
+        c_, h_, j_ = mg.planner(sid, 0.05, sc["plan"], sc["cut"])
+        h2, j2 = photo_layer(sid, "pb", sc["imgB"], sc["panB"], dur - sc["cut"], sc["cut"], (sc["cut"], dur))
+        css += c_; html += hb + h2; tail_html = h_; js += jb + j_ + j2
+        sc["_t"] = {f"it{i}": it[0] for i, it in enumerate(sc["plan"])}
+    if kind == "hourglass":
+        hb, jb = blur_bg("s9", 1.15, 1.0)
+        c_, h_, j_ = mg.hourglass(sid, 0.0, dur)
+        css += c_; html += hb; js += jb + j_; tail_html = h_
+    if kind == "photo" and sc.get("notifs"):
+        c_, h_, j_ = mg.notif_stack(sid, sc["notifs"])
+        css += c_; tail_html = h_; js += j_
+        sc["_t"] = {f"n{i}": n[0] for i, n in enumerate(sc["notifs"])}
+
     if kind == "portrait":
         css += f"""
 #{sid}-bg{{position:absolute;left:-60px;top:-60px;width:1200px;height:2040px;object-fit:cover}}
@@ -223,13 +272,17 @@ def scene(sc):
                f'  tl.fromTo("#{sid}-cred > span",{{opacity:0}},{{opacity:1,duration:0.6,ease:"sine.out"}},2.0);\n')
 
     # readability shades (only where text sits)
-    if "top" in slots or "under" in slots or sc.get("header"):
+    if slots & {"top", "under", "cap"} or sc.get("header"):
         html += f'    <div class="{sid}-shade-top"></div>\n'
     if sc.get("extra_shade"):
         html += (f'    <div style="position:absolute;left:0;top:0;width:1080px;height:980px;'
                  f'background:linear-gradient(to bottom,rgba(6,5,4,{sc["extra_shade"]}) 0%,rgba(6,5,4,{sc["extra_shade"]}) 60%,rgba(6,5,4,0) 100%)"></div>\n')
-    if "low" in slots or sc.get("hook"):
+    if "low" in slots:
         html += f'    <div class="{sid}-shade-low"></div>\n'
+    elif sc.get("hook"):
+        html += f'    <div id="{sid}-hookshade" class="clip {sid}-shade-low" data-start="0" data-duration="2.45"></div>\n'
+
+    html += tail_html
 
     if sc.get("hook"):
         t0, t1, rows = sc["hook"]
@@ -250,7 +303,7 @@ def scene(sc):
     low_tops = []
     for bi, (t0, t1, rows, slot) in enumerate(sc.get("beats", [])):
         hb, jb, y0 = rows_block(sid, f"b{bi}r", rows, t0, t1, slot)
-        if sc.get("label") and sc["label"][2] == "top" and slot == "top":
+        if sc.get("label") and sc["label"][2] == "top" and slot in ("top", "cap"):
             hb = re.sub(r'style="top:(\d+)px', lambda m: f'style="top:{int(m.group(1)) + 100}px', hb)
         if slot == "low":
             low_tops.append(y0)
@@ -300,8 +353,9 @@ for sc in SC:
               f'data-start="{round(t, 3)}" data-duration="{sc["dur"]}" data-track-index="1" data-track-kind="graphics" '
               f'data-width="1080" data-height="1920"></div>\n')
     sc["start"] = round(t, 3)
-    sels = {"photo": ["p"], "end": ["p"], "portrait": ["col", "grey"]}[sc.get("kind", "photo")]
-    if sc.get("imgB"):
+    sels = {"photo": ["p"], "end": ["p"], "portrait": ["col", "grey"], "chat": ["p"], "call": [],
+            "polaroid": ["p", "pimg"], "planner": ["pb"], "hourglass": []}[sc.get("kind", "photo")]
+    if sc.get("imgB") and sc.get("kind", "photo") == "photo":
         sels = ["pa", "pb"]
     for s_ in sels:
         grade_jobs.append((sc["id"], f'{sc["id"]}-{s_}', GRADES[sc["grade"]]))
@@ -320,11 +374,26 @@ for lid, s, d in LEAKS:
                    f'data-width="1080" data-height="1920" style="z-index:5"></div>\n')
 
 # sound: (id, file, peak time on the timeline, peak offset in file, duration, volume)
+T = {sc["id"]: sc["_t"] for sc in SC}
 SFX = [
-    ("sfx-notif", "notification.mp3", starts["s1"] + 3.3, 0.229, 1.6, 0.6),
-    ("sfx-w1", "whoosh-short.mp3", starts["s2"], 0.162, 0.57, 0.5),
-    ("sfx-w2", "whoosh.mp3", starts["s3"], 0.162, 0.57, 0.45),
+    # s1 chat
+    ("sfx-pop1", "pop.mp3", starts["s1"] + T["s1"]["m1"] + 0.1, 0.12, 0.6, 0.45),
+    ("sfx-type", "typing.mp3", starts["s1"] + T["s1"]["type0"], 0.454, 1.5, 0.55),
+    ("sfx-send", "click.mp3", starts["s1"] + T["s1"]["send"], 0.073, 0.37, 0.6),
+    ("sfx-pop2", "pop.mp3", starts["s1"] + T["s1"]["send"] + 0.2, 0.12, 0.6, 0.45),
+    ("sfx-in", "notification.mp3", starts["s1"] + T["s1"]["m3"] + 0.1, 0.229, 1.4, 0.5),
+    # s2 shutter
+    ("sfx-snap", "click.mp3", starts["s2"] + 0.53, 0.073, 0.37, 0.9),
+    ("sfx-w1", "whoosh-short.mp3", starts["s2"] + 0.62, 0.162, 0.57, 0.35),
+    # s3 notifications
+    ("sfx-w2", "whoosh.mp3", starts["s3"], 0.162, 0.57, 0.4),
+] + [(f"sfx-n{i}", "ping.mp3", starts["s3"] + T["s3"][f"n{i}"] + 0.2, 0.324, 1.0, 0.32) for i in range(3)] + [
+    # s4 the turn
     ("sfx-turn", "whoosh-cinematic.mp3", starts["s4"], 2.503, 3.9, 0.55),
+    ("sfx-fail", "error.mp3", starts["s4"] + T["s4"]["fail"], 0.745, 0.9, 0.3),
+] + [(f"sfx-o{i}", "pop.mp3", starts["s4"] + T["s4"][f"o{i}"] + 0.1, 0.12, 0.6, 0.35) for i in (1, 2, 3)] + [
+    # s8 planner -> grave
+] + [(f"sfx-it{i}", "click.mp3", starts["s8"] + T["s8"][f"it{i}"] + 0.1, 0.073, 0.37, 0.35) for i in range(4)] + [
     ("sfx-w3", "whoosh-short.mp3", starts["s8"] + 2.6, 0.162, 0.57, 0.4),
     ("sfx-rise", "riser.mp3", starts["s9"] + 0.2, 3.472, 3.6, 0.55),
     ("sfx-hit", "impact-bass-1.mp3", starts["s9"] + 0.2, 0.073, 2.1, 0.85),
