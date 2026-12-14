@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<title>Gaya Blotato (port) 9:16</title>
+<!--
+  Pentas menegak 1080x1920 untuk carta D3 daripada Blotato ContentSkills (lesen MIT, lihat library/LICENSE).
+  Guna: pentas.html?tema=tech | newsprint | glass. Adegan dan data dibaca daripada adegan.json.
+  Mesti dibuka melalui pelayan HTTP berakar di folder ini (node render.mjs --lihat), kerana kit Blotato
+  mengimport '/library/...' dan modul ES tidak dimuat melalui file://.
+  API untuk render.mjs: window.ready (Promise), window.TOTAL (saat), window.SCENES [{start, dur}], window.draw(t).
+-->
+<style>
+  html, body { margin: 0; background: #000; }
+  #bingkai { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+  .adegan { position: absolute; left: 0; top: 430px; width: 1080px; height: 1080px; visibility: hidden; }
+  /* glass: panel putih penuh 1000x1000, jadi beri jidar sisi supaya bucu bulat kelihatan. */
+  .glass .adegan { left: 60px; top: 470px; width: 960px; height: 960px; }
+  .adegan > svg { width: 100%; height: 100%; display: block; }
+  #atas { position: absolute; left: 76px; right: 76px; top: 170px; }
+  #kicker { font-size: 22px; letter-spacing: .28em; text-transform: uppercase; }
+  #tajuk { font-size: 76px; line-height: 1.02; margin-top: 22px; }
+  #subtajuk { font-size: 30px; margin-top: 14px; }
+  #kiraan { position: absolute; right: 0; top: 0; font-size: 22px; letter-spacing: .12em; }
+  #bawah { position: absolute; left: 76px; right: 76px; top: 1580px; }
+  #jalur { height: 4px; border-radius: 2px; overflow: hidden; }
+  #jalur > div { height: 100%; width: 0; }
+  #nota { font-size: 22px; letter-spacing: .04em; margin-top: 26px; line-height: 1.4; }
+</style>
+</head>
+<body>
+<div id="bingkai">
+  <div id="atas"><div id="kicker"></div><div id="tajuk"></div><div id="subtajuk"></div><div id="kiraan"></div></div>
+  <div id="bawah"><div id="jalur"><div></div></div><div id="nota"></div></div>
+</div>
+<script type="module">
+const TEMA_SAH = ['tech', 'newsprint', 'glass'];
+const tema = new URLSearchParams(location.search).get('tema') || 'tech';
+if (!TEMA_SAH.includes(tema)) throw Error(`Tema tidak dikenali: ${tema}. Pilih ${TEMA_SAH.join(', ')}.`);
+const asas = `/library/themes/${tema}`;
+
+const muatSkrip = src => new Promise((ok, gagal) => {
+  const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => gagal(Error('Gagal memuat ' + src)); document.head.append(s);
+});
+const json = async url => { const r = await fetch(url); if (!r.ok) throw Error(`Gagal memuat ${url}`); return r.json(); };
+
+// Teks *begini* = perkataan utama: warna aksen (newsprint: serif italik merah, seperti tema asal).
+const kunci = (s, look, italik) => String(s).replace(/[&<>]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;'}[c]))
+  .replace(/\*([^*]+)\*/g, (_, w) => `<span style="color:${look.accent};${italik ? `font-family:'${italik}';font-weight:400;` : ''}">${w}</span>`);
+
+window.ready = (async () => {
+  const [cerita, temaJson, katalog] = await Promise.all([json('adegan.json'), json(`${asas}/theme.json`), json(`${asas}/fonts/catalog.json`)]);
+  // Fon: sama seperti loadThemeFonts dalam library/_shared/loader.js Blotato.
+  const gaya = document.createElement('style');
+  gaya.textContent = katalog.items.map(f => `@font-face{font-family:"${f.family}";src:url("${asas}/fonts/${f.file}");font-weight:${f.file.includes('Variable') ? '100 900' : f.weights[0]};font-display:block}`).join('\n');
+  document.head.append(gaya);
+  await Promise.all((temaJson.pieceFonts ?? []).map(f => document.fonts.load(f)));
+  await muatSkrip('/library/_shared/vendor/d3-7.9.2.min.js');
+
+  // Bingkai luar ikut warna tema.
+  const look = temaJson.look, frame = temaJson.frame;
+  const italik = tema === 'newsprint' ? 'Instrument Serif Italic' : null;
+  await Promise.all([`${look.headWeight ?? 800} 76px "${look.head}"`, `400 22px "${look.mono}"`, `500 30px "${look.body}"`].map(f => document.fonts.load(f)));
+  const bingkai = document.getElementById('bingkai');
+  bingkai.classList.add(tema);
+  bingkai.style.background = frame.background;
+  // tech: latar kad asal (segi empat 1000x1000 + cahaya aksen di bucu kanan bawah) dipindah ke seluruh bingkai,
+  // supaya tiada tepi segi empat kelihatan dalam format 9:16. Kad kaca dan carta tidak berubah.
+  if (tema === 'tech') bingkai.style.background = `radial-gradient(70% 22% at 100% 100%, ${look.accent}33, transparent 100%), ${frame.background}`;
+  const atas = document.getElementById('atas'), bawah = document.getElementById('bawah');
+  const kicker = document.getElementById('kicker'), tajuk = document.getElementById('tajuk'), sub = document.getElementById('subtajuk');
+  const kiraan = document.getElementById('kiraan'), jalur = document.querySelector('#jalur > div'), nota = document.getElementById('nota');
+  kicker.textContent = `Data rekaan · contoh gaya ${temaJson.title ?? tema}`;
+  Object.assign(kicker.style, {fontFamily: `"${look.mono}"`, color: look.dim});
+  tajuk.innerHTML = kunci(cerita.tajuk, look, italik);
+  Object.assign(tajuk.style, {fontFamily: `"${look.head}"`, fontWeight: look.headWeight ?? 800, color: frame.headingColor, letterSpacing: '-.02em'});
+  sub.textContent = cerita.subtajuk;
+  Object.assign(sub.style, {fontFamily: `"${look.body}"`, fontWeight: 500, color: look.dim});
+  Object.assign(kiraan.style, {fontFamily: `"${look.mono}"`, color: look.dim});
+  document.getElementById('jalur').style.background = look.line;
+  jalur.style.background = look.accent;
+  nota.textContent = cerita.nota_bawah;
+  Object.assign(nota.style, {fontFamily: `"${look.mono}"`, color: look.dim});
+
+  // Pasang setiap adegan dalam elemen 1080x1080 sendiri. Setiap carta ialah fungsi tulen masa t (seek).
+  const senarai = cerita.tema[tema], tahan = cerita.tahan ?? 1.5, SCENES = [];
+  let mula = 0;
+  for (const [i, a] of senarai.entries()) {
+    const [kategori, nama] = a.piece.split('/');
+    const modul = await import(`${asas}/${kategori}/pieces/${nama}.js`);
+    const el = document.createElement('div'); el.className = 'adegan'; bingkai.append(el);
+    const handle = await modul.mount(el, {...modul.defaults, ...a.props}, {look, theme: tema});
+    if (tema === 'tech') { el.style.background = 'transparent'; el.querySelector(':scope > svg > g')?.replaceChildren(); }
+    const dur = (modul.meta?.duration ?? 4) + tahan;
+    SCENES.push({start: mula, dur, el, seek: handle.seek, piece: a.piece, no: i + 1});
+    mula += dur;
+  }
+  window.SCENES = SCENES.map(({start, dur, piece}) => ({start, dur, piece}));
+  window.TOTAL = mula;
+  const pudar = .3;
+  window.draw = t => {
+    const g = Math.min(1, t / .5);
+    atas.style.opacity = bawah.style.opacity = g.toFixed(3);
+    atas.style.transform = `translateY(${((1 - g) * 16).toFixed(1)}px)`;
+    let semasa = SCENES[SCENES.length - 1];
+    for (const s of SCENES) {
+      const lokal = t - s.start, nampak = lokal >= 0 && (lokal < s.dur || s === SCENES[SCENES.length - 1]);
+      s.el.style.visibility = nampak ? 'visible' : 'hidden';
+      if (!nampak) continue;
+      semasa = s;
+      s.seek(Math.max(0, lokal));
+      const keluar = s === SCENES[SCENES.length - 1] ? 1 : Math.min(1, (s.dur - lokal) / pudar);
+      s.el.style.opacity = Math.max(0, keluar).toFixed(3);
+    }
+    kiraan.textContent = `${String(semasa.no).padStart(2, '0')} / ${String(SCENES.length).padStart(2, '0')}`;
+    jalur.style.width = `${(Math.min(1, t / mula) * 100).toFixed(2)}%`;
+  };
+  window.draw(0);
+})();
+
+// Main balik dalam pelayar biasa (bukan semasa render).
+window.ready.then(() => {
+  if (window.__RENDER__) return;
+  const t0 = performance.now();
+  const ulang = () => { window.draw(((performance.now() - t0) / 1000) % window.TOTAL); requestAnimationFrame(ulang); };
+  requestAnimationFrame(ulang);
+}).catch(e => { document.body.insertAdjacentHTML('beforeend', `<pre style="color:#f66;font:20px monospace;padding:40px">${e.stack}</pre>`); console.error(e); });
+</script>
+</body>
+</html>

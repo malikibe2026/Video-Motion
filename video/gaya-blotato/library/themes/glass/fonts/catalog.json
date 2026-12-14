@@ -1,0 +1,26 @@
+{
+ "id": "fonts",
+ "title": "Fonts",
+ "summary": "One clean sans throughout: Inter Tight, heavy and tight for words, light for big numerals, medium tracked caps for small print. All bundled locally with open licences (see files/*-LICENSE.txt).",
+ "usage": "The theme uses Inter Tight 800 for words, 200-300 for numerals and 600 tracked for labels. The others are alternates.",
+ "groups": [
+  "Wide",
+  "Condensed",
+  "Text"
+ ],
+ "items": [
+  {
+   "id": "inter-tight",
+   "family": "Inter Tight",
+   "file": "files/InterTight-Variable.ttf",
+   "group": "Text",
+   "weights": [
+    500,
+    700
+   ],
+   "note": "Neutral tight grotesque for longer lines.",
+   "license": "OFL-1.1"
+  }
+ ],
+ "note_port": "Dipangkas untuk video/gaya-blotato: hanya fon yang digunakan oleh carta D3 tema ini."
+}

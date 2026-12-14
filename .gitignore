@@ -25,3 +25,4 @@ scripts/measure_intro.py
 scripts/measure_grid.py
 scripts/measure_reference.py
 video/gaya-manim/media/
+video/gaya-blotato/out/*-adegan*.png

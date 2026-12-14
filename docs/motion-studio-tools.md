@@ -65,3 +65,13 @@ Pembahagian:
 - **Video-Motion (repo ini):** Manim, kerana repo ini sudah ada `video/manim-demo` dan alat Python.
 - **Video-motion-2:** skill `motion-design` guna enjin `seek(t)` tanpa pustaka, jadi gaya yang sesuai ditulis semula di sana.
 - **Video-Motion-3:** `video-tools` berasaskan npm, jadi pustaka JavaScript dipasang terus dan setiap satu ada templat.
+
+## Blotato ContentSkills: gaya carta (14 Disember 2026)
+
+[blotato/contentskills](https://github.com/blotato/contentskills) (MIT, Hak Cipta (c) 2026 Blotato) ialah submodule
+`contentskills` dalam Video-Motion-3, dikunci pada commit `003a60a`. Repo itu ada 20 tema. Tiga tema dipindah ke
+`video/gaya-blotato` repo ini: `tech`, `newsprint` dan `glass`.
+
+Berbeza dengan 14 pustaka di atas, **kod Blotato disalin** (kit, carta D3, fon OFL) bersama `LICENSE` MIT.
+Dua fail carta diubah suai sedikit untuk teks Bahasa Malaysia. Butiran ada dalam `video/gaya-blotato/README.md`.
+Tema `gta6` (meniru seni kulit GTA VI) dan kit UI ChatGPT, Claude dan Instagram tidak diambil kerana risiko tanda dagangan.

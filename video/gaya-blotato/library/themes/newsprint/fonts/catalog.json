@@ -1,0 +1,83 @@
+{
+ "id": "fonts",
+ "title": "Fonts",
+ "summary": "The signal press type set: a heavy grotesque for headlines and interface text, one red italic serif for the key word, and a mono for labels, metrics and receipts. All bundled locally with open licences (SIL OFL 1.1, from google/fonts).",
+ "usage": "Headlines are Hanken Grotesk 800-900 (F.head / F.grot), building word by word; the one key word is Instrument Serif Italic in the signal red (F.italic, written *like this* in text props); labels, timestamps, counters and metrics are DM Mono (F.mono). Inter Tight is for tight interface labels. Do not set headlines in Bodoni Moda or in a large upright serif; the other families are extras for a style override. Kit names: F.head, F.italic, F.grot, F.sans, F.mono.",
+ "groups": [
+  "Display serif",
+  "Italic",
+  "Grotesque",
+  "Mono"
+ ],
+ "items": [
+  {
+   "id": "instrument-serif",
+   "family": "Instrument Serif",
+   "file": "files/InstrumentSerif-Regular.ttf",
+   "group": "Display serif",
+   "weights": [
+    400
+   ],
+   "note": "Companion of the italic; kept loaded for small details. Not for headlines.",
+   "license": "OFL-1.1"
+  },
+  {
+   "id": "instrument-serif-italic",
+   "family": "Instrument Serif Italic",
+   "file": "files/InstrumentSerif-Italic.ttf",
+   "group": "Italic",
+   "weights": [
+    400
+   ],
+   "note": "The key word: one per line, in the signal red. Written *like this* in text props.",
+   "license": "OFL-1.1"
+  },
+  {
+   "id": "inter-tight",
+   "family": "Inter Tight",
+   "file": "files/InterTight-Variable.ttf",
+   "group": "Grotesque",
+   "weights": [
+    100,
+    900
+   ],
+   "note": "Tight interface labels on app cards, tabs and pills, 600-700.",
+   "license": "OFL-1.1"
+  },
+  {
+   "id": "dm-mono",
+   "family": "DM Mono",
+   "file": "files/DMMono-Regular.ttf",
+   "group": "Mono",
+   "weights": [
+    400
+   ],
+   "note": "Timestamps, receipts, counters and metrics.",
+   "license": "OFL-1.1"
+  },
+  {
+   "id": "dm-mono-medium",
+   "family": "DM Mono",
+   "file": "files/DMMono-Medium.ttf",
+   "group": "Mono",
+   "weights": [
+    500
+   ],
+   "note": "Medium weight of the mono, for metrics on footage.",
+   "license": "OFL-1.1"
+  },
+  {
+   "id": "hanken-grotesk",
+   "family": "Hanken Grotesk",
+   "file": "files/HankenGrotesk-Variable.ttf",
+   "group": "Grotesque",
+   "weights": [
+    100,
+    900
+   ],
+   "note": "The theme voice: headlines, stamps and big counts at 800-900, interface text at 500-700.",
+   "license": "OFL-1.1"
+  }
+ ],
+ "note_port": "Dipangkas untuk video/gaya-blotato: hanya fon yang digunakan oleh carta D3 tema ini."
+}

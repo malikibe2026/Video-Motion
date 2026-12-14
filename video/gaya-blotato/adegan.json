@@ -1,0 +1,536 @@
+{
+  "_nota": "SEMUA ANGKA DI SINI DATA REKAAN untuk menguji gaya. Bukan statistik rasmi. Sasaran 10,000 pertubuhan; jumlah borang mingguan = 8,642; kadar respons kumulatif = jumlah kumulatif / sasaran x 100. render.mjs menyemak hubungan ini sebelum merender.",
+  "sasaran": 10000,
+  "tajuk": "Operasi kerja *luar*",
+  "subtajuk": "Ringkasan minggu 6",
+  "nota_bawah": "Sumber: data rekaan untuk ujian gaya. Bukan statistik rasmi.",
+  "tahan": 1.5,
+  "tema": {
+    "tech": [
+      {
+        "piece": "d3/big-number",
+        "props": {
+          "title": "Borang lengkap",
+          "unit": "Setakat minggu 6",
+          "index": "01",
+          "note": "Data rekaan",
+          "value": "8,642",
+          "label": "Pertubuhan"
+        }
+      },
+      {
+        "piece": "d3/bar-chart",
+        "props": {
+          "title": "Borang ikut minggu",
+          "unit": "Bilangan borang lengkap",
+          "index": "02",
+          "note": "Data rekaan",
+          "items": [
+            {
+              "label": "M1",
+              "value": 820
+            },
+            {
+              "label": "M2",
+              "value": 1240
+            },
+            {
+              "label": "M3",
+              "value": 1410
+            },
+            {
+              "label": "M4",
+              "value": 1580
+            },
+            {
+              "label": "M5",
+              "value": 1720
+            },
+            {
+              "label": "M6",
+              "value": 1872
+            }
+          ]
+        }
+      },
+      {
+        "piece": "d3/line-chart",
+        "props": {
+          "title": "Kadar respons",
+          "unit": "Peratus kumulatif ikut minggu",
+          "index": "03",
+          "note": "Data rekaan",
+          "items": [
+            {
+              "label": "M1",
+              "value": 8.2
+            },
+            {
+              "label": "M2",
+              "value": 20.6
+            },
+            {
+              "label": "M3",
+              "value": 34.7
+            },
+            {
+              "label": "M4",
+              "value": 50.5
+            },
+            {
+              "label": "M5",
+              "value": 67.7
+            },
+            {
+              "label": "M6",
+              "value": 86.4
+            }
+          ],
+          "suffix": "%"
+        }
+      },
+      {
+        "piece": "d3/donut",
+        "props": {
+          "title": "Kaedah respons",
+          "unit": "Peratus borang lengkap",
+          "index": "04",
+          "note": "Data rekaan",
+          "items": [
+            {
+              "label": "Portal",
+              "value": 46
+            },
+            {
+              "label": "Temu bual",
+              "value": 31
+            },
+            {
+              "label": "Telefon",
+              "value": 15
+            },
+            {
+              "label": "E-mel",
+              "value": 8
+            }
+          ]
+        }
+      },
+      {
+        "piece": "d3/ranking",
+        "props": {
+          "title": "Respons ikut zon",
+          "unit": "Peratus",
+          "index": "05",
+          "note": "Data rekaan",
+          "items": [
+            {
+              "label": "Zon A",
+              "value": 92.4
+            },
+            {
+              "label": "Zon B",
+              "value": 89.1
+            },
+            {
+              "label": "Zon C",
+              "value": 86.3
+            },
+            {
+              "label": "Zon D",
+              "value": 81.7
+            },
+            {
+              "label": "Zon E",
+              "value": 78.9
+            }
+          ]
+        }
+      },
+      {
+        "piece": "d3/versus",
+        "props": {
+          "title": "Fasa 1 lawan Fasa 2",
+          "unit": "Purata borang sehari",
+          "index": "06",
+          "note": "Data rekaan",
+          "a": {
+            "label": "Fasa 1",
+            "value": 168
+          },
+          "b": {
+            "label": "Fasa 2",
+            "value": 249
+          }
+        }
+      }
+    ],
+    "newsprint": [
+      {
+        "piece": "d3/big-number",
+        "props": {
+          "unit": "Data rekaan · setakat minggu 6",
+          "index": "01",
+          "note": "Data rekaan",
+          "value": "8,642",
+          "line": "borang *lengkap* diterima",
+          "caption": "daripada sasaran 10,000 pertubuhan"
+        }
+      },
+      {
+        "piece": "d3/bar-chart",
+        "props": {
+          "title": "Borang ikut *minggu*",
+          "unit": "Data rekaan · borang lengkap",
+          "index": "02",
+          "note": "Data rekaan",
+          "items": [
+            {
+              "label": "M1",
+              "value": 820
+            },
+            {
+              "label": "M2",
+              "value": 1240
+            },
+            {
+              "label": "M3",
+              "value": 1410
+            },
+            {
+              "label": "M4",
+              "value": 1580
+            },
+            {
+              "label": "M5",
+              "value": 1720
+            },
+            {
+              "label": "M6",
+              "value": 1872
+            }
+          ]
+        }
+      },
+      {
+        "piece": "d3/line-chart",
+        "props": {
+          "title": "Kadar respons *naik*",
+          "unit": "Data rekaan · peratus kumulatif",
+          "index": "03",
+          "note": "Data rekaan",
+          "suffix": "%",
+          "caption": "minggu 6",
+          "labels": [
+            "Minggu 1",
+            "Minggu 6"
+          ],
+          "values": [
+            8.2,
+            20.6,
+            34.7,
+            50.5,
+            67.7,
+            86.4
+          ],
+          "deltaSuffix": "",
+          "since": "mata peratus sejak M1"
+        }
+      },
+      {
+        "piece": "d3/donut",
+        "props": {
+          "title": "Kaedah *respons*",
+          "unit": "Data rekaan · peratus borang",
+          "index": "04",
+          "note": "Data rekaan",
+          "items": [
+            {
+              "label": "Dalam talian",
+              "value": 46
+            },
+            {
+              "label": "Temu bual",
+              "value": 31
+            },
+            {
+              "label": "Telefon",
+              "value": 15
+            },
+            {
+              "label": "E-mel",
+              "value": 8
+            }
+          ]
+        }
+      },
+      {
+        "piece": "d3/ranking",
+        "props": {
+          "title": "Respons ikut *zon*",
+          "unit": "Data rekaan · peratus",
+          "index": "05",
+          "note": "Data rekaan",
+          "highlight": 0,
+          "suffix": "%",
+          "items": [
+            {
+              "label": "Zon A",
+              "value": 92.4
+            },
+            {
+              "label": "Zon B",
+              "value": 89.1
+            },
+            {
+              "label": "Zon C",
+              "value": 86.3
+            },
+            {
+              "label": "Zon D",
+              "value": 81.7
+            },
+            {
+              "label": "Zon E",
+              "value": 78.9
+            }
+          ]
+        }
+      },
+      {
+        "piece": "d3/table",
+        "props": {
+          "title": "Fasa 1 lawan *Fasa 2*",
+          "unit": "Data rekaan · purata",
+          "index": "06",
+          "note": "Data rekaan",
+          "highlight": 1,
+          "columns": [
+            "",
+            "Fasa 1",
+            "Fasa 2"
+          ],
+          "rows": [
+            {
+              "label": "Pegawai",
+              "values": [
+                "24",
+                "31"
+              ]
+            },
+            {
+              "label": "Borang sehari",
+              "values": [
+                "168",
+                "249"
+              ]
+            },
+            {
+              "label": "Kes susulan",
+              "values": [
+                "412",
+                "187"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "piece": "d3/steps",
+        "props": {
+          "title": "Aliran kerja *luar*",
+          "unit": "Proses · empat langkah",
+          "index": "07",
+          "note": false,
+          "items": [
+            {
+              "label": "Agih kawasan",
+              "detail": "01"
+            },
+            {
+              "label": "Lawat premis",
+              "detail": "02"
+            },
+            {
+              "label": "Semak borang",
+              "detail": "03"
+            },
+            {
+              "label": "Hantar ke ibu pejabat",
+              "detail": "04"
+            }
+          ]
+        }
+      }
+    ],
+    "glass": [
+      {
+        "piece": "d3/bar-chart",
+        "props": {
+          "title": "Borang ikut minggu",
+          "unit": "Data rekaan · borang",
+          "items": [
+            {
+              "label": "M1",
+              "value": 820
+            },
+            {
+              "label": "M2",
+              "value": 1240
+            },
+            {
+              "label": "M3",
+              "value": 1410
+            },
+            {
+              "label": "M4",
+              "value": 1580
+            },
+            {
+              "label": "M5",
+              "value": 1720
+            },
+            {
+              "label": "M6",
+              "value": 1872
+            }
+          ]
+        }
+      },
+      {
+        "piece": "d3/line-chart",
+        "props": {
+          "title": "Kadar respons",
+          "unit": "Data rekaan · kumulatif",
+          "decimals": 1,
+          "suffix": "%",
+          "note": "Minggu 6",
+          "values": [
+            8.2,
+            20.6,
+            34.7,
+            50.5,
+            67.7,
+            86.4
+          ],
+          "labels": [
+            "Minggu 1",
+            "Minggu 6"
+          ]
+        }
+      },
+      {
+        "piece": "d3/donut",
+        "props": {
+          "title": "Sasaran tercapai",
+          "unit": "Data rekaan · peratus",
+          "value": 86.4,
+          "total": 100,
+          "decimals": 1,
+          "suffix": "%",
+          "label": "Kadar respons",
+          "note": "8,642 daripada 10,000 · baki 1,358"
+        }
+      },
+      {
+        "piece": "d3/dot-grid",
+        "props": {
+          "title": "Premis tidak aktif",
+          "unit": "Data rekaan · 100 premis",
+          "value": 14,
+          "total": 100,
+          "cols": 10,
+          "label": "Tutup atau\nberpindah"
+        }
+      },
+      {
+        "piece": "d3/ranking",
+        "props": {
+          "title": "Respons ikut zon",
+          "unit": "Data rekaan · peratus",
+          "highlight": 0,
+          "decimals": 1,
+          "suffix": "%",
+          "items": [
+            {
+              "label": "Zon A",
+              "value": 92.4
+            },
+            {
+              "label": "Zon B",
+              "value": 89.1
+            },
+            {
+              "label": "Zon C",
+              "value": 86.3
+            },
+            {
+              "label": "Zon D",
+              "value": 81.7
+            },
+            {
+              "label": "Zon E",
+              "value": 78.9
+            }
+          ]
+        }
+      },
+      {
+        "piece": "d3/steps",
+        "props": {
+          "title": "Aliran kerja luar",
+          "unit": "Proses · empat langkah",
+          "steps": [
+            {
+              "label": "Agih",
+              "note": "Kawasan kepada pasukan"
+            },
+            {
+              "label": "Lawat",
+              "note": "Premis dalam senarai"
+            },
+            {
+              "label": "Semak",
+              "note": "Borang sebelum hantar"
+            },
+            {
+              "label": "Hantar",
+              "note": "Ke ibu pejabat"
+            }
+          ]
+        }
+      },
+      {
+        "piece": "d3/versus",
+        "props": {
+          "title": "Fasa 1 lawan Fasa 2",
+          "unit": "Purata borang sehari",
+          "decimals": 0,
+          "winner": 1,
+          "a": {
+            "name": "Fasa 1",
+            "value": 168,
+            "note": "24 pegawai"
+          },
+          "b": {
+            "name": "Fasa 2",
+            "value": 249,
+            "note": "31 pegawai"
+          },
+          "rows": [
+            {
+              "label": "Kes susulan",
+              "a": "412",
+              "b": "187"
+            },
+            {
+              "label": "Tempoh",
+              "a": "3 minggu",
+              "b": "3 minggu"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}
