@@ -10,9 +10,9 @@ Pautan telah diperiksa wujud (`git ls-remote`). Lesen **belum disemak** untuk se
 |---|---|---|---|---|
 | 01 | Remotion | Video dengan React | https://github.com/remotion-dev/remotion | Tidak dipasang. **Lesen khas** (percuma untuk individu dan syarikat kecil sahaja). Semak dahulu |
 | 02 | Remotion Skills | Skill video untuk agen | https://github.com/remotion-dev/skills | Tidak dipasang |
-| 03 | Anime.js | Koreografi dengan garis masa | https://github.com/juliangarnier/anime | Tidak dipasang |
-| 04 | Motion | Animasi UI dan peralihan susun atur | https://github.com/motiondivision/motion | Tidak dipasang |
-| 05 | Manim | Ilustrasi, persamaan, video penerangan | https://github.com/ManimCommunity/manim | Tidak dipasang |
+| 03 | Anime.js | Koreografi dengan garis masa | https://github.com/juliangarnier/anime | Templat gaya dalam Video-Motion-3 (lihat bahagian 14 pustaka di bawah) |
+| 04 | Motion | Animasi UI dan peralihan susun atur | https://github.com/motiondivision/motion | Templat gaya dalam Video-Motion-3 (lihat bahagian 14 pustaka di bawah) |
+| 05 | Manim | Ilustrasi, persamaan, video penerangan | https://github.com/ManimCommunity/manim | Gaya dalam `video/gaya-manim` repo ini. Lesen MIT |
 | 06 | Lottie (lottie-web) | Animasi vektor ringan | https://github.com/airbnb/lottie-web | Sudah tersedia dalam `motion-video` (`lib lottie`) |
 | 07 | Blender MCP | Claude bina dan edit adegan 3D | https://github.com/ahujasid/blender-mcp | Tidak dipasang. Perlu Blender di mesin anda |
 | 08 | Three.js | Adegan 3D dan kamera | https://github.com/mrdoob/three.js | Sudah tersedia dalam `motion-video` (`lib three`) |
@@ -37,3 +37,31 @@ Pautan telah diperiksa wujud (`git ls-remote`). Lesen **belum disemak** untuk se
 - **Remotion:** sudah diputuskan untuk tidak dipasang kerana lesen khas. Kalau mahu guna, semak kelayakan jabatan dahulu.
 - **Lesen:** belum disemak untuk repo selain Remotion. Semak fail `LICENSE` setiap repo sebelum guna untuk kerja rasmi.
 - **Bukan semua skill:** kebanyakan repo ini ialah pustaka, bukan skill agen. Hanya nombor 02 (Remotion Skills) yang berbentuk skill.
+
+## 14 pustaka animasi: gaya yang ditambah (14 Disember 2026)
+
+Lesen disemak pada 14 Disember 2026 melalui metadata npm/PyPI atau laman repo. Kod pihak ketiga **tidak disalin**:
+setiap gaya ditulis semula, dan pustaka dipasang melalui npm atau pip.
+
+| # | Pustaka | Repo | Lesen | Gaya ditambah di |
+|---|---|---|---|---|
+| 1 | affectUI | https://github.com/flohoeller/affectui-components | MIT | Video-motion-2: port tanpa pustaka (nombor bergolek, teks muncul, kilauan, grid hanyut) |
+| 2 | Motion | https://github.com/motiondivision/motion | MIT | Video-Motion-3 `video-tools/gaya/motion` (pegas); Video-motion-2 (pegas tanpa pustaka) |
+| 3 | anime.js | https://github.com/juliangarnier/anime | MIT | Video-Motion-3 `video-tools/gaya/anime`; Video-motion-2 (riak grid tanpa pustaka) |
+| 4 | Remotion Skills | https://github.com/remotion-dev/skills | Tidak dinyatakan di laman yang disemak | Tidak ditambah. Ini arahan untuk agen AI, bukan gaya video. Remotion sendiri perlu lesen syarikat bagi organisasi lebih 3 orang |
+| 5 | lottie-web | https://github.com/airbnb/lottie-web | MIT | Video-Motion-3 `video-tools/gaya/lottie` |
+| 6 | Manim | https://github.com/ManimCommunity/manim | MIT | Repo ini: `video/gaya-manim` |
+| 7 | Motion Canvas | https://github.com/motion-canvas/motion-canvas | MIT | Video-motion-2: gaya garis masa (`all`, `sequence`, `waitFor`) tanpa pustaka |
+| 8 | Konva | https://github.com/konvajs/konva | MIT | Video-Motion-3 `video-tools/gaya/konva` |
+| 9 | Two.js | https://github.com/jonobr1/two.js | MIT | Video-Motion-3 `video-tools/gaya/two` |
+| 10 | gifenc | https://github.com/mattdesl/gifenc | MIT | Video-Motion-3 `video-tools/gaya/ke-gif.mjs` (eksport GIF) |
+| 11 | Shifty | https://github.com/jeremyckahn/shifty | MIT | Video-Motion-3 `video-tools/gaya/shifty` |
+| 12 | Lume | https://github.com/lume/lume | MIT | Tidak ditambah: masih alpha (0.3.0-alpha), Three.js sudah meliputi 3D |
+| 13 | TweenJS (CreateJS) | https://github.com/CreateJS/TweenJS | MIT | Video-Motion-3 `video-tools/gaya/tweenjs`. Pustaka sudah lama tidak dikemas kini |
+| 14 | Ola | https://github.com/franciscop/ola | MIT | Video-Motion-3 `video-tools/gaya/ola` |
+
+Pembahagian:
+
+- **Video-Motion (repo ini):** Manim, kerana repo ini sudah ada `video/manim-demo` dan alat Python.
+- **Video-motion-2:** skill `motion-design` guna enjin `seek(t)` tanpa pustaka, jadi gaya yang sesuai ditulis semula di sana.
+- **Video-Motion-3:** `video-tools` berasaskan npm, jadi pustaka JavaScript dipasang terus dan setiap satu ada templat.
