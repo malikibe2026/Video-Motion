@@ -26,3 +26,8 @@ scripts/measure_grid.py
 scripts/measure_reference.py
 video/gaya-manim/media/
 video/gaya-blotato/out/*-adegan*.png
+video/dakwah-lisan/out/*
+!video/dakwah-lisan/out/dakwah-lisan.mp4
+!video/dakwah-lisan/out/dakwah-lisan-compressed.mp4
+!video/dakwah-lisan/out/thumbnail.png
+!video/dakwah-lisan/out/sheet.png

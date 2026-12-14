@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ms" class="light">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="../base.css">
+  <link rel="stylesheet" href="../ui.css">
+  <link rel="stylesheet" href="../lisan.css">
+  <script src="../icons.js"></script>
+  <script src="../motion.js"></script>
+  <script src="../teks.js"></script>
+  <style>
+    .resit {
+      left: var(--kiri); top: 330px; width: var(--lebar);
+      padding: 44px 54px 70px;
+      border-radius: 28px 28px 0 0;
+      mask:
+        linear-gradient(black, black) top / 100% calc(100% - 22px) no-repeat,
+        conic-gradient(from -45deg at 50% 100%, black 90deg, transparent 0) bottom / 44px 22px repeat-x;
+      font-family: var(--mono);
+    }
+    .resit .atas { font: 500 32px/1 var(--mono); letter-spacing: 0.14em; display: flex; justify-content: space-between; }
+    .resit .atas b { color: var(--accent-ink); font-weight: 500; }
+    .resit hr { border: 0; border-top: 3px dashed var(--fog); margin: 30px 0; }
+    .resit .angka { font: 800 228px/0.9 var(--font); letter-spacing: -0.045em; font-variant-numeric: tabular-nums; display: block; }
+    .resit .bawah { font: 400 34px/1.2 var(--mono); margin-top: 22px; }
+    .resit .sumber { font: 400 28px/1.2 var(--mono); color: var(--muted); }
+    .resit .status { font: 500 30px/1 var(--mono); letter-spacing: 0.14em; color: var(--muted); height: 92px; display: flex; align-items: center; }
+    .tajuk.h1 { position: absolute; left: var(--kiri); width: var(--lebar); top: 1112px; font-size: 100px; }
+    .cop.c1 { left: 408px; top: 912px; }
+  </style>
+</head>
+<body data-mula="0" data-jumlah="60">
+  <div class="bg"></div>
+  <div class="lajur"></div>
+  <header class="kepala"><span data-teks="label"></span><span class="rec"><i class="titik"></i><span data-jam>REC 00:00</span></span></header>
+
+  <main class="stage">
+    <section class="kad resit m pegas" style="--in:toss-in; --t:calc(-1 * var(--in-dur)); --out:toss-out; --out-t:6.55s; --dur-out:0.4s">
+      <div class="atas"><span data-teks="hook.atas"></span><b>●</b></div>
+      <hr>
+      <span class="angka" data-nombor="hook.nombor" data-dari="hook.dari" data-at="0" data-dur="2.6">16,000</span>
+      <div class="bawah" data-teks="hook.bawah"></div>
+      <hr>
+      <div class="sumber" data-teks="hook.sumber"></div>
+      <hr>
+      <div class="status">STATUS:</div>
+    </section>
+    <div class="cop c1 m" data-overlap-ok style="--in:slam; --t:2.0s; --in-dur:0.45s; --out:fade-out; --out-t:6.55s; --dur-out:0.4s" data-teks="hook.cop"></div>
+  </main>
+
+  <h1 class="tajuk h1" data-teks="hook.tajuk" data-split="words" data-in="rise" data-t="0.5" data-stagger="0.14" data-out="sink-out"></h1>
+
+  <footer class="kaki"><div class="bar"><i></i></div><span>01 / 06</span></footer>
+  <script src="../lisan.js"></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ms" class="light">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="../base.css">
+  <link rel="stylesheet" href="../ui.css">
+  <link rel="stylesheet" href="../lisan.css">
+  <script src="../icons.js"></script>
+  <script src="../motion.js"></script>
+  <script src="../teks.js"></script>
+  <style>
+    .resit {
+      padding: 44px 54px 70px;
+      border-radius: 28px 28px 0 0;
+      mask:
+        linear-gradient(black, black) top / 100% calc(100% - 22px) no-repeat,
+        conic-gradient(from -45deg at 50% 100%, black 90deg, transparent 0) bottom / 44px 22px repeat-x;
+    }
+    .resit .atas { font: 500 32px/1 var(--mono); letter-spacing: 0.14em; display: flex; justify-content: space-between; }
+    .resit .atas b { color: var(--accent-ink); font-weight: 500; }
+    .resit hr { border: 0; border-top: 3px dashed var(--fog); margin: 30px 0; }
+    .tajuk.h6 { font-size: 124px; }
+    .resit .status { font: 500 30px/1 var(--mono); letter-spacing: 0.14em; color: var(--muted); height: 104px; display: flex; align-items: center; position: relative; }
+    .cop.c6 { left: 318px; top: 800px; font-size: 70px; }
+    .ajak { font-weight: 750; font-size: 50px; letter-spacing: -0.02em; display: flex; gap: 18px; align-items: center; margin-top: 10px; }
+    .ajak [data-icon] { color: var(--accent); font-size: 46px; --icon-stroke: 2.4; }
+    .rujukan6 { font: 400 28px/1.35 var(--mono); color: var(--muted); letter-spacing: 0.03em; }
+  </style>
+</head>
+<body data-mula="53" data-jumlah="60">
+  <div class="bg"></div>
+  <div class="lajur"></div>
+  <header class="kepala"><span data-teks="label"></span><span class="rec"><i class="titik"></i><span data-jam>REC 00:00</span></span></header>
+
+  <main class="aliran" style="top: 330px; gap: 44px">
+    <section class="kad alir resit m pegas" style="--in:toss-in; --t:-0.3s">
+      <div class="atas"><span data-teks="tutup.atas"></span><b>●</b></div>
+      <hr>
+      <h2 class="tajuk h6" data-teks="tutup.tajuk" data-split="words" data-in="rise" data-t="0.05" data-stagger="0.13"></h2>
+      <hr>
+      <div class="status">STATUS:</div>
+    </section>
+    <div class="ajak m" style="--in:rise; --t:2.0s"><i data-icon="share-2"></i><span data-teks="tutup.ajak"></span></div>
+    <div class="rujukan6 m" style="--in:rise; --t:2.3s" data-teks="tutup.rujukan"></div>
+  </main>
+  <div class="cop c6 m" data-overlap-ok style="--in:slam; --t:1.4s; --in-dur:0.45s" data-teks="tutup.cop"></div>
+
+  <footer class="kaki"><div class="bar"><i></i></div><span>06 / 06</span></footer>
+  <script src="../lisan.js"></script>
+</body>
+</html>

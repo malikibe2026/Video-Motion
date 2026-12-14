@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ms" class="light">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="../base.css">
+  <link rel="stylesheet" href="../ui.css">
+  <link rel="stylesheet" href="../lisan.css">
+  <script src="../icons.js"></script>
+  <script src="../motion.js"></script>
+  <script src="../teks.js"></script>
+  <style>
+    .tajuk.h5 { font-size: 80px; }
+    .senarai { display: grid; gap: 26px; margin-top: 14px; }
+    .tukar { height: 186px; display: grid; grid-template-columns: 1fr 132px 1fr; align-items: center; gap: 26px; padding: 0 34px; }
+    .buruk { position: relative; justify-self: start; font-weight: 600; font-size: 44px; color: var(--muted); }
+    .buruk i { position: absolute; left: -6px; right: -6px; top: 52%; height: 6px; background: var(--accent); border-radius: 3px; transform-origin: left center; }
+    .suis { width: 132px; height: 72px; border-radius: 36px; background: var(--fog); position: relative; }
+    .suis u { position: absolute; inset: 0; border-radius: 36px; background: var(--accent); }
+    .suis s { position: absolute; left: 8px; top: 8px; width: 56px; height: 56px; border-radius: 50%; background: #fff; box-shadow: 0 3px 8px rgb(42 27 27 / 0.25); }
+    @keyframes suis-on { to { left: 68px; } }
+    .baik { justify-self: end; font-weight: 800; font-size: 48px; letter-spacing: -0.02em; }
+  </style>
+</head>
+<body data-mula="44" data-jumlah="60">
+  <div class="bg"></div>
+  <div class="lajur"></div>
+  <header class="kepala"><span data-teks="label"></span><span class="rec"><i class="titik"></i><span data-jam>REC 00:00</span></span></header>
+
+  <div class="bab m" style="--in:rise; --t:-0.3s; --out:fade-out; --out-t:8.55s; --dur-out:0.4s"><b>04</b><span data-teks="ganti.kicker"></span></div>
+  <main class="aliran m" style="--out:toss-out; --out-t:8.55s; --dur-out:0.4s">
+    <h2 class="tajuk h5" data-teks="ganti.tajuk" data-split="words" data-in="rise" data-t="-0.1" data-stagger="0.09"></h2>
+    <div class="senarai">
+      <div class="kad alir tukar m pegas" style="--in:toss-in; --t:0.10s">
+        <span class="buruk"><span data-teks="ganti.pasangan.0.0"></span><i data-overlap-ok class="m grow-x-origin" style="--in:grow-x; --t:1.90s; --in-dur:0.35s"></i></span>
+        <span class="suis"><u class="m" style="--in:fade; --t:2.15s; --in-dur:0.3s"></u><s style="animation: suis-on 0.4s var(--spring) 2.15s both"></s></span>
+        <span class="baik m" style="--in:rise; --t:2.35s" data-teks="ganti.pasangan.0.1"></span>
+      </div>
+      <div class="kad alir tukar m pegas" style="--in:toss-in; --t:0.25s">
+        <span class="buruk"><span data-teks="ganti.pasangan.1.0"></span><i data-overlap-ok class="m grow-x-origin" style="--in:grow-x; --t:3.40s; --in-dur:0.35s"></i></span>
+        <span class="suis"><u class="m" style="--in:fade; --t:3.65s; --in-dur:0.3s"></u><s style="animation: suis-on 0.4s var(--spring) 3.65s both"></s></span>
+        <span class="baik m" style="--in:rise; --t:3.85s" data-teks="ganti.pasangan.1.1"></span>
+      </div>
+      <div class="kad alir tukar m pegas" style="--in:toss-in; --t:0.40s">
+        <span class="buruk"><span data-teks="ganti.pasangan.2.0"></span><i data-overlap-ok class="m grow-x-origin" style="--in:grow-x; --t:4.90s; --in-dur:0.35s"></i></span>
+        <span class="suis"><u class="m" style="--in:fade; --t:5.15s; --in-dur:0.3s"></u><s style="animation: suis-on 0.4s var(--spring) 5.15s both"></s></span>
+        <span class="baik m" style="--in:rise; --t:5.35s" data-teks="ganti.pasangan.2.1"></span>
+      </div>
+    </div>
+  </main>
+
+  <footer class="kaki"><div class="bar"><i></i></div><span>05 / 06</span></footer>
+  <script src="../lisan.js"></script>
+</body>
+</html>

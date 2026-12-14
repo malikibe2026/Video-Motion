@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ms" class="light">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="../base.css">
+  <link rel="stylesheet" href="../ui.css">
+  <link rel="stylesheet" href="../lisan.css">
+  <script src="../icons.js"></script>
+  <script src="../motion.js"></script>
+  <script src="../teks.js"></script>
+  <style>
+    .k-ayat { padding: 58px 40px 40px; text-align: center; }
+    .k-ayat .arab { font-family: var(--quran); font-size: 84px; line-height: 2.0; }
+    .makna { font-size: 41px; --tanda-t: 6.2s; }
+    .kredit { font: 400 28px/1.2 var(--mono); color: var(--muted); letter-spacing: 0.04em; }
+  </style>
+</head>
+<body data-mula="7" data-jumlah="60">
+  <div class="bg"></div>
+  <div class="lajur"></div>
+  <header class="kepala"><span data-teks="label"></span><span class="rec"><i class="titik"></i><span data-jam>REC 00:00</span></span></header>
+
+  <div class="bab m" style="--in:rise; --t:-0.3s; --out:fade-out; --out-t:12.55s; --dur-out:0.4s"><b>01</b><span data-teks="ayat.kicker"></span></div>
+  <main class="aliran m" style="--out:toss-out; --out-t:12.55s; --dur-out:0.4s">
+    <section class="kad alir k-ayat m pegas" style="--in:toss-in; --t:-0.25s">
+      <p class="arab" lang="ar" data-teks="ayat.arab" data-split="words" data-in="rise" data-t="-0.3" data-stagger="0.16"></p>
+      <hr class="garis">
+      <div class="rujuk merah m" style="--in:rise; --t:2.3s" data-teks="ayat.rujukan"></div>
+    </section>
+    <p class="makna" data-teks="ayat.makna" data-split="words" data-in="rise" data-t="2.9" data-stagger="0.04"></p>
+    <div class="kredit m" style="--in:rise; --t:4.3s" data-teks="ayat.terjemahan"></div>
+  </main>
+
+  <footer class="kaki"><div class="bar"><i></i></div><span>02 / 06</span></footer>
+  <script src="../lisan.js"></script>
+</body>
+</html>

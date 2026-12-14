@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ms" class="light">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="../base.css">
+  <link rel="stylesheet" href="../ui.css">
+  <link rel="stylesheet" href="../lisan.css">
+  <script src="../icons.js"></script>
+  <script src="../motion.js"></script>
+  <script src="../teks.js"></script>
+  <style>
+    .tajuk.h4 { font-size: 78px; }
+    .k-semak { padding: 36px 44px 30px; }
+    .k-semak .atas { display: flex; justify-content: space-between; font: 500 30px/1 var(--mono); letter-spacing: 0.14em; }
+    .k-semak .atas b { color: var(--accent-ink); font-weight: 500; }
+    .baris { display: grid; grid-template-columns: 74px 1fr; column-gap: 30px; align-items: center; height: 142px; border-bottom: 2px solid var(--stone); }
+    .baris:last-of-type { border-bottom: 0; }
+    .kotak { width: 70px; height: 70px; border: 5px solid var(--fg); border-radius: 14px; position: relative; grid-row: span 2; }
+    .kotak svg { position: absolute; inset: -14px -6px -2px -2px; width: 92px; height: 92px; overflow: visible; }
+    .kotak path { stroke: var(--accent); stroke-width: 11; }
+    .baris b { font-weight: 780; font-size: 56px; letter-spacing: -0.02em; line-height: 1; align-self: end; }
+    .baris span.sub { font-weight: 500; font-size: 33px; color: var(--muted); align-self: start; margin-top: 8px; }
+    .status { font: 500 30px/1 var(--mono); letter-spacing: 0.14em; color: var(--muted); height: 96px; display: flex; align-items: center; }
+    .cop.c4 { left: 372px; top: 1124px; font-size: 80px; }
+  </style>
+</head>
+<body data-mula="33" data-jumlah="60">
+  <div class="bg"></div>
+  <div class="lajur"></div>
+  <header class="kepala"><span data-teks="label"></span><span class="rec"><i class="titik"></i><span data-jam>REC 00:00</span></span></header>
+
+  <div class="bab m" style="--in:rise; --t:-0.3s; --out:fade-out; --out-t:10.55s; --dur-out:0.4s"><b>03</b><span data-teks="semak.kicker"></span></div>
+  <main class="aliran m" style="--out:toss-out; --out-t:10.55s; --dur-out:0.4s">
+    <h2 class="tajuk h4" data-teks="semak.tajuk" data-split="words" data-in="rise" data-t="-0.1" data-stagger="0.1"></h2>
+    <section class="kad alir k-semak m pegas" style="--in:toss-in; --t:0.3s">
+      <div class="atas"><span data-teks="semak.kad"></span><b data-kira>0/3</b></div>
+      <hr class="garis">
+      <div class="baris m" style="--in:rise; --t:0.65s"><span class="kotak"><svg viewBox="0 0 80 80"><path class="stroke m" pathLength="1" style="--in:draw; --t:3.0s; --in-dur:0.45s" d="M14 42 L33 60 L70 14"/></svg></span><b data-teks="semak.item.0.0"></b><span class="sub" data-teks="semak.item.0.1"></span></div>
+      <div class="baris m" style="--in:rise; --t:0.8s"><span class="kotak"><svg viewBox="0 0 80 80"><path class="stroke m" pathLength="1" style="--in:draw; --t:5.3s; --in-dur:0.45s" d="M14 42 L33 60 L70 14"/></svg></span><b data-teks="semak.item.1.0"></b><span class="sub" data-teks="semak.item.1.1"></span></div>
+      <div class="baris m" style="--in:rise; --t:0.95s"><span class="kotak"><svg viewBox="0 0 80 80"><path class="stroke m" pathLength="1" style="--in:draw; --t:7.6s; --in-dur:0.45s" d="M14 42 L33 60 L70 14"/></svg></span><b data-teks="semak.item.2.0"></b><span class="sub" data-teks="semak.item.2.1"></span></div>
+      <hr class="garis" style="margin:10px 0 0">
+      <div class="status">KEPUTUSAN:</div>
+    </section>
+  </main>
+  <div class="cop c4 m" data-overlap-ok style="--in:slam; --t:8.7s; --in-dur:0.45s; --out:fade-out; --out-t:10.55s; --dur-out:0.4s" data-teks="semak.cop"></div>
+
+  <footer class="kaki"><div class="bar"><i></i></div><span>04 / 06</span></footer>
+  <script src="../lisan.js"></script>
+  <script>
+    (() => {
+      const el = document.querySelector('[data-kira]');
+      const masa = [3.2, 5.5, 7.8];
+      window.__video.on((ms) => { el.textContent = masa.filter((t) => ms / 1000 >= t).length + '/3'; });
+    })();
+  </script>
+</body>
+</html>

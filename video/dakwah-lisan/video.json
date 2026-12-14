@@ -1,0 +1,15 @@
+{
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "output": "out/dakwah-lisan.mp4",
+  "sfx": false,
+  "scenes": [
+    { "file": "scenes/01-rekod.html", "duration": 7 },
+    { "file": "scenes/02-ayat.html", "duration": 13 },
+    { "file": "scenes/03-hadis.html", "duration": 13 },
+    { "file": "scenes/04-semak.html", "duration": 11 },
+    { "file": "scenes/05-ganti.html", "duration": 9 },
+    { "file": "scenes/06-tutup.html", "duration": 7 }
+  ]
+}

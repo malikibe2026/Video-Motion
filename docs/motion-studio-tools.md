@@ -75,3 +75,9 @@ Pembahagian:
 Berbeza dengan 14 pustaka di atas, **kod Blotato disalin** (kit, carta D3, fon OFL) bersama `LICENSE` MIT.
 Dua fail carta diubah suai sedikit untuk teks Bahasa Malaysia. Butiran ada dalam `video/gaya-blotato/README.md`.
 Tema `gta6` (meniru seni kulit GTA VI) dan kit UI ChatGPT, Claude dan Instagram tidak diambil kerana risiko tanda dagangan.
+
+### Contoh guna: video dakwah "Menjaga Lisan"
+
+`video/dakwah-lisan` memakai gaya `newsprint` (palet, fon, kad putih, cop merah) dengan skill `motion-video`:
+60 saat, 9:16, tanpa audio. Teks ayat, hadis dan rujukan berada dalam `teks.js`. Sumber dan senarai semak sebelum
+siar ada dalam `video/dakwah-lisan/README.md`.
