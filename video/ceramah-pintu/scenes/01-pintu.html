@@ -10,9 +10,9 @@
   <script src="../teks.js"></script>
   <style>
     .tajuk.h1 { position: absolute; left: var(--kiri); width: var(--lebar); top: 352px; font-size: 108px; z-index: 5; }
-    .pintu { animation: pintu-buka 7s var(--ease-inout) 0s both; }
+    .pintu { animation: pintu-buka 6.92s var(--ease-inout) 0s both; }
     @keyframes pintu-buka { from { --buka: 16; } to { --buka: 58; } }
-    .sinar { left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 540px 1010px; animation: rays-turn 7s linear both; }
+    .sinar { left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 540px 1010px; animation: rays-turn 6.92s linear both; }
     @keyframes rays-turn { to { rotate: 5deg; } }
   </style>
 </head>
@@ -22,7 +22,7 @@
   <header class="kepala"><span data-teks="label"></span><b>01 / 08</b><i class="maju"></i></header>
 
   <div class="bab"><b>●</b><span data-teks="pintu.penceramah"></span></div>
-  <h1 class="tajuk h1 m" data-teks="pintu.tajuk" style="--out:sink-out; --out-t:6.5s; --dur-out:0.45s"></h1>
+  <h1 class="tajuk h1 m" data-teks="pintu.tajuk" style="--out:sink-out; --out-t:6.4s; --dur-out:0.45s"></h1>
 
   <main class="stage">
     <svg class="sinar" viewBox="0 0 1080 1920">
@@ -89,6 +89,7 @@
   </main>
 
   <div class="captions" data-captions="../out/voice/words.json" data-max="5"></div>
+  <script src="../out/anchors.js"></script>
   <script src="../pintu.js"></script>
 </body>
 </html>

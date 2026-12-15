@@ -38,3 +38,7 @@ video/ceramah-pintu/out/*
 !video/ceramah-pintu/out/sheet.png
 !video/ceramah-pintu/out/subtitles.srt
 !video/ceramah-pintu/out/subtitles.vtt
+!video/ceramah-pintu/out/anchors.js
+!video/ceramah-pintu/out/voice/
+video/ceramah-pintu/out/voice/*
+!video/ceramah-pintu/out/voice/words.json

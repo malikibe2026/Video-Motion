@@ -1,40 +1,33 @@
 {
-  "nota": "Sari kata video. Masa dalam saat video (0 = awal). Ubah teks atau masa, kemudian jalankan: node tools/sarikata.mjs",
+  "nota": "Teks sari kata, satu baris skrip suara setiap kiu. Masa datang daripada suara (out/voice/words.json, hasil transcribe). \"masa\" pilihan: masa setiap perkataan dalam saat fail suara, untuk baris yang Whisper salah dengar. Selepas transcribe, jalankan: node tools/sarikata.mjs, kemudian node tools/timeline.mjs 3.5",
   "kiu": [
-    { "mula": 0.5,  "tamat": 3.1,  "teks": "Doa kita belum dimakbulkan?" },
-    { "mula": 3.3,  "tamat": 6.9,  "teks": "Jangan gelisah. Jangan putus asa. Jangan kecil hati." },
-
-    { "mula": 7.3,  "tamat": 9.1,  "teks": "Nikmat itu ujian." },
-    { "mula": 9.3,  "tamat": 11.1, "teks": "Musibah juga ujian." },
-    { "mula": 11.3, "tamat": 13.9, "teks": "Iman terbukti benar ketika diuji." },
-    { "mula": 14.3, "tamat": 20.7, "teks": "“Patutkah manusia menyangka mereka dibiarkan hanya berkata ‘Kami beriman’, sedang mereka tidak diuji?”" },
-
-    { "mula": 21.3, "tamat": 25.3, "teks": "Mudah untuk berdoa, tetapi sukar untuk terus berdiri di pintu-Nya." },
-    { "mula": 25.5, "tamat": 27.0, "teks": "Manusia tergesa-gesa." },
-    { "mula": 27.2, "tamat": 30.0, "teks": "Belum tiba, sudah kata doanya tak dimakbulkan." },
-    { "mula": 30.2, "tamat": 32.4, "teks": "Doa itu merayu, bukan memberi perintah." },
-    { "mula": 32.6, "tamat": 34.8, "teks": "Dia Tuhan. Kita hamba." },
-
-    { "mula": 35.3, "tamat": 37.9, "teks": "Seorang anak 6 tahun minta Mercedes baharu." },
-    { "mula": 38.1, "tamat": 40.3, "teks": "Ibu bapanya tak beri. Kejamkah mereka?" },
-    { "mula": 40.5, "tamat": 43.1, "teks": "Tidak. Mereka kasihan, dia belum layak." },
-    { "mula": 43.3, "tamat": 46.8, "teks": "Allah ada hikmah ketika memberi, dan ketika tidak memberi." },
-
-    { "mula": 47.3, "tamat": 50.9, "teks": "Nabi Ibrahim berdoa agar diutus seorang Rasul di Makkah." },
-    { "mula": 51.1, "tamat": 54.5, "teks": "Doa itu dimakbulkan ribuan tahun kemudian: Nabi Muhammad SAW." },
-    { "mula": 54.7, "tamat": 58.1, "teks": "Nabi Zakaria dikurniakan Yahya ketika usianya sekitar 90 tahun." },
-    { "mula": 58.3, "tamat": 60.8, "teks": "Mereka tidak berganjak dari pintu-Nya." },
-
-    { "mula": 61.3, "tamat": 65.3, "teks": "Di Hudaibiyah, Nabi SAW dan para sahabat dihalang masuk ke Makkah." },
-    { "mula": 65.5, "tamat": 68.9, "teks": "Zahirnya kalah. Allah menamakannya kemenangan yang nyata." },
-    { "mula": 69.1, "tamat": 73.3, "teks": "Dalam 2 tahun damai, lebih ramai memeluk Islam berbanding 19 tahun sebelumnya." },
-    { "mula": 73.5, "tamat": 75.8, "teks": "Kemudian, Makkah dibuka." },
-
-    { "mula": 76.3, "tamat": 78.7, "teks": "Bila berlaku yang tidak dirancang, ucapkanlah:" },
-    { "mula": 78.9, "tamat": 82.7, "teks": "“Allah telah menetapkan, dan apa yang Dia kehendaki, Dia lakukan.”" },
-    { "mula": 82.9, "tamat": 85.8, "teks": "Lihat hikmah di sebaliknya, bukan zahirnya sahaja." },
-
-    { "mula": 86.3, "tamat": 89.1, "teks": "Diberi, kita syukur. Belum diberi, kita reda." },
-    { "mula": 89.3, "tamat": 92.6, "teks": "Tetaplah di pintu-Nya, dan berbaik sangka." }
+    {"teks": "Doa kita belum dimakbulkan?"},
+    {"teks": "Jangan gelisah. Jangan putus asa. Jangan kecil hati."},
+    {"teks": "Nikmat itu ujian."},
+    {"teks": "Musibah juga ujian."},
+    {"teks": "Iman terbukti benar ketika diuji."},
+    {"teks": "“Patutkah manusia menyangka mereka dibiarkan hanya berkata ‘Kami beriman’, sedang mereka tidak diuji?”"},
+    {"teks": "Mudah untuk berdoa, tetapi sukar untuk terus berdiri di pintu-Nya."},
+    {"teks": "Manusia tergesa-gesa."},
+    {"teks": "Belum tiba, sudah kata doanya tak dimakbulkan."},
+    {"teks": "Doa itu merayu, bukan memberi perintah."},
+    {"teks": "Dia Tuhan. Kita hamba."},
+    {"teks": "Seorang anak 6 tahun minta Mercedes baharu.", "masa": [[38.44, 38.74], [38.76, 39.02], [39.02, 39.34], [39.34, 39.68], [39.68, 39.96], [39.96, 40.36], [40.36, 40.87]]},
+    {"teks": "Ibu bapanya tak beri. Kejamkah mereka?"},
+    {"teks": "Tidak. Mereka kasihan, dia belum layak."},
+    {"teks": "Allah ada hikmah ketika memberi, dan ketika tidak memberi."},
+    {"teks": "Nabi Ibrahim berdoa agar diutus seorang Rasul di Makkah."},
+    {"teks": "Doa itu dimakbulkan ribuan tahun kemudian: Nabi Muhammad SAW."},
+    {"teks": "Nabi Zakaria dikurniakan Yahya ketika usianya sekitar 90 tahun."},
+    {"teks": "Mereka tidak berganjak dari pintu-Nya."},
+    {"teks": "Di Hudaibiyah, Nabi SAW dan para sahabat dihalang masuk ke Makkah."},
+    {"teks": "Zahirnya kalah. Allah menamakannya kemenangan yang nyata."},
+    {"teks": "Dalam 2 tahun damai, lebih ramai memeluk Islam berbanding 19 tahun sebelumnya."},
+    {"teks": "Kemudian, Makkah dibuka."},
+    {"teks": "Bila berlaku yang tidak dirancang, ucapkanlah:"},
+    {"teks": "“Allah telah menetapkan, dan apa yang Dia kehendaki, Dia lakukan.”"},
+    {"teks": "Lihat hikmah di sebaliknya, bukan zahirnya sahaja."},
+    {"teks": "Diberi, kita syukur. Belum diberi, kita reda."},
+    {"teks": "Tetaplah di pintu-Nya, dan berbaik sangka."}
   ]
 }

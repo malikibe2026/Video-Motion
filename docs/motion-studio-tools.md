@@ -84,7 +84,8 @@ siar ada dalam `video/dakwah-lisan/README.md`.
 
 ### Contoh guna: ringkasan ceramah "Di Pintu-Nya"
 
-`video/ceramah-pintu` meringkaskan ceramah YouTube (transkrip diambil dengan TinyFish) dalam 95 saat, 9:16, dengan
-sari kata dalam video dan fail `.srt`/`.vtt`. Setiap bab memakai gaya repo yang berlainan dalam satu palet Newsprint:
+`video/ceramah-pintu` meringkaskan ceramah YouTube (transkrip diambil dengan TinyFish) dalam 114.5 saat, 9:16, dengan
+suara bacaan dan sari kata yang ikut masa suara (dalam video dan fail `.srt`/`.vtt`). Panjang babak ditetapkan
+oleh `transcribe` dan `tools/timeline.mjs` daripada suara. Setiap bab memakai gaya repo yang berlainan dalam satu palet Newsprint:
 Newsprint, Manim (kapur), Glass, Tech (garis cahaya) dan carta gaya `statistik-ujian`. Ringkasan bertulis dan senarai
 semak sebelum siar ada dalam `video/ceramah-pintu/ringkasan.md` dan `README.md`.

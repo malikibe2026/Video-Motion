@@ -4,14 +4,43 @@
   "fps": 30,
   "output": "out/di-pintu-nya.mp4",
   "sfx": false,
+  "voiceover": {
+    "file": "audio/suara-sari-kata.wav",
+    "start": 0.4,
+    "script": "audio/suara-sari-kata.srt"
+  },
   "scenes": [
-    { "file": "scenes/01-pintu.html", "duration": 7 },
-    { "file": "scenes/02-ujian.html", "duration": 14 },
-    { "file": "scenes/03-adab.html", "duration": 14 },
-    { "file": "scenes/04-analogi.html", "duration": 12 },
-    { "file": "scenes/05-sejarah.html", "duration": 14 },
-    { "file": "scenes/06-hudaibiyah.html", "duration": 15 },
-    { "file": "scenes/07-hikmah.html", "duration": 10 },
-    { "file": "scenes/08-tutup.html", "duration": 9 }
+    {
+      "file": "scenes/01-pintu.html",
+      "duration": 6.966666666666667
+    },
+    {
+      "file": "scenes/02-ujian.html",
+      "duration": 14.6
+    },
+    {
+      "file": "scenes/03-adab.html",
+      "duration": 16.733333333333334
+    },
+    {
+      "file": "scenes/04-analogi.html",
+      "duration": 14.433333333333334
+    },
+    {
+      "file": "scenes/05-sejarah.html",
+      "duration": 18.8
+    },
+    {
+      "file": "scenes/06-hudaibiyah.html",
+      "duration": 19.9
+    },
+    {
+      "file": "scenes/07-hikmah.html",
+      "duration": 12.2
+    },
+    {
+      "file": "scenes/08-tutup.html",
+      "duration": 10.866666666666667
+    }
   ]
 }

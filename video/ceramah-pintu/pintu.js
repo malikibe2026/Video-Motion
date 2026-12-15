@@ -20,9 +20,12 @@
     if (v != null) el.dataset.count = v;
   }
 
-  // Kepala: "01 / 08" dan bar kemajuan = (data-mula adegan + ms) / data-jumlah.
-  const mula = Number(document.body.dataset.mula ?? 0);
-  const jumlah = Number(document.body.dataset.jumlah ?? 95);
+  // Kepala: bar kemajuan = (mula babak + ms) / jumlah video. Mula dan jumlah datang daripada out/anchors.js
+  // (tools/timeline.mjs, ikut suara); tanpanya, data-mula pada <body> dan jumlah 114.5 s.
+  const S = window.__SCENES;
+  const id = decodeURIComponent(location.pathname.split('/').pop().replace(/\.html$/, ''));
+  const mula = S?.[id] ? S[id].start : Number(document.body.dataset.mula ?? 0);
+  const jumlah = S ? Object.values(S).reduce((n, b) => n + b.dur, 0) : Number(document.body.dataset.jumlah ?? 114.5);
   const bar = document.querySelector('.kepala .maju');
   if (bar) window.__video.on((ms) => {
     bar.style.width = `${Math.min(100, ((mula + ms / 1000) / jumlah) * 100)}%`;

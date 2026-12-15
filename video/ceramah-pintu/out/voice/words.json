@@ -1,0 +1,974 @@
+{
+ "words": [
+  {
+   "text": "Doa",
+   "start": 0.4,
+   "end": 0.74
+  },
+  {
+   "text": "kita",
+   "start": 0.74,
+   "end": 0.98
+  },
+  {
+   "text": "belum",
+   "start": 0.98,
+   "end": 1.22
+  },
+  {
+   "text": "dimakbulkan?",
+   "start": 1.22,
+   "end": 2.13
+  },
+  {
+   "text": "Jangan",
+   "start": 2.727,
+   "end": 2.94
+  },
+  {
+   "text": "gelisah.",
+   "start": 2.94,
+   "end": 3.54
+  },
+  {
+   "text": "Jangan",
+   "start": 3.87,
+   "end": 4.12
+  },
+  {
+   "text": "putus",
+   "start": 4.12,
+   "end": 4.48
+  },
+  {
+   "text": "asa.",
+   "start": 4.48,
+   "end": 4.96
+  },
+  {
+   "text": "Jangan",
+   "start": 5.34,
+   "end": 5.72
+  },
+  {
+   "text": "kecil",
+   "start": 5.72,
+   "end": 6.12
+  },
+  {
+   "text": "hati.",
+   "start": 6.12,
+   "end": 6.478
+  },
+  {
+   "text": "Nikmat",
+   "start": 7.532,
+   "end": 8.06
+  },
+  {
+   "text": "itu",
+   "start": 8.06,
+   "end": 8.3
+  },
+  {
+   "text": "ujian.",
+   "start": 8.3,
+   "end": 9.03
+  },
+  {
+   "text": "Musibah",
+   "start": 9.367,
+   "end": 10.01
+  },
+  {
+   "text": "juga",
+   "start": 10.01,
+   "end": 10.26
+  },
+  {
+   "text": "ujian.",
+   "start": 10.26,
+   "end": 10.89
+  },
+  {
+   "text": "Iman",
+   "start": 11.562,
+   "end": 11.88
+  },
+  {
+   "text": "terbukti",
+   "start": 11.88,
+   "end": 12.4
+  },
+  {
+   "text": "benar",
+   "start": 12.4,
+   "end": 12.88
+  },
+  {
+   "text": "ketika",
+   "start": 12.88,
+   "end": 13.28
+  },
+  {
+   "text": "diuji.",
+   "start": 13.28,
+   "end": 13.82
+  },
+  {
+   "text": "“Patutkah",
+   "start": 14.65,
+   "end": 15.1
+  },
+  {
+   "text": "manusia",
+   "start": 15.1,
+   "end": 15.54
+  },
+  {
+   "text": "menyangka",
+   "start": 15.54,
+   "end": 16.14
+  },
+  {
+   "text": "mereka",
+   "start": 16.14,
+   "end": 16.5
+  },
+  {
+   "text": "dibiarkan",
+   "start": 16.5,
+   "end": 17.14
+  },
+  {
+   "text": "hanya",
+   "start": 17.14,
+   "end": 17.56
+  },
+  {
+   "text": "berkata",
+   "start": 17.56,
+   "end": 17.89
+  },
+  {
+   "text": "‘Kami",
+   "start": 18.41,
+   "end": 18.66
+  },
+  {
+   "text": "beriman’,",
+   "start": 18.66,
+   "end": 19.14
+  },
+  {
+   "text": "sedang",
+   "start": 19.74,
+   "end": 19.98
+  },
+  {
+   "text": "mereka",
+   "start": 19.98,
+   "end": 20.22
+  },
+  {
+   "text": "tidak",
+   "start": 20.22,
+   "end": 20.46
+  },
+  {
+   "text": "diuji?”",
+   "start": 20.46,
+   "end": 20.98
+  },
+  {
+   "text": "Mudah",
+   "start": 22.112,
+   "end": 22.58
+  },
+  {
+   "text": "untuk",
+   "start": 22.58,
+   "end": 22.78
+  },
+  {
+   "text": "berdoa,",
+   "start": 22.78,
+   "end": 23.28
+  },
+  {
+   "text": "tetapi",
+   "start": 23.28,
+   "end": 23.46
+  },
+  {
+   "text": "sukar",
+   "start": 24.1,
+   "end": 24.6
+  },
+  {
+   "text": "untuk",
+   "start": 24.6,
+   "end": 24.86
+  },
+  {
+   "text": "terus",
+   "start": 24.86,
+   "end": 25.24
+  },
+  {
+   "text": "berdiri",
+   "start": 25.24,
+   "end": 25.82
+  },
+  {
+   "text": "di",
+   "start": 25.82,
+   "end": 26.06
+  },
+  {
+   "text": "pintu-Nya.",
+   "start": 26.06,
+   "end": 26.54
+  },
+  {
+   "text": "Manusia",
+   "start": 27.43,
+   "end": 27.81
+  },
+  {
+   "text": "tergesa-gesa.",
+   "start": 27.81,
+   "end": 28.71
+  },
+  {
+   "text": "Belum",
+   "start": 29.154,
+   "end": 29.47
+  },
+  {
+   "text": "tiba,",
+   "start": 29.47,
+   "end": 29.85
+  },
+  {
+   "text": "sudah",
+   "start": 30.12,
+   "end": 30.31
+  },
+  {
+   "text": "kata",
+   "start": 30.31,
+   "end": 30.63
+  },
+  {
+   "text": "doanya",
+   "start": 30.63,
+   "end": 30.95
+  },
+  {
+   "text": "tak",
+   "start": 30.95,
+   "end": 31.19
+  },
+  {
+   "text": "dimakbulkan.",
+   "start": 31.19,
+   "end": 31.91
+  },
+  {
+   "text": "Doa",
+   "start": 32.7,
+   "end": 33.03
+  },
+  {
+   "text": "itu",
+   "start": 33.03,
+   "end": 33.31
+  },
+  {
+   "text": "merayu,",
+   "start": 33.31,
+   "end": 33.95
+  },
+  {
+   "text": "bukan",
+   "start": 34.23,
+   "end": 34.47
+  },
+  {
+   "text": "memberi",
+   "start": 34.47,
+   "end": 34.89
+  },
+  {
+   "text": "perintah.",
+   "start": 34.89,
+   "end": 35.4
+  },
+  {
+   "text": "Dia",
+   "start": 35.739,
+   "end": 35.91
+  },
+  {
+   "text": "Tuhan.",
+   "start": 35.91,
+   "end": 36.61
+  },
+  {
+   "text": "Kita",
+   "start": 36.94,
+   "end": 37.25
+  },
+  {
+   "text": "hamba.",
+   "start": 37.25,
+   "end": 37.9
+  },
+  {
+   "text": "Seorang",
+   "start": 38.84,
+   "end": 39.14
+  },
+  {
+   "text": "anak",
+   "start": 39.16,
+   "end": 39.42
+  },
+  {
+   "text": "6",
+   "start": 39.42,
+   "end": 39.74
+  },
+  {
+   "text": "tahun",
+   "start": 39.74,
+   "end": 40.08
+  },
+  {
+   "text": "minta",
+   "start": 40.08,
+   "end": 40.36
+  },
+  {
+   "text": "Mercedes",
+   "start": 40.36,
+   "end": 40.76
+  },
+  {
+   "text": "baharu.",
+   "start": 40.76,
+   "end": 41.27
+  },
+  {
+   "text": "Ibu",
+   "start": 41.857,
+   "end": 42.05
+  },
+  {
+   "text": "bapanya",
+   "start": 42.05,
+   "end": 42.35
+  },
+  {
+   "text": "tak",
+   "start": 42.35,
+   "end": 42.53
+  },
+  {
+   "text": "beri.",
+   "start": 42.53,
+   "end": 42.85
+  },
+  {
+   "text": "Kejamkah",
+   "start": 42.85,
+   "end": 43.77
+  },
+  {
+   "text": "mereka?",
+   "start": 43.77,
+   "end": 44.17
+  },
+  {
+   "text": "Tidak.",
+   "start": 44.719,
+   "end": 45.23
+  },
+  {
+   "text": "Mereka",
+   "start": 45.69,
+   "end": 46.01
+  },
+  {
+   "text": "kasihan,",
+   "start": 46.01,
+   "end": 46.69
+  },
+  {
+   "text": "dia",
+   "start": 47.04,
+   "end": 47.25
+  },
+  {
+   "text": "belum",
+   "start": 47.25,
+   "end": 47.55
+  },
+  {
+   "text": "layak.",
+   "start": 47.55,
+   "end": 47.986
+  },
+  {
+   "text": "Allah",
+   "start": 48.732,
+   "end": 48.97
+  },
+  {
+   "text": "ada",
+   "start": 48.97,
+   "end": 49.29
+  },
+  {
+   "text": "hikmah",
+   "start": 49.29,
+   "end": 49.83
+  },
+  {
+   "text": "ketika",
+   "start": 49.83,
+   "end": 50.15
+  },
+  {
+   "text": "memberi,",
+   "start": 50.15,
+   "end": 50.67
+  },
+  {
+   "text": "dan",
+   "start": 50.67,
+   "end": 51.05
+  },
+  {
+   "text": "ketika",
+   "start": 51.05,
+   "end": 51.47
+  },
+  {
+   "text": "tidak",
+   "start": 51.47,
+   "end": 51.79
+  },
+  {
+   "text": "memberi.",
+   "start": 51.79,
+   "end": 52.288
+  },
+  {
+   "text": "Nabi",
+   "start": 53.286,
+   "end": 53.53
+  },
+  {
+   "text": "Ibrahim",
+   "start": 53.53,
+   "end": 53.83
+  },
+  {
+   "text": "berdoa",
+   "start": 53.83,
+   "end": 54.43
+  },
+  {
+   "text": "agar",
+   "start": 54.43,
+   "end": 54.56
+  },
+  {
+   "text": "diutus",
+   "start": 54.99,
+   "end": 55.43
+  },
+  {
+   "text": "seorang",
+   "start": 55.43,
+   "end": 55.63
+  },
+  {
+   "text": "Rasul",
+   "start": 55.63,
+   "end": 56.11
+  },
+  {
+   "text": "di",
+   "start": 56.11,
+   "end": 56.25
+  },
+  {
+   "text": "Makkah.",
+   "start": 56.25,
+   "end": 56.607
+  },
+  {
+   "text": "Doa",
+   "start": 57.213,
+   "end": 57.52
+  },
+  {
+   "text": "itu",
+   "start": 57.52,
+   "end": 57.74
+  },
+  {
+   "text": "dimakbulkan",
+   "start": 57.74,
+   "end": 58.46
+  },
+  {
+   "text": "ribuan",
+   "start": 58.46,
+   "end": 58.9
+  },
+  {
+   "text": "tahun",
+   "start": 58.9,
+   "end": 59.26
+  },
+  {
+   "text": "kemudian:",
+   "start": 59.26,
+   "end": 59.94
+  },
+  {
+   "text": "Nabi",
+   "start": 60.37,
+   "end": 60.58
+  },
+  {
+   "text": "Muhammad",
+   "start": 60.58,
+   "end": 61
+  },
+  {
+   "text": "SAW.",
+   "start": 61,
+   "end": 62.38
+  },
+  {
+   "text": "Nabi",
+   "start": 63.267,
+   "end": 63.5
+  },
+  {
+   "text": "Zakaria",
+   "start": 63.5,
+   "end": 63.98
+  },
+  {
+   "text": "dikurniakan",
+   "start": 63.98,
+   "end": 64.82
+  },
+  {
+   "text": "Yahya",
+   "start": 64.82,
+   "end": 65.26
+  },
+  {
+   "text": "ketika",
+   "start": 65.26,
+   "end": 65.39
+  },
+  {
+   "text": "usianya",
+   "start": 65.88,
+   "end": 66.38
+  },
+  {
+   "text": "sekitar",
+   "start": 66.38,
+   "end": 66.8
+  },
+  {
+   "text": "90",
+   "start": 66.8,
+   "end": 67.5
+  },
+  {
+   "text": "tahun.",
+   "start": 67.5,
+   "end": 68.02
+  },
+  {
+   "text": "Mereka",
+   "start": 68.638,
+   "end": 68.99
+  },
+  {
+   "text": "tidak",
+   "start": 68.99,
+   "end": 69.26
+  },
+  {
+   "text": "berganjak",
+   "start": 69.62,
+   "end": 70.26
+  },
+  {
+   "text": "dari",
+   "start": 70.26,
+   "end": 70.5
+  },
+  {
+   "text": "pintu-Nya.",
+   "start": 70.5,
+   "end": 71.01
+  },
+  {
+   "text": "Di",
+   "start": 72.07,
+   "end": 72.21
+  },
+  {
+   "text": "Hudaibiyah,",
+   "start": 72.21,
+   "end": 72.85
+  },
+  {
+   "text": "Nabi",
+   "start": 73.28,
+   "end": 73.61
+  },
+  {
+   "text": "SAW",
+   "start": 73.61,
+   "end": 74.85
+  },
+  {
+   "text": "dan",
+   "start": 74.85,
+   "end": 75.05
+  },
+  {
+   "text": "para",
+   "start": 75.05,
+   "end": 75.27
+  },
+  {
+   "text": "sahabat",
+   "start": 75.27,
+   "end": 75.77
+  },
+  {
+   "text": "dihalang",
+   "start": 76.01,
+   "end": 76.45
+  },
+  {
+   "text": "masuk",
+   "start": 76.45,
+   "end": 76.77
+  },
+  {
+   "text": "ke",
+   "start": 76.77,
+   "end": 76.97
+  },
+  {
+   "text": "Makkah.",
+   "start": 76.97,
+   "end": 77.315
+  },
+  {
+   "text": "Zahirnya",
+   "start": 77.891,
+   "end": 78.47
+  },
+  {
+   "text": "kalah.",
+   "start": 78.47,
+   "end": 78.95
+  },
+  {
+   "text": "Allah",
+   "start": 79.65,
+   "end": 79.97
+  },
+  {
+   "text": "menamakannya",
+   "start": 79.97,
+   "end": 80.81
+  },
+  {
+   "text": "kemenangan",
+   "start": 80.81,
+   "end": 81.51
+  },
+  {
+   "text": "yang",
+   "start": 81.51,
+   "end": 81.77
+  },
+  {
+   "text": "nyata.",
+   "start": 81.77,
+   "end": 82.18
+  },
+  {
+   "text": "Dalam",
+   "start": 82.937,
+   "end": 83.19
+  },
+  {
+   "text": "2",
+   "start": 83.19,
+   "end": 83.39
+  },
+  {
+   "text": "tahun",
+   "start": 83.39,
+   "end": 83.79
+  },
+  {
+   "text": "damai,",
+   "start": 83.79,
+   "end": 84.29
+  },
+  {
+   "text": "lebih",
+   "start": 84.5,
+   "end": 84.75
+  },
+  {
+   "text": "ramai",
+   "start": 84.75,
+   "end": 85.29
+  },
+  {
+   "text": "memeluk",
+   "start": 85.29,
+   "end": 85.63
+  },
+  {
+   "text": "Islam",
+   "start": 85.63,
+   "end": 86.03
+  },
+  {
+   "text": "berbanding",
+   "start": 86.03,
+   "end": 86.59
+  },
+  {
+   "text": "19",
+   "start": 86.59,
+   "end": 87.03
+  },
+  {
+   "text": "tahun",
+   "start": 87.03,
+   "end": 87.71
+  },
+  {
+   "text": "sebelumnya.",
+   "start": 87.71,
+   "end": 88.301
+  },
+  {
+   "text": "Kemudian,",
+   "start": 88.9,
+   "end": 89.4
+  },
+  {
+   "text": "Makkah",
+   "start": 89.75,
+   "end": 90.27
+  },
+  {
+   "text": "dibuka.",
+   "start": 90.27,
+   "end": 90.75
+  },
+  {
+   "text": "Bila",
+   "start": 91.988,
+   "end": 92.25
+  },
+  {
+   "text": "berlaku",
+   "start": 92.25,
+   "end": 92.67
+  },
+  {
+   "text": "yang",
+   "start": 92.67,
+   "end": 92.89
+  },
+  {
+   "text": "tidak",
+   "start": 92.89,
+   "end": 93.15
+  },
+  {
+   "text": "dirancang,",
+   "start": 93.15,
+   "end": 93.77
+  },
+  {
+   "text": "ucapkanlah:",
+   "start": 94.21,
+   "end": 94.83
+  },
+  {
+   "text": "“Allah",
+   "start": 95.447,
+   "end": 95.71
+  },
+  {
+   "text": "telah",
+   "start": 95.71,
+   "end": 96.09
+  },
+  {
+   "text": "menetapkan,",
+   "start": 96.09,
+   "end": 96.79
+  },
+  {
+   "text": "dan",
+   "start": 96.79,
+   "end": 97.18
+  },
+  {
+   "text": "apa",
+   "start": 97.18,
+   "end": 97.57
+  },
+  {
+   "text": "yang",
+   "start": 97.57,
+   "end": 97.77
+  },
+  {
+   "text": "Dia",
+   "start": 97.77,
+   "end": 97.93
+  },
+  {
+   "text": "kehendaki,",
+   "start": 97.93,
+   "end": 98.47
+  },
+  {
+   "text": "Dia",
+   "start": 98.77,
+   "end": 99.01
+  },
+  {
+   "text": "lakukan.”",
+   "start": 99.01,
+   "end": 99.63
+  },
+  {
+   "text": "Lihat",
+   "start": 100.274,
+   "end": 100.68
+  },
+  {
+   "text": "hikmah",
+   "start": 100.68,
+   "end": 101.03
+  },
+  {
+   "text": "di",
+   "start": 101.03,
+   "end": 101.195
+  },
+  {
+   "text": "sebaliknya,",
+   "start": 101.195,
+   "end": 101.69
+  },
+  {
+   "text": "bukan",
+   "start": 102.02,
+   "end": 102.27
+  },
+  {
+   "text": "zahirnya",
+   "start": 102.27,
+   "end": 102.87
+  },
+  {
+   "text": "sahaja.",
+   "start": 102.87,
+   "end": 103.29
+  },
+  {
+   "text": "Diberi,",
+   "start": 104.176,
+   "end": 104.67
+  },
+  {
+   "text": "kita",
+   "start": 104.94,
+   "end": 105.09
+  },
+  {
+   "text": "syukur.",
+   "start": 105.09,
+   "end": 105.55
+  },
+  {
+   "text": "Belum",
+   "start": 106.03,
+   "end": 106.37
+  },
+  {
+   "text": "diberi,",
+   "start": 106.37,
+   "end": 106.83
+  },
+  {
+   "text": "kita",
+   "start": 107.16,
+   "end": 107.37
+  },
+  {
+   "text": "reda.",
+   "start": 107.37,
+   "end": 107.77
+  },
+  {
+   "text": "Tetaplah",
+   "start": 108.34,
+   "end": 108.79
+  },
+  {
+   "text": "di",
+   "start": 108.79,
+   "end": 108.98
+  },
+  {
+   "text": "pintu-Nya,",
+   "start": 108.98,
+   "end": 109.37
+  },
+  {
+   "text": "dan",
+   "start": 109.37,
+   "end": 109.51
+  },
+  {
+   "text": "berbaik",
+   "start": 110.03,
+   "end": 110.45
+  },
+  {
+   "text": "sangka.",
+   "start": 110.45,
+   "end": 111
+  }
+ ]
+}

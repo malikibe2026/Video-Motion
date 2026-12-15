@@ -1,32 +1,39 @@
-// Sari kata daripada sarikata.json (tiada suara: masa ditetapkan dengan tangan).
+// Sari kata mengikut suara.
+//   node ../../.claude/skills/motion-video/scripts/video.mjs transcribe --language ms   (menulis out/voice/words.json)
 //   node tools/sarikata.mjs
+//   node tools/timeline.mjs 3.5                                                        (panjang babak ikut suara)
+// Membaca sarikata.json (teks setiap kiu, mengikut susunan suara) dan out/voice/words.json (masa setiap perkataan,
+// jam video). Kiu yang ada "masa" (saat fail suara, satu pasang setiap perkataan) mengatasi masa Whisper: untuk baris
+// yang Whisper salah dengar.
 // Menulis:
-//   out/voice/words.json  masa setiap perkataan, untuk trek kapsyen dalam adegan (data-captions)
-//   out/subtitles.srt     fail sari kata, satu kiu setiap baris sarikata.json
+//   out/voice/words.json  masa perkataan yang sudah dibetulkan, untuk trek kapsyen (data-captions)
+//   out/subtitles.srt     fail sari kata
 //   out/subtitles.vtt
-// Dalam satu kiu, masa dibahagi ikut panjang perkataan. Perkataan terakhir tamat 0.45 s sebelum kiu tamat,
-// kerana trek kapsyen menahan baris 0.6 s selepas perkataan terakhir.
-import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 
+const video = JSON.parse(readFileSync("video.json", "utf8"));
+const mulaSuara = video.voiceover?.start ?? 0;
 const { kiu } = JSON.parse(readFileSync("sarikata.json", "utf8"));
-const words = [];
-kiu.forEach((k, i) => {
-  if (!(k.tamat > k.mula)) throw new Error(`Kiu ${i + 1}: tamat mesti selepas mula`);
-  if (kiu[i + 1] && kiu[i + 1].mula < k.tamat) throw new Error(`Kiu ${i + 1} bertindih dengan kiu ${i + 2}`);
-  const ws = k.teks.split(/\s+/).filter(Boolean);
-  const berat = ws.map((w) => 2 + w.replace(/[^\p{L}\p{N}]/gu, "").length);
-  const jumlah = berat.reduce((a, b) => a + b, 0);
-  const akhir = k.tamat - 0.45;
-  let t = k.mula;
-  ws.forEach((w, j) => {
-    const d = ((akhir - k.mula) * berat[j]) / jumlah;
-    words.push({ text: w, start: +t.toFixed(3), end: +(t + d - 0.02).toFixed(3) });
-    t += d;
-  });
-});
+const fail = "out/voice/words.json";
+const { words, ...lain } = JSON.parse(readFileSync(fail, "utf8"));
 
-mkdirSync("out/voice", { recursive: true });
-writeFileSync("out/voice/words.json", JSON.stringify({ words }, null, 1));
+const norm = (s) => s.toLowerCase().normalize("NFKD").replace(/[^\p{L}\p{N}]/gu, "");
+let i = 0;
+const rows = kiu.map((k, n) => {
+  const teks = k.teks.split(/\s+/).filter(Boolean);
+  const ws = words.slice(i, i + teks.length);
+  i += teks.length;
+  teks.forEach((t, j) => {
+    if (!ws[j] || norm(ws[j].text) !== norm(t)) throw new Error(`Kiu ${n + 1}: perkataan "${t}" tidak sepadan dengan suara ("${ws[j]?.text}"). Jalankan transcribe semula selepas mengubah teks.`);
+  });
+  if (k.masa) {
+    if (k.masa.length !== ws.length) throw new Error(`Kiu ${n + 1}: "masa" perlu ${ws.length} pasang, satu setiap perkataan`);
+    k.masa.forEach(([a, b], j) => Object.assign(ws[j], { start: +(a + mulaSuara).toFixed(3), end: +(b + mulaSuara).toFixed(3) }));
+  }
+  return { teks: k.teks, ws };
+});
+if (i !== words.length) throw new Error(`sarikata.json ada ${i} perkataan, suara ada ${words.length}`);
+writeFileSync(fail, JSON.stringify({ words, ...lain }, null, 1));
 
 const LINE = 42;
 // Pecah teks kepada baris <= 42 aksara, lebih suka memecah selepas tanda baca.
@@ -42,29 +49,30 @@ function wrap(s) {
   }
   return best.lines;
 }
-// Kiu melebihi dua baris dipecah dua di tanda baca terdekat tengah; masa dibahagi ikut panjang.
-function pecah(k) {
-  if (k.teks.length <= LINE * 2) return [k];
-  const ws = k.teks.split(" ");
+// Kiu melebihi dua baris dipecah dua di antara perkataan, di tanda baca terdekat tengah.
+function pecah(ws) {
+  const teks = ws.map((w) => w.text).join(" ");
+  if (teks.length <= LINE * 2) return [ws];
   let best = null;
   for (let j = 1; j < ws.length; j++) {
-    const a = ws.slice(0, j).join(" ");
-    const score = Math.abs(a.length - k.teks.length / 2) - (/[,:;?!.]["”’]?$/.test(a) ? 40 : 0);
+    const a = ws.slice(0, j).map((w) => w.text).join(" ");
+    const score = Math.abs(a.length - teks.length / 2) - (/[,:;?!.]["”’]?$/.test(a) ? 40 : 0);
     if (!best || score < best.score) best = { score, j };
   }
-  const a = ws.slice(0, best.j).join(" "), b = ws.slice(best.j).join(" ");
-  const tengah = k.mula + ((k.tamat - k.mula) * a.length) / k.teks.length;
-  return [...pecah({ mula: k.mula, tamat: tengah, teks: a }), ...pecah({ mula: tengah + 0.04, tamat: k.tamat, teks: b })];
+  return [...pecah(ws.slice(0, best.j)), ...pecah(ws.slice(best.j))];
 }
+const kumpulan = rows.flatMap((r) => pecah(r.ws));
+const cues = kumpulan.map((ws, k) => {
+  const seterusnya = kumpulan[k + 1]?.[0].start ?? Infinity;
+  return { start: ws[0].start, end: Math.min(ws.at(-1).end + 0.5, seterusnya - 0.05), lines: wrap(ws.map((w) => w.text).join(" ")) };
+});
 const ts = (t, sep) => {
   const ms = Math.round(t * 1000);
   const p = (n, w = 2) => String(n).padStart(w, "0");
   return `${p(Math.floor(ms / 3600000))}:${p(Math.floor(ms / 60000) % 60)}:${p(Math.floor(ms / 1000) % 60)}${sep}${p(ms % 1000, 3)}`;
 };
-const rows = kiu.flatMap(pecah).map((k) => ({ start: k.mula, end: k.tamat, lines: wrap(k.teks) }));
-writeFileSync("out/subtitles.srt", rows.map((r, i) => `${i + 1}\n${ts(r.start, ",")} --> ${ts(r.end, ",")}\n${r.lines.join("\n")}\n`).join("\n"));
-writeFileSync("out/subtitles.vtt", "WEBVTT\n\n" + rows.map((r) => `${ts(r.start, ".")} --> ${ts(r.end, ".")}\n${r.lines.join("\n")}\n`).join("\n"));
-const panjang = rows.filter((r) => r.lines.some((l) => l.length > LINE));
-console.log(`${words.length} perkataan, ${rows.length} kiu, tamat ${rows.at(-1).end.toFixed(1)} s` + (panjang.length ? `; AMARAN: ${panjang.length} kiu melebihi ${LINE} aksara sebaris` : ""));
-const laju = kiu.map((k, i) => ({ i: i + 1, wps: k.teks.split(/\s+/).length / (k.tamat - k.mula) })).filter((x) => x.wps > 3.1);
-if (laju.length) console.log("Terlalu laju (>3.1 perkataan/s): " + laju.map((x) => `kiu ${x.i} ${x.wps.toFixed(2)}`).join(", "));
+writeFileSync("out/subtitles.srt", cues.map((r, k) => `${k + 1}\n${ts(r.start, ",")} --> ${ts(r.end, ",")}\n${r.lines.join("\n")}\n`).join("\n"));
+writeFileSync("out/subtitles.vtt", "WEBVTT\n\n" + cues.map((r) => `${ts(r.start, ".")} --> ${ts(r.end, ".")}\n${r.lines.join("\n")}\n`).join("\n"));
+console.log(`${words.length} perkataan, ${cues.length} kiu, suara tamat ${words.at(-1).end.toFixed(2)} s (jam video)`);
+const pendek = words.filter((w) => w.end - w.start < 0.1);
+if (pendek.length) console.log(`Semak masa (perkataan < 0.1 s): ${pendek.map((w) => `${w.text} @${w.start.toFixed(2)}`).join(", ")}`);
