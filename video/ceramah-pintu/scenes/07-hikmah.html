@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ms" class="light">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="../base.css">
+  <link rel="stylesheet" href="../ui.css">
+  <link rel="stylesheet" href="../pintu.css">
+  <script src="../icons.js"></script>
+  <script src="../motion.js"></script>
+  <script src="../teks.js"></script>
+  <style>
+    /* Bilik Newsprint: kad hadis, kemudian helai "zahir" diselak dan "hikmah" di bawahnya terdedah. */
+    .k-hadis { left: var(--kiri); width: var(--lebar); top: 380px; padding: 64px 44px 42px; text-align: center; }
+    .k-hadis .arab { font-family: var(--arab); font-size: 100px; line-height: 1.7; }
+    .k-hadis .rumi { font: 400 60px/1.1 var(--serif-i); color: var(--accent); margin: 8px 0 26px; }
+    .helai { left: var(--kiri); width: var(--lebar); top: 880px; height: 300px; padding: 46px 54px; border-radius: 28px; }
+    .helai .besar { font: 800 112px/0.95 var(--font); letter-spacing: -0.04em; }
+    .helai .kecil2 { font: 500 40px/1.2 var(--font); margin-top: 18px; }
+    .helai.zahir { background: var(--stone); box-shadow: var(--lift), inset 0 0 0 1px rgb(22 17 15 / 0.08); }
+    .helai.zahir .kecil2 { color: var(--muted); }
+    .helai.hikmah { background: linear-gradient(150deg, #E3262E, #B01A22); color: #fff; box-shadow: 0 24px 50px rgb(176 26 34 / 0.3); }
+    .helai.hikmah i { position: absolute; right: 54px; top: 60px; font-size: 150px; opacity: 0.9; --icon-stroke: 1.4; }
+    @keyframes selak { to { translate: 820px -120px; rotate: 16deg; opacity: 0; } }
+  </style>
+</head>
+<body data-mula="76">
+  <div class="bg"></div>
+  <div class="lajur"></div>
+  <header class="kepala"><span data-teks="label"></span><b>07 / 08</b><i class="maju"></i></header>
+  <div class="bab m" style="--in:rise; --t:-0.3s; --out:fade-out; --out-t:9.5s; --dur-out:0.4s"><b>06</b><span data-teks="hikmah.bab"></span></div>
+
+  <main class="stage">
+    <section class="kad k-hadis m pegas" style="--in:toss-in; --t:-0.25s; --out:toss-out; --out-t:9.5s; --dur-out:0.4s">
+      <p class="arab" lang="ar" data-teks="hikmah.arab" data-split="words" data-in="rise" data-t="-0.2" data-stagger="0.18"></p>
+      <p class="rumi m" style="--in:rise; --t:1.5s" data-teks="hikmah.rumi"></p>
+      <div class="rujuk merah m" style="--in:rise; --t:1.9s" data-teks="hikmah.rujukan"></div>
+    </section>
+
+    <section class="kad helai hikmah m" style="--in:fade; --t:7.45s; --in-dur:0.3s; --out:toss-out; --out-t:9.55s; --dur-out:0.4s">
+      <div class="besar" data-teks="hikmah.hikmah"></div>
+      <div class="kecil2" data-teks="hikmah.hikmahSub"></div>
+      <i data-icon="sparkles"></i>
+    </section>
+    <section class="kad helai zahir m pegas" data-overlap-ok style="--in:toss-in; --t:4.4s; --out:selak; --out-t:7.2s; --dur-out:0.6s">
+      <div class="besar" data-teks="hikmah.zahir"></div>
+      <div class="kecil2" data-teks="hikmah.zahirSub"></div>
+    </section>
+  </main>
+
+  <div class="captions" data-captions="../out/voice/words.json" data-max="5"></div>
+  <script src="../pintu.js"></script>
+</body>
+</html>

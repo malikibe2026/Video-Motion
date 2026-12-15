@@ -1,0 +1,202 @@
+/* Bahasa visual bersama "Di Pintu-Nya": satu keluarga palet Newsprint (kertas, dakwat, satu merah) untuk semua bab.
+   Setiap bab ialah "bilik" dalam gaya repo yang lain: Newsprint, Manim (kapur), Glass, Tech (garis cahaya), Statistik.
+   Jenis huruf, kepala mono, bar kemajuan dan sari kata sama di semua bab. */
+@import url("fonts/amiri.css");
+@import url("fonts/amiri-quran.css");
+
+:root {
+  --on-accent: #ffffff;
+  --grain-opacity: 0.07;
+  --lift: 0 18px 44px rgb(42 27 27 / 0.13), 0 3px 8px rgb(42 27 27 / 0.07);
+  --kiri: 72px;          /* lajur kandungan: x 72 hingga 942, jauh dari butang platform di kanan */
+  --lebar: 870px;
+  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --kertas: #EFEDE8;
+  --dakwat: #16110F;
+  --serif: "Instrument Serif", serif;
+  /* Sari kata: dua baris paling banyak, di atas jalur bawah platform (480 px). */
+  --captions-y: 492px;
+  --caption-edge: #16110F;
+  --caption-on: var(--accent);
+}
+
+/* ---------- Latar setiap bilik ---------- */
+.bg {
+  background:
+    radial-gradient(55% 35% at 25% 18%, #F7F5F0, transparent 70%),
+    radial-gradient(50% 40% at 85% 88%, #E6E1D8, transparent 70%),
+    linear-gradient(170deg, #F1EFEA, #EAE7E0);
+}
+.lajur {
+  position: absolute; inset: 0; pointer-events: none; opacity: 0.55;
+  background:
+    linear-gradient(var(--rule), var(--rule)) 40px 0 / 1px 100% no-repeat,
+    linear-gradient(var(--rule), var(--rule)) calc(100% - 40px) 0 / 1px 100% no-repeat;
+}
+/* Bilik gelap: dakwat jadi latar, kertas jadi teks. */
+body.gelap { color: var(--kertas); --muted: #A39C96; --rule: #3A322E; }
+body.gelap .bg {
+  background:
+    radial-gradient(60% 40% at 30% 20%, #241D1A, transparent 70%),
+    radial-gradient(60% 45% at 80% 85%, #1E1815, transparent 70%),
+    #16110F;
+}
+/* Manim: grid titik kapur. */
+.titik-grid {
+  position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(circle, rgb(239 237 232 / 0.13) 2px, transparent 2.5px) 27px 27px / 54px 54px;
+}
+/* Tech: grid garis halus dan sinar sudut. */
+.grid-tech {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(rgb(239 237 232 / 0.045) 1px, transparent 1px) 0 0 / 90px 90px,
+    linear-gradient(90deg, rgb(239 237 232 / 0.045) 1px, transparent 1px) 0 0 / 90px 90px;
+  mask: radial-gradient(80% 60% at 40% 45%, black, transparent);
+}
+/* Glass: kolam warna hangat di belakang kaca (tanpa backdrop-filter: lukisan perisian). */
+.bg.kolam {
+  background:
+    radial-gradient(38% 26% at 22% 30%, rgb(244 185 180 / 0.95), transparent 70%),
+    radial-gradient(34% 24% at 82% 52%, rgb(227 38 46 / 0.34), transparent 70%),
+    radial-gradient(40% 28% at 30% 82%, rgb(228 224 216 / 1), transparent 70%),
+    radial-gradient(30% 20% at 78% 18%, rgb(246 214 200 / 0.9), transparent 70%),
+    linear-gradient(170deg, #F3EFEA, #EBE3DC);
+}
+
+/* ---------- Kepala: label mono dan nombor bab, garis bawah dengan bar kemajuan merah ---------- */
+.kepala {
+  position: absolute; left: var(--kiri); width: var(--lebar); top: 214px;
+  display: flex; justify-content: space-between; align-items: baseline;
+  font: 500 30px/1 var(--mono); letter-spacing: 0.08em;
+  padding-bottom: 16px; border-bottom: 3px solid currentColor;
+  z-index: 20;
+}
+.kepala .maju { position: absolute; left: 0; bottom: -3px; height: 3px; width: 0; background: var(--accent); }
+.kepala b { color: var(--accent-ink); font-weight: 500; }
+body.gelap .kepala b { color: var(--blush); }
+
+/* Tag bab: nombor merah + nama. */
+.bab {
+  position: absolute; left: var(--kiri); top: 300px;
+  font: 500 32px/1 var(--mono); letter-spacing: 0.12em; text-transform: uppercase;
+}
+.bab b { color: var(--accent-ink); font-weight: 500; margin-right: 14px; }
+body.gelap .bab b { color: var(--blush); }
+
+/* Tajuk: grotesk tebal; kata kunci merah serif condong lebih besar supaya ketinggian-x sepadan. */
+.tajuk { font-weight: 800; letter-spacing: -0.03em; line-height: 1.02; margin: 0; text-wrap: balance; }
+.tajuk em {
+  font-family: var(--serif-i); font-style: normal; font-weight: 400; color: var(--accent);
+  font-size: 1.22em; letter-spacing: -0.01em; line-height: 0.8;
+}
+body.gelap .tajuk em { color: #FF5A5F; }
+
+/* ---------- Kad ---------- */
+.kad {
+  position: absolute; background: var(--bg-2); border-radius: 28px;
+  box-shadow: var(--lift), inset 0 0 0 1px rgb(22 17 15 / 0.06);
+}
+.kad .garis { border: 0; border-top: 3px dashed var(--fog); margin: 26px 0 22px; }
+/* Kaca susu Blotato Glass, disesuaikan pada palet hangat. */
+.kaca {
+  position: absolute; border-radius: 36px; overflow: hidden;
+  background: linear-gradient(150deg, rgb(255 255 255 / 0.82), rgb(255 255 255 / 0.46));
+  box-shadow:
+    inset 0 2px 0 rgb(255 255 255 / 0.95), inset 0 0 0 2px rgb(255 255 255 / 0.55),
+    0 30px 70px rgb(120 40 40 / 0.16), 0 4px 12px rgb(60 20 20 / 0.08);
+}
+/* Kaca gelap Blotato Tech. */
+.kaca-gelap {
+  position: absolute; border-radius: 36px;
+  background: linear-gradient(160deg, rgb(48 40 37 / 0.92), rgb(30 24 22 / 0.92));
+  box-shadow: inset 0 1px 0 rgb(239 237 232 / 0.14), inset 0 0 0 1.5px rgb(239 237 232 / 0.08), 0 24px 60px rgb(0 0 0 / 0.45);
+}
+
+/* Teks Arab: kanan ke kiri, tengah. */
+.arab { direction: rtl; text-align: center; margin: 0; text-wrap: balance; }
+.arab .m { unicode-bidi: isolate; }
+.rujuk { font: 500 30px/1.2 var(--mono); letter-spacing: 0.1em; color: var(--muted); }
+.rujuk.merah { color: var(--accent-ink); }
+body.gelap .rujuk.merah { color: var(--blush); }
+.kecil { font: 400 28px/1.25 var(--mono); color: var(--muted); letter-spacing: 0.04em; }
+
+/* Kata kunci bergaris penanda merah jambu yang ditarik. */
+.tanda {
+  background: linear-gradient(var(--blush), var(--blush)) no-repeat 0 92% / 0% 0.34em;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+  animation: penanda 0.7s var(--ease-out) var(--tanda-t, 1s) both;
+}
+@keyframes penanda { to { background-size: 100% 0.34em; } }
+
+/* Cop getah merah. */
+.cop {
+  position: absolute; font: 800 72px/1 var(--font); letter-spacing: 0.08em; color: var(--accent);
+  border: 9px solid currentColor; border-radius: 14px; padding: 12px 26px 10px;
+  background: rgb(255 255 255 / 0.35); mix-blend-mode: multiply; white-space: nowrap;
+}
+
+/* ---------- Pintu: gerbang runcing bergaris dakwat, daun pintu berengsel kiri (3D), cahaya di dalam ---------- */
+.pintu { position: absolute; width: 300px; height: 470px; }
+.pintu svg { position: absolute; overflow: visible; }
+.pintu .cahaya { inset: 0; }
+.pintu .bingkai { inset: 0; }
+.pintu .lantai {
+  position: absolute; left: -150px; right: -150px; top: 470px; height: 120px;
+  background: linear-gradient(rgb(227 38 46 / 0.28), transparent);
+  clip-path: polygon(50% 0, 50% 0, 100% 100%, 0 100%);
+  clip-path: polygon(150px 0, 450px 0, 600px 100%, 0 100%);
+  opacity: var(--buka-cahaya, 0.6);
+}
+.pintu .daun-wrap { position: absolute; inset: 0; perspective: 1100px; perspective-origin: 50% 40%; }
+.pintu .daun {
+  position: absolute; inset: 0; transform-origin: 0 50%;
+  transform: rotateY(calc(1deg * var(--buka, 20)));
+}
+@property --buka { syntax: "<number>"; inherits: true; initial-value: 20; }
+@keyframes pintu-buka { from { --buka: var(--buka-dari, 18); } to { --buka: var(--buka-ke, 62); } }
+.sinar { position: absolute; overflow: visible; pointer-events: none; }
+
+/* ---------- Manim: kapur pada dakwat ---------- */
+.kapur { fill: var(--kertas); stroke: var(--kertas); stroke-width: 2px; paint-order: stroke; font-family: var(--serif); }
+.kapur.merah { fill: #FF6B6F; stroke: #FF6B6F; }
+.kapur.jambu { fill: var(--blush); stroke: var(--blush); }
+/* Tulis ala Manim: garis luar dilukis dahulu, kemudian diisi. --len: panjang sengkang yang cukup untuk setiap huruf. */
+.tulis { stroke-dasharray: var(--len, 900); }
+@keyframes tulis {
+  0% { stroke-dashoffset: var(--len, 900); fill-opacity: 0; opacity: 0; }
+  1% { opacity: 1; }
+  65% { stroke-dashoffset: 0; fill-opacity: 0; }
+  100% { stroke-dashoffset: 0; fill-opacity: 1; opacity: 1; }
+}
+@keyframes padam { to { opacity: 0; translate: 0 -40px; } }
+
+/* ---------- Kemasukan berpegas Newsprint ---------- */
+.pegas { --in-ease: var(--spring); --in-dur: 0.55s; }
+@keyframes toss-in { from { opacity: 0; translate: 0 140px; rotate: 4deg; } }
+@keyframes kiri-in { from { opacity: 0; translate: -160px 0; rotate: -3deg; } }
+@keyframes kanan-in { from { opacity: 0; translate: 160px 0; rotate: 3deg; } }
+@keyframes toss-out { to { opacity: 0; translate: 0 -120px; rotate: -3deg; } }
+
+/* ---------- Sari kata: dalam lajur kandungan, dakwat atas kertas (kertas atas dakwat di bilik gelap),
+   perkataan aktif atas pil merah ---------- */
+.captions {
+  left: var(--kiri); width: var(--lebar); translate: none;
+  bottom: var(--captions-y);
+  font-family: var(--font); font-size: 52px; font-weight: 750; line-height: 1.24; letter-spacing: -0.01em;
+  color: var(--fg); -webkit-text-stroke: 0; text-wrap: balance;
+}
+body.gelap .captions { color: var(--kertas); }
+.captions .w { padding: 0.04em 0.16em 0.06em; border-radius: 0.16em; }
+.captions .w.on { color: #fff; background: var(--accent); }
+
+/* Silau di belakang pintu: membesar bila pintu terbuka. Sinar: garis ukiran halus di sekeliling gerbang. */
+.pintu .silau {
+  position: absolute; left: -330px; right: -330px; top: -260px; bottom: -120px;
+  background: radial-gradient(closest-side, rgb(244 185 180 / 0.75), rgb(244 185 180 / 0.25) 55%, transparent);
+  opacity: calc(var(--buka) / 75);
+  scale: calc(0.7 + var(--buka) / 200);
+}
+.pintu .lantai { opacity: calc(var(--buka) / 70); }
+.sinar { position: absolute; overflow: visible; pointer-events: none; }
+.sinar line { stroke: var(--dakwat); stroke-width: 2.5; stroke-linecap: round; opacity: 0.4; }

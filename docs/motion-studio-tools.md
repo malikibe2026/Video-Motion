@@ -81,3 +81,10 @@ Tema `gta6` (meniru seni kulit GTA VI) dan kit UI ChatGPT, Claude dan Instagram 
 `video/dakwah-lisan` memakai gaya `newsprint` (palet, fon, kad putih, cop merah) dengan skill `motion-video`:
 60 saat, 9:16, tanpa audio. Teks ayat, hadis dan rujukan berada dalam `teks.js`. Sumber dan senarai semak sebelum
 siar ada dalam `video/dakwah-lisan/README.md`.
+
+### Contoh guna: ringkasan ceramah "Di Pintu-Nya"
+
+`video/ceramah-pintu` meringkaskan ceramah YouTube (transkrip diambil dengan TinyFish) dalam 95 saat, 9:16, dengan
+sari kata dalam video dan fail `.srt`/`.vtt`. Setiap bab memakai gaya repo yang berlainan dalam satu palet Newsprint:
+Newsprint, Manim (kapur), Glass, Tech (garis cahaya) dan carta gaya `statistik-ujian`. Ringkasan bertulis dan senarai
+semak sebelum siar ada dalam `video/ceramah-pintu/ringkasan.md` dan `README.md`.

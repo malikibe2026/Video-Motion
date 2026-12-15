@@ -31,3 +31,10 @@ video/dakwah-lisan/out/*
 !video/dakwah-lisan/out/dakwah-lisan-compressed.mp4
 !video/dakwah-lisan/out/thumbnail.png
 !video/dakwah-lisan/out/sheet.png
+video/ceramah-pintu/out/*
+!video/ceramah-pintu/out/di-pintu-nya.mp4
+!video/ceramah-pintu/out/di-pintu-nya-compressed.mp4
+!video/ceramah-pintu/out/thumbnail.png
+!video/ceramah-pintu/out/sheet.png
+!video/ceramah-pintu/out/subtitles.srt
+!video/ceramah-pintu/out/subtitles.vtt

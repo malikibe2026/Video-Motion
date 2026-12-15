@@ -1,0 +1,17 @@
+{
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "output": "out/di-pintu-nya.mp4",
+  "sfx": false,
+  "scenes": [
+    { "file": "scenes/01-pintu.html", "duration": 7 },
+    { "file": "scenes/02-ujian.html", "duration": 14 },
+    { "file": "scenes/03-adab.html", "duration": 14 },
+    { "file": "scenes/04-analogi.html", "duration": 12 },
+    { "file": "scenes/05-sejarah.html", "duration": 14 },
+    { "file": "scenes/06-hudaibiyah.html", "duration": 15 },
+    { "file": "scenes/07-hikmah.html", "duration": 10 },
+    { "file": "scenes/08-tutup.html", "duration": 9 }
+  ]
+}

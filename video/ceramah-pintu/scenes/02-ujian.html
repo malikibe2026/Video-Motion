@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ms" class="light">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="../base.css">
+  <link rel="stylesheet" href="../ui.css">
+  <link rel="stylesheet" href="../pintu.css">
+  <script src="../icons.js"></script>
+  <script src="../motion.js"></script>
+  <script src="../teks.js"></script>
+  <style>
+    /* Bilik Newsprint: dua kad lawan, dicop sama. */
+    .lawan { left: var(--kiri); width: var(--lebar); height: 250px; padding: 38px 48px; display: grid; grid-template-columns: 1fr auto; align-items: center; }
+    .lawan.k1 { top: 380px; }
+    .lawan.k2 { top: 668px; }
+    .lawan .lbl { font: 500 30px/1 var(--mono); letter-spacing: 0.14em; color: var(--muted); }
+    .lawan .kata { font: 800 132px/0.95 var(--font); letter-spacing: -0.04em; margin-top: 14px; }
+    .lawan .ikon { width: 150px; height: 150px; border-radius: 50%; display: grid; place-items: center; font-size: 82px; background: var(--stone); --icon-stroke: 1.8; }
+    .k1 .ikon { color: var(--accent-ink); background: #F8DCD8; }
+    .cop.c1 { left: 560px; top: 548px; font-size: 58px; }
+    .cop.c2 { left: 560px; top: 836px; font-size: 58px; }
+
+    /* Borang keputusan: tanda dilukis pada "benar". */
+    .borang { left: var(--kiri); width: var(--lebar); top: 984px; height: 216px; padding: 34px 48px; font-family: var(--mono); }
+    .borang .lbl { font: 500 30px/1 var(--mono); letter-spacing: 0.14em; color: var(--muted); }
+    .borang .baris { display: flex; gap: 64px; margin-top: 34px; font: 800 64px/1 var(--font); letter-spacing: -0.02em; }
+    .borang .pilih { display: flex; align-items: center; gap: 22px; }
+    .borang .kotak { width: 66px; height: 66px; border: 5px solid var(--fg); border-radius: 12px; position: relative; }
+    .borang .kotak svg { position: absolute; left: -6px; top: -22px; width: 92px; height: 92px; overflow: visible; }
+    .borang .dusta { color: var(--muted); }
+
+    /* Kad ayat. */
+    .k-ayat { left: var(--kiri); width: var(--lebar); top: 420px; padding: 64px 44px 46px; text-align: center; }
+    .k-ayat .arab { font-family: var(--quran); font-size: 76px; line-height: 2.05; }
+    .kredit { position: absolute; left: var(--kiri); width: var(--lebar); top: 1040px; text-align: center; }
+  </style>
+</head>
+<body data-mula="7">
+  <div class="bg"></div>
+  <div class="lajur"></div>
+  <header class="kepala"><span data-teks="label"></span><b>02 / 08</b><i class="maju"></i></header>
+
+  <div class="bab m" style="--in:rise; --t:-0.3s; --out:fade-out; --out-t:13.5s; --dur-out:0.4s"><b>01</b><span data-teks="ujian.bab"></span></div>
+
+  <main class="stage">
+    <section class="kad lawan k1 m pegas" style="--in:kiri-in; --t:-0.2s; --out:toss-out; --out-t:6.9s; --dur-out:0.4s">
+      <div><div class="lbl" data-teks="ujian.nikmat.label"></div><div class="kata" data-teks="ujian.nikmat.kata"></div></div>
+      <div class="ikon"><i data-icon="gift"></i></div>
+    </section>
+    <div class="cop c1 m" data-overlap-ok style="--in:slam; --t:1.0s; --in-dur:0.45s; --out:fade-out; --out-t:6.9s; --dur-out:0.3s" data-teks="ujian.cop"></div>
+
+    <section class="kad lawan k2 m pegas" style="--in:kanan-in; --t:2.2s; --out:toss-out; --out-t:7.0s; --dur-out:0.4s">
+      <div><div class="lbl" data-teks="ujian.musibah.label"></div><div class="kata" data-teks="ujian.musibah.kata"></div></div>
+      <div class="ikon"><i data-icon="cloud-lightning"></i></div>
+    </section>
+    <div class="cop c2 m" data-overlap-ok style="--in:slam; --t:3.1s; --in-dur:0.45s; --out:fade-out; --out-t:7.0s; --dur-out:0.3s" data-teks="ujian.cop"></div>
+
+    <section class="kad borang m pegas" style="--in:toss-in; --t:4.3s; --out:toss-out; --out-t:7.1s; --dur-out:0.4s">
+      <div class="lbl">KEPUTUSAN UJIAN · IMAN</div>
+      <div class="baris">
+        <div class="pilih"><span class="kotak"><svg viewBox="0 0 92 92"><path d="M12 50 L36 74 L86 8" fill="none" stroke="#E3262E" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" data-draw data-at="5.2" data-dur="0.45"/></svg></span>benar</div>
+        <div class="pilih dusta"><span class="kotak" style="border-color: var(--rule)"></span>dusta</div>
+      </div>
+    </section>
+
+    <section class="kad k-ayat m pegas" style="--in:toss-in; --t:7.3s; --out:toss-out; --out-t:13.5s; --dur-out:0.4s">
+      <p class="arab" lang="ar" data-teks="ujian.arab" data-split="words" data-in="rise" data-t="7.6" data-stagger="0.14"></p>
+      <hr class="garis" style="border:0; border-top:3px dashed var(--fog); margin: 26px 0 24px">
+      <div class="rujuk merah m" style="--in:rise; --t:9.0s" data-teks="ujian.rujukan"></div>
+    </section>
+    <div class="kredit kecil m" style="--in:rise; --t:9.4s; --out:fade-out; --out-t:13.5s; --dur-out:0.4s" data-teks="ujian.terjemahan"></div>
+  </main>
+
+  <div class="captions" data-captions="../out/voice/words.json" data-max="5"></div>
+  <script src="../pintu.js"></script>
+</body>
+</html>

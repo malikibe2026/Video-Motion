@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ms" class="light">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="../base.css">
+  <link rel="stylesheet" href="../ui.css">
+  <link rel="stylesheet" href="../pintu.css">
+  <script src="../icons.js"></script>
+  <script src="../motion.js"></script>
+  <script src="../teks.js"></script>
+  <style>
+    .tajuk.h1 { position: absolute; left: var(--kiri); width: var(--lebar); top: 352px; font-size: 108px; z-index: 5; }
+    .pintu { animation: pintu-buka 7s var(--ease-inout) 0s both; }
+    @keyframes pintu-buka { from { --buka: 16; } to { --buka: 58; } }
+    .sinar { left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 540px 1010px; animation: rays-turn 7s linear both; }
+    @keyframes rays-turn { to { rotate: 5deg; } }
+  </style>
+</head>
+<body data-mula="0">
+  <div class="bg"></div>
+  <div class="lajur"></div>
+  <header class="kepala"><span data-teks="label"></span><b>01 / 08</b><i class="maju"></i></header>
+
+  <div class="bab"><b>●</b><span data-teks="pintu.penceramah"></span></div>
+  <h1 class="tajuk h1 m" data-teks="pintu.tajuk" style="--out:sink-out; --out-t:6.5s; --dur-out:0.45s"></h1>
+
+  <main class="stage">
+    <svg class="sinar" viewBox="0 0 1080 1920">
+<line x1="250.2" y1="932.4" x2="144.0" y2="903.9" data-draw data-at="-1" data-dur="0.5"/>
+<line x1="262.8" y1="895.2" x2="207.4" y2="872.2" data-draw data-at="-1" data-dur="0.5"/>
+<line x1="280.2" y1="860.0" x2="184.9" y2="805.0" data-draw data-at="-1" data-dur="0.5"/>
+<line x1="302.0" y1="827.4" x2="254.4" y2="790.8" data-draw data-at="-1" data-dur="0.5"/>
+<line x1="327.9" y1="797.9" x2="250.1" y2="720.1" data-draw data-at="-1" data-dur="0.5"/>
+<line x1="357.4" y1="772.0" x2="320.8" y2="724.4" data-draw data-at="-1" data-dur="0.5"/>
+<line x1="390.0" y1="750.2" x2="335.0" y2="654.9" data-draw data-at="-1" data-dur="0.5"/>
+<line x1="425.2" y1="732.8" x2="402.2" y2="677.4" data-draw data-at="-1" data-dur="0.5"/>
+<line x1="462.4" y1="720.2" x2="433.9" y2="614.0" data-draw data-at="-1" data-dur="0.5"/>
+<line x1="500.8" y1="712.6" x2="493.0" y2="653.1" data-draw data-at="-1" data-dur="0.5"/>
+<line x1="540.0" y1="710.0" x2="540.0" y2="600.0" data-draw data-at="-1" data-dur="0.5"/>
+<line x1="579.2" y1="712.6" x2="587.0" y2="653.1" data-draw data-at="-1" data-dur="0.5"/>
+<line x1="617.6" y1="720.2" x2="646.1" y2="614.0" data-draw data-at="-1" data-dur="0.5"/>
+<line x1="654.8" y1="732.8" x2="677.8" y2="677.4" data-draw data-at="-1" data-dur="0.5"/>
+<line x1="690.0" y1="750.2" x2="745.0" y2="654.9" data-draw data-at="-1" data-dur="0.5"/>
+<line x1="722.6" y1="772.0" x2="759.2" y2="724.4" data-draw data-at="-1" data-dur="0.5"/>
+<line x1="752.1" y1="797.9" x2="829.9" y2="720.1" data-draw data-at="-1" data-dur="0.5"/>
+<line x1="778.0" y1="827.4" x2="825.6" y2="790.8" data-draw data-at="-1" data-dur="0.5"/>
+<line x1="799.8" y1="860.0" x2="895.1" y2="805.0" data-draw data-at="-1" data-dur="0.5"/>
+<line x1="817.2" y1="895.2" x2="872.6" y2="872.2" data-draw data-at="-1" data-dur="0.5"/>
+<line x1="829.8" y1="932.4" x2="936.0" y2="903.9" data-draw data-at="-1" data-dur="0.5"/>
+    </svg>
+    <div class="pintu" style="left:390px; top:760px">
+      <div class="silau" data-overlap-ok></div>
+      <svg class="cahaya" viewBox="-80 -60 460 560" style="left:-80px; top:-60px; width:460px; height:560px">
+        <defs>
+          <radialGradient id="g-cahaya" cx="150" cy="420" r="430" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#FFFFFF"/>
+            <stop offset="0.35" stop-color="#FFF3EC"/>
+            <stop offset="0.75" stop-color="#F8CFC6"/>
+            <stop offset="1" stop-color="#EE8F8B"/>
+          </radialGradient>
+        </defs>
+        <path d="M0 470 V170 C0 92 78 38 150 0 C222 38 300 92 300 170 V470 Z" fill="url(#g-cahaya)"/>
+      </svg>
+      <div class="lantai"></div>
+      <div class="daun-wrap"><div class="daun">
+        <svg viewBox="-80 -60 460 560" style="left:-80px; top:-60px; width:460px; height:560px">
+          <defs>
+            <linearGradient id="g-daun" x1="0" x2="1" y1="0" y2="0">
+              <stop offset="0" stop-color="#D9D3C9"/><stop offset="1" stop-color="#ECE8E1"/>
+            </linearGradient>
+          </defs>
+          <g stroke="#16110F" stroke-linejoin="round">
+            <path d="M0 470 V170 C0 92 78 38 150 0 C222 38 300 92 300 170 V470 Z" fill="url(#g-daun)" stroke-width="5"/>
+            <path d="M40 250 V185 C40 132 95 88 150 58 C205 88 260 132 260 185 V250 Z" fill="none" stroke-width="3"/>
+            <rect x="40" y="285" width="220" height="150" rx="6" fill="none" stroke-width="3"/>
+            <circle cx="268" cy="300" r="10" fill="#EFEDE8" stroke-width="3.5"/>
+          </g>
+        </svg>
+      </div></div>
+      <svg class="bingkai" viewBox="-80 -60 460 560" style="left:-80px; top:-60px; width:460px; height:560px">
+        <g fill="none" stroke="#16110F" stroke-linecap="round">
+          <path d="M-26 470 V170 C-26 78 62 14 150 -30 C238 14 326 78 326 170 V470" stroke-width="7"/>
+          <path d="M-12 470 V170 C-12 85 70 26 150 -15 C230 26 312 85 312 170 V470" stroke-width="2.5"/>
+          <path d="M-80 470 H380" stroke-width="5"/>
+        </g>
+      </svg>
+    </div>
+
+  </main>
+
+  <div class="captions" data-captions="../out/voice/words.json" data-max="5"></div>
+  <script src="../pintu.js"></script>
+</body>
+</html>
