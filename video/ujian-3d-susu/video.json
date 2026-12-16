@@ -1,0 +1,10 @@
+{
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "output": "out/nutricious-ujian.mp4",
+  "sfx": false,
+  "scenes": [
+    { "file": "scenes/01-tin.html", "duration": 5 }
+  ]
+}

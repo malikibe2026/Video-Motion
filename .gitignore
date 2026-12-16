@@ -47,3 +47,8 @@ video/ujian-3d/out/*
 !video/ujian-3d/out/rekod-r1-ujian-compressed.mp4
 !video/ujian-3d/out/thumbnail.png
 !video/ujian-3d/out/sheet.png
+video/ujian-3d-susu/out/*
+!video/ujian-3d-susu/out/nutricious-ujian.mp4
+!video/ujian-3d-susu/out/nutricious-ujian-compressed.mp4
+!video/ujian-3d-susu/out/thumbnail.png
+!video/ujian-3d-susu/out/sheet.png

@@ -96,3 +96,7 @@ semak sebelum siar ada dalam `video/ceramah-pintu/ringkasan.md` dan `README.md`.
 satu warna). Dibina dengan skill `motion-video` dan `lib three` (three.js), tanpa Blender: bentuk `ExtrudeGeometry`
 dan `RoundedBoxGeometry`, bahan `MeshPhysicalMaterial`, pencahayaan `RoomEnvironment`, dan UI skrin `CanvasTexture`
 yang bergerak. Produk dan jenamanya rekaan. Had dan cara ubah ada dalam `video/ujian-3d/README.md`.
+
+`video/ujian-3d-susu` memakai kaedah yang sama untuk produk sebenar (tin susu): label dibuka daripada satu gambar
+hadapan dengan `tools/buka-label.py` dan dibalut pada silinder; penutup, kerajang, sudu dan syiling nutrien dibina
+dalam kod. Senarai semak sebelum siar (hak jenama, dakwaan label) ada dalam README projek itu.

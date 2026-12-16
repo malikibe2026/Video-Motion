@@ -1,0 +1,275 @@
+<!doctype html>
+<!-- Babak ujian: tin Nutricious Plant Plus terurai di studio biru, three.js tanpa Blender.
+     Label = gambar pengguna yang dibuka (tools/buka-label.py). Penutup, kerajang dan sudu dibina dalam kod
+     (andaian lazim tin susu, belum disahkan). Nutrien pada syiling hanya yang tertulis pada label. -->
+<html lang="ms" class="light">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="../base.css">
+  <script src="../motion.js"></script>
+  <style>
+    :root { --ink: #0B2545; --fg: #fff; --bg: #2370C2; --muted: #CFE3F7; }
+    html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: var(--bg); }
+    /* Studio: biru jalur label, cerah di belakang tin, gelap di tepi dan di atas (tempat tajuk). */
+    .studio {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(68% 42% at 50% 60%, #6BB5F0 0%, rgba(107,181,240,0) 72%),
+        radial-gradient(125% 95% at 50% 58%, #3A8EDB 0%, #2370C2 58%, #134C93 100%);
+    }
+    #gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    .atas { position: absolute; left: 84px; right: 84px; top: 204px; display: grid; gap: 26px; }
+    .kicker { font-family: var(--mono); font-size: 30px; font-weight: 600; letter-spacing: 0.16em; color: #fff; }
+    .kicker b { display: inline-block; width: 14px; height: 14px; margin-right: 16px; border-radius: 50%; background: #FFD25A; vertical-align: 2px; }
+    .tajuk { margin: 0; font-family: var(--font); font-weight: 800; font-size: 116px; line-height: 0.98; letter-spacing: -0.04em; color: #fff; }
+    .tajuk span { display: block; }
+    .tajuk .emas { color: #FFD25A; }
+  </style>
+</head>
+<body>
+  <div class="studio"></div>
+  <canvas id="gl" width="1080" height="1920"></canvas>
+
+  <header class="atas">
+    <div class="kicker m" style="--in:fade; --t:-0.8s"><b></b>NUTRICIOUS PLANT PLUS · 850 G</div>
+    <h1 class="tajuk">
+      <span class="m" style="--in:rise; --t:2.45s">28 vitamin</span>
+      <span class="emas m" style="--in:rise; --t:2.7s">&amp; mineral.</span>
+    </h1>
+  </header>
+
+  <script type="importmap">{ "imports": { "three": "../lib/three/three.module.js", "three/addons/": "../lib/three/addons/" } }</script>
+  <script type="module">
+    import * as THREE from 'three';
+    import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+    import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+    // ---------- Pemapar ----------
+    const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('gl'), antialias: true, alpha: true, preserveDrawingBuffer: true });
+    renderer.setPixelRatio(1);
+    renderer.setSize(1080, 1920, false);
+    renderer.setClearColor(0x000000, 0);
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.NeutralToneMapping;   // warna label kekal setia
+    renderer.toneMappingExposure = 1.0;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+    const scene = new THREE.Scene();
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+    scene.environmentIntensity = 0.8;
+    const camera = new THREE.PerspectiveCamera(24, 1080 / 1920, 0.1, 80);
+
+    const utama = new THREE.DirectionalLight(0xffffff, 1.9);
+    utama.position.set(-3.5, 5, 7);
+    utama.castShadow = true;
+    utama.shadow.mapSize.set(2048, 2048);
+    Object.assign(utama.shadow.camera, { left: -3, right: 3, top: 4.5, bottom: -2.5, near: 1, far: 25 });
+    utama.shadow.bias = -0.0004;
+    utama.shadow.normalBias = 0.02;
+    scene.add(utama);
+    const tepi = new THREE.DirectionalLight(0xdcecff, 1.4);
+    tepi.position.set(4.5, 3, -5);
+    scene.add(tepi);
+    scene.add(new THREE.HemisphereLight(0xffffff, 0x2370c2, 0.6));
+
+    // ---------- Tekstur ----------
+    // PRNG tetap: hingar sama setiap render.
+    function prng(seed) { return () => { seed |= 0; seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+    function hingar(saiz, seed, titik, jejari, kabur) {
+      const cv = document.createElement('canvas'); cv.width = cv.height = saiz;
+      const c = cv.getContext('2d'), r = prng(seed);
+      c.fillStyle = '#808080'; c.fillRect(0, 0, saiz, saiz);
+      c.filter = `blur(${kabur}px)`;
+      for (let i = 0; i < titik; i++) {
+        const g = Math.round(60 + r() * 140);
+        c.fillStyle = `rgb(${g},${g},${g})`;
+        c.beginPath(); c.ellipse(r() * saiz, r() * saiz, jejari * (0.4 + r()), jejari * (0.2 + r() * 0.6), r() * Math.PI, 0, Math.PI * 2); c.fill();
+      }
+      const t = new THREE.CanvasTexture(cv); t.wrapS = t.wrapT = THREE.RepeatWrapping; return t;
+    }
+    const kedut = hingar(512, 7, 900, 26, 3);     // kerajang berkedut
+    const butir = hingar(512, 11, 5000, 5, 1);    // serbuk berbutir
+
+    const labelSiap = new THREE.TextureLoader().loadAsync('../assets/label.jpg').then((t) => {
+      t.colorSpace = THREE.SRGBColorSpace;
+      t.anisotropy = renderer.capabilities.getMaxAnisotropy();
+      return t;
+    });
+    __video.wait(Promise.all([labelSiap, document.fonts.load('800 110px Inter')]));
+
+    // ---------- Bahan ----------
+    const bahan = {
+      label: new THREE.MeshPhysicalMaterial({ roughness: 0.34, clearcoat: 0.75, clearcoatRoughness: 0.12 }),
+      perak: new THREE.MeshPhysicalMaterial({ color: 0xdde1e6, metalness: 1, roughness: 0.22 }),
+      dalam: new THREE.MeshPhysicalMaterial({ color: 0xc9ced4, metalness: 1, roughness: 0.35, side: THREE.BackSide }),
+      plastik: new THREE.MeshPhysicalMaterial({ color: 0xeef1f4, roughness: 0.36, clearcoat: 0.5, clearcoatRoughness: 0.2, side: THREE.DoubleSide }),
+      kerajang: new THREE.MeshPhysicalMaterial({ color: 0xe4e8ee, metalness: 1, roughness: 0.26, bumpMap: kedut, bumpScale: 1.4 }),
+      serbuk: new THREE.MeshPhysicalMaterial({ color: 0xf2ead8, roughness: 0.95, bumpMap: butir, bumpScale: 0.8 }),
+      sudu: new THREE.MeshPhysicalMaterial({ color: 0xf6f8fb, roughness: 0.3, clearcoat: 0.6, clearcoatRoughness: 0.15, side: THREE.DoubleSide }),
+      emas: new THREE.MeshPhysicalMaterial({ color: 0xe9b949, metalness: 1, roughness: 0.34, envMapIntensity: 0.55 }),
+    };
+    labelSiap.then((t) => { bahan.label.map = t; bahan.label.needsUpdate = true; });
+
+    // ---------- Model (unit: jejari tin = 1) ----------
+    const HB = 2.14;                       // tinggi badan berlabel
+    const ATAS = HB / 2;                   // bibir atas tin
+    const produk = new THREE.Group();      // condong + putar
+    scene.add(produk);
+    const tin = new THREE.Group();
+    produk.add(tin);
+
+    const lekuk = (geo, m, bayang = true) => { const o = new THREE.Mesh(geo, m); o.castShadow = bayang; o.receiveShadow = true; return o; };
+
+    // Badan: silinder terbuka, u = 0 di sisi kiri supaya separuh hadapan tekstur (u 0–0.5) menghadap kamera.
+    tin.add(lekuk(new THREE.CylinderGeometry(1, 1, HB, 180, 1, true, -Math.PI / 2, Math.PI * 2), bahan.label));
+    // Bibir atas, kaki bawah.
+    const bibir = lekuk(new THREE.TorusGeometry(1.0, 0.032, 16, 160), bahan.perak);
+    bibir.rotation.x = Math.PI / 2; bibir.position.y = ATAS; tin.add(bibir);
+    const kaki = lekuk(new THREE.CylinderGeometry(1.0, 0.985, 0.17, 160, 1, true), bahan.perak);
+    kaki.position.y = -ATAS - 0.085; tin.add(kaki);
+    const kakiBibir = lekuk(new THREE.TorusGeometry(0.975, 0.036, 16, 160), bahan.perak);
+    kakiBibir.rotation.x = Math.PI / 2; kakiBibir.position.y = -ATAS - 0.17; tin.add(kakiBibir);
+    const tapak = lekuk(new THREE.CircleGeometry(0.98, 96), bahan.perak);
+    tapak.rotation.x = Math.PI / 2; tapak.position.y = -ATAS - 0.17; tin.add(tapak);
+    // Dinding dalam dan permukaan serbuk.
+    const dinding = lekuk(new THREE.CylinderGeometry(0.99, 0.99, 0.14, 96, 1, true), bahan.dalam, false);
+    dinding.position.y = ATAS - 0.07; tin.add(dinding);
+    const gSerbuk = new THREE.CircleGeometry(0.985, 120, 0, Math.PI * 2);
+    {
+      const p = gSerbuk.attributes.position, r = prng(3);
+      const bonggol = Array.from({ length: 7 }, () => [r() * 1.4 - 0.7, r() * 1.4 - 0.7, 0.012 + r() * 0.02]);
+      for (let i = 0; i < p.count; i++) {
+        const x = p.getX(i), y = p.getY(i); let z = 0;
+        for (const [bx, by, bh] of bonggol) z += bh * Math.exp(-((x - bx) ** 2 + (y - by) ** 2) * 6);
+        p.setZ(i, z * (1 - Math.min(1, Math.hypot(x, y)) ** 4));
+      }
+      gSerbuk.computeVertexNormals();
+    }
+    const serbuk = lekuk(gSerbuk, bahan.serbuk, false);
+    serbuk.rotation.x = -Math.PI / 2; serbuk.position.y = ATAS - 0.06; tin.add(serbuk);
+
+    // Bahagian yang terurai: { g, rumah, keluar, putar, mula }
+    const bahagian = [];
+    function bahagianBaru(nama, rumah, keluar, putar, mula) {
+      const g = new THREE.Group(); g.name = nama; g.position.set(...rumah); produk.add(g);
+      bahagian.push({ g, rumah: new THREE.Vector3(...rumah), keluar: new THREE.Vector3(...keluar), putar, mula });
+      return g;
+    }
+
+    // Penutup plastik: profil larik (lathe) — skirt, bahu, cincin timbul, muka sedikit cekung.
+    {
+      const g = bahagianBaru('penutup', [0, ATAS, 0], [-0.08, 1.9, 0.05], [0.28, 0, 0.07], 0.55);
+      const pr = [[0, 0.1], [0.74, 0.1], [0.8, 0.118], [0.9, 0.122], [0.96, 0.112], [1.02, 0.1], [1.048, 0.075], [1.052, -0.04], [1.04, -0.055], [1.012, -0.055], [1.012, 0.07], [0, 0.085]]
+        .map(([x, y]) => new THREE.Vector2(x, y));
+      g.add(lekuk(new THREE.LatheGeometry(pr, 160), bahan.plastik));
+    }
+    // Kerajang pengedap + tab tarik di hadapan.
+    {
+      const g = bahagianBaru('kerajang', [0, ATAS + 0.004, 0], [0.12, 1.25, 0.04], [0.34, 0, -0.06], 0.7);
+      g.add(lekuk(new THREE.CylinderGeometry(0.985, 0.985, 0.008, 120), bahan.kerajang));
+      const tab = lekuk(new RoundedBoxGeometry(0.26, 0.012, 0.15, 2, 0.005), bahan.kerajang);
+      tab.position.set(0, 0.004, 0.95); g.add(tab);
+    }
+    // Sudu: mangkuk larik + pemegang, berisi serbuk. Rumah: tertanam dalam serbuk (tidak nampak).
+    {
+      const g = bahagianBaru('sudu', [-0.22, 0.32, 0], [0.12, 1.05, 0.1], [0.34, 0, 0.22], 0.85);
+      const pr = [[0, 0], [0.22, 0], [0.26, 0.02], [0.285, 0.34], [0.305, 0.36], [0.295, 0.372], [0.27, 0.355], [0.245, 0.035], [0.21, 0.016], [0, 0.016]]
+        .map(([x, y]) => new THREE.Vector2(x, y));
+      g.add(lekuk(new THREE.LatheGeometry(pr, 64), bahan.sudu));
+      const pemegang = lekuk(new RoundedBoxGeometry(0.72, 0.05, 0.11, 3, 0.022), bahan.sudu);
+      pemegang.position.set(0.29 + 0.34, 0.33, 0); pemegang.rotation.z = 0.12; g.add(pemegang);
+      const isi = lekuk(new THREE.SphereGeometry(0.29, 48, 16, 0, Math.PI * 2, 0, Math.PI / 2), bahan.serbuk, false);
+      isi.scale.y = 0.42; isi.position.y = 0.34; g.add(isi);
+    }
+
+    // ---------- Syiling nutrien (hanya yang tertulis pada label) ----------
+    const syilingGrp = new THREE.Group(); scene.add(syilingGrp);   // ikut kedudukan + condong produk, tanpa putaran
+    const nutrien = ['Ca', 'B12', 'Fe', 'D3', 'Zn', 'C', 'Mg', 'Se'];
+    const sasaran = [
+      [-1.36, 2.45, 0.15], [1.42, 2.1, -0.2], [-1.5, 1.45, -0.3], [1.3, 1.1, 0.5],
+      [-1.3, 0.45, 0.45], [1.5, 0.1, -0.1], [-1.46, -0.55, 0.0], [1.34, -0.8, 0.35],
+    ];
+    function mukaSyiling(teks) {
+      const cv = document.createElement('canvas'); cv.width = cv.height = 256;
+      const c = cv.getContext('2d');
+      const gr = c.createRadialGradient(110, 96, 10, 128, 128, 128);
+      gr.addColorStop(0, '#ffffff'); gr.addColorStop(0.7, '#EEF5FD'); gr.addColorStop(1, '#D3E5F8');
+      c.fillStyle = gr; c.beginPath(); c.arc(128, 128, 128, 0, Math.PI * 2); c.fill();
+      c.strokeStyle = '#1565C0'; c.lineWidth = 7; c.beginPath(); c.arc(128, 128, 112, 0, Math.PI * 2); c.stroke();
+      c.fillStyle = '#0F4FA0'; c.textAlign = 'center'; c.textBaseline = 'middle';
+      c.font = `800 ${teks.length > 2 ? 92 : 112}px Inter`; c.fillText(teks, 128, 136);
+      const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
+    }
+    const syiling = nutrien.map((n, i) => {
+      const luar = new THREE.Group(), dalam = new THREE.Group();
+      luar.add(dalam); syilingGrp.add(luar);
+      const badan = lekuk(new THREE.CylinderGeometry(0.26, 0.26, 0.06, 64), [bahan.emas, bahan.emas, bahan.emas]);
+      badan.rotation.x = Math.PI / 2; dalam.add(badan);
+      const muka = new THREE.Mesh(new THREE.CircleGeometry(0.232, 64), new THREE.MeshStandardMaterial({ roughness: 0.85, envMapIntensity: 0.2 }));
+      muka.position.z = 0.0312; dalam.add(muka);
+      const belakang = muka.clone(); belakang.rotation.y = Math.PI; belakang.position.z = -0.0312; dalam.add(belakang);
+      return { luar, dalam, muka, n, sasaran: new THREE.Vector3(...sasaran[i]), mula: 1.3 + i * 0.085, fasa: i * 0.9 };
+    });
+    let sedia = false;
+    function sediakanSyiling() { syiling.forEach((s) => { s.muka.material.map = mukaSyiling(s.n); s.muka.material.needsUpdate = true; }); }
+
+    // ---------- Masa ----------
+    const kekang = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+    const julat = (t, a, d) => kekang((t - a) / d);
+    const ioQuint = (x) => (x < 0.5 ? 16 * x ** 5 : 1 - Math.pow(-2 * x + 2, 5) / 2);
+    const ioKubik = (x) => (x < 0.5 ? 4 * x ** 3 : 1 - Math.pow(-2 * x + 2, 3) / 2);
+    const keluarKubik = (x) => 1 - Math.pow(1 - x, 3);
+    const lerp = (a, b, k) => a + (b - a) * k;
+    const mulut = new THREE.Vector3(0, ATAS - 0.05, 0);
+    const qInv = new THREE.Quaternion(), tmp = new THREE.Vector3();
+
+    __video.on((ms) => {
+      if (!sedia) { sediakanSyiling(); sedia = true; }
+      const t = ms / 1000;
+
+      // Tin berpusing perlahan sepanjang babak; kamera berundur dan naik ketika terurai.
+      const buka = ioKubik(julat(t, 0.25, 1.6));
+      const condong = 0.1;
+      const apung = 0.02 * Math.sin(t * 2.1);
+      produk.rotation.set(condong, -0.24 + 0.2 * ioKubik(julat(t, 0, 2.6)) + 0.025 * t, 0);
+      produk.position.set(0, apung, 0);
+      syilingGrp.rotation.set(condong, 0, 0);
+      syilingGrp.position.copy(produk.position);
+
+      const jarak = lerp(12.5, 22.5, buka);
+      const sasarY = lerp(0.11, 1.37, buka);
+      const elev = 0.16;
+      camera.position.set(0, sasarY + jarak * Math.sin(elev), jarak * Math.cos(elev));
+      camera.lookAt(0, sasarY, 0);
+      camera.updateMatrixWorld();
+
+      bahagian.forEach((b, i) => {
+        const p = ioKubik(julat(t, b.mula, 1.4));
+        const fl = Math.sin(t * 2.4 + i * 1.7) * 0.025 * p;
+        b.g.position.set(b.rumah.x + b.keluar.x * p, b.rumah.y + b.keluar.y * p + fl, b.rumah.z + b.keluar.z * p);
+        b.g.rotation.set(b.putar[0] * p, b.putar[1] * p + 0.05 * Math.sin(t * 1.3 + i) * p, b.putar[2] * p);
+      });
+
+      // Syiling: keluar dari mulut tin dalam lengkung, kemudian terapung dan menghadap kamera.
+      syilingGrp.updateMatrixWorld();
+      qInv.copy(syilingGrp.quaternion).invert();
+      syiling.forEach((s) => {
+        const k = julat(t, s.mula, 0.85);
+        s.luar.visible = k > 0;
+        if (!s.luar.visible) return;
+        const e = keluarKubik(k);
+        tmp.lerpVectors(mulut, s.sasaran, e);
+        tmp.y += Math.sin(Math.PI * e) * 0.55 + 0.04 * Math.sin(t * 2.2 + s.fasa) * e;
+        s.luar.position.copy(tmp);
+        s.luar.scale.setScalar(0.25 + 0.75 * e);
+        s.luar.quaternion.copy(qInv).multiply(camera.quaternion);
+        s.dalam.rotation.set(0.12 * Math.sin(t * 1.7 + s.fasa), 0.45 * Math.sin(t * 1.4 + s.fasa) + (1 - e) * 3.2, 0);
+      });
+
+      renderer.render(scene, camera);
+    });
+  </script>
+</body>
+</html>
