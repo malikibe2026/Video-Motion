@@ -89,3 +89,10 @@ suara bacaan dan sari kata yang ikut masa suara (dalam video dan fail `.srt`/`.v
 oleh `transcribe` dan `tools/timeline.mjs` daripada suara. Setiap bab memakai gaya repo yang berlainan dalam satu palet Newsprint:
 Newsprint, Manim (kapur), Glass, Tech (garis cahaya) dan carta gaya `statistik-ujian`. Ringkasan bertulis dan senarai
 semak sebelum siar ada dalam `video/ceramah-pintu/ringkasan.md` dan `README.md`.
+
+### Contoh guna: produk 3D terurai "Rekod R1"
+
+`video/ujian-3d` ialah babak ujian 5 saat, 9:16, gaya iklan produk 3D (pandangan terurai di atas latar studio
+satu warna). Dibina dengan skill `motion-video` dan `lib three` (three.js), tanpa Blender: bentuk `ExtrudeGeometry`
+dan `RoundedBoxGeometry`, bahan `MeshPhysicalMaterial`, pencahayaan `RoomEnvironment`, dan UI skrin `CanvasTexture`
+yang bergerak. Produk dan jenamanya rekaan. Had dan cara ubah ada dalam `video/ujian-3d/README.md`.

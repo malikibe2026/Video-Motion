@@ -1,0 +1,310 @@
+<!doctype html>
+<!-- Babak ujian gaya: pandangan terurai produk di studio oren, three.js tanpa Blender.
+     Produk "Rekod R1" ialah rekaan: tablet lasak kerja luar. Semua bentuk dibina dalam kod. -->
+<html lang="ms" class="light">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="../base.css">
+  <script src="../motion.js"></script>
+  <style>
+    :root { --ink: #1A0A04; --fg: var(--ink); --bg: #E8622A; --muted: #4A1E0C; }
+    html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: var(--bg); }
+    /* Studio: satu warna jenama, lebih terang di belakang produk, gelap di tepi. */
+    .studio {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(70% 46% at 50% 60%, #F58547 0%, rgba(245,133,71,0) 70%),
+        radial-gradient(120% 90% at 50% 50%, #E8622A 0%, #D9511D 62%, #B53D14 100%);
+    }
+    #gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    .atas { position: absolute; left: 84px; right: 84px; top: 204px; display: grid; gap: 26px; }
+    .kicker { font-family: var(--mono); font-size: 30px; font-weight: 600; letter-spacing: 0.16em; color: var(--ink); }
+    .kicker b { display: inline-block; width: 14px; height: 14px; margin-right: 16px; border-radius: 50%; background: #fff; vertical-align: 2px; }
+    .tajuk { margin: 0; font-family: var(--font); font-weight: 800; font-size: 110px; line-height: 0.98; letter-spacing: -0.04em; color: var(--ink); }
+    .tajuk span { display: block; }
+    .tajuk .putih { color: #fff; }
+  </style>
+</head>
+<body>
+  <div class="studio"></div>
+  <canvas id="gl" width="1080" height="1920"></canvas>
+
+  <header class="atas">
+    <div class="kicker m" style="--in:fade; --t:-0.8s"><b></b>REKOD R1 · PERANTI KERJA LUAR</div>
+    <h1 class="tajuk">
+      <span class="m" style="--in:rise; --t:2.55s">Satu peranti.</span>
+      <span class="putih m" style="--in:rise; --t:2.8s">Semua data.</span>
+    </h1>
+  </header>
+
+  <script type="importmap">{ "imports": { "three": "../lib/three/three.module.js", "three/addons/": "../lib/three/addons/" } }</script>
+  <script type="module">
+    import * as THREE from 'three';
+    import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+    import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+    // Fon untuk teks yang dilukis dalam skrin (kanvas): tunggu sebelum bingkai 0.
+    __video.wait(Promise.all([
+      document.fonts.load('800 64px Inter'), document.fonts.load('600 40px Inter'),
+      document.fonts.load('500 32px Inter'), document.fonts.load('600 30px "JetBrains Mono"'),
+    ]));
+
+    // ---------- Pemapar ----------
+    const kanvas = document.getElementById('gl');
+    const renderer = new THREE.WebGLRenderer({ canvas: kanvas, antialias: true, alpha: true, preserveDrawingBuffer: true });
+    renderer.setPixelRatio(1);
+    renderer.setSize(1080, 1920, false);
+    renderer.setClearColor(0x000000, 0);
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.05;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+    const scene = new THREE.Scene();
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+    scene.environmentIntensity = 0.75;
+
+    const camera = new THREE.PerspectiveCamera(24, 1080 / 1920, 0.1, 60);
+
+    // Cahaya studio: utama lembut dari kiri atas, tepi dari belakang kanan, pantulan oren dari bawah.
+    const utama = new THREE.DirectionalLight(0xffffff, 2.4);
+    utama.position.set(-3.2, 5.5, 6);
+    utama.castShadow = true;
+    utama.shadow.mapSize.set(2048, 2048);
+    Object.assign(utama.shadow.camera, { left: -2.6, right: 2.6, top: 2.6, bottom: -2.6, near: 1, far: 20 });
+    utama.shadow.bias = -0.0004;
+    utama.shadow.normalBias = 0.02;
+    scene.add(utama);
+    const tepi = new THREE.DirectionalLight(0xffe2cf, 1.6);
+    tepi.position.set(4.5, 2.5, -4);
+    scene.add(tepi);
+    scene.add(new THREE.HemisphereLight(0xffffff, 0xe8622a, 0.55));
+
+    // ---------- Bahan ----------
+    const bahan = {
+      kaca: new THREE.MeshPhysicalMaterial({ color: 0x0b0b0d, roughness: 0.08, clearcoat: 1, clearcoatRoughness: 0.04 }),
+      aluminium: new THREE.MeshPhysicalMaterial({ color: 0xbfc2c8, metalness: 1, roughness: 0.3 }),
+      magnesium: new THREE.MeshPhysicalMaterial({ color: 0x8d9097, metalness: 0.85, roughness: 0.48 }),
+      getah: new THREE.MeshPhysicalMaterial({ color: 0x2a2a2e, roughness: 0.78 }),
+      grafit: new THREE.MeshPhysicalMaterial({ color: 0x242427, roughness: 0.55, clearcoat: 0.25, clearcoatRoughness: 0.5 }),
+      grafit2: new THREE.MeshPhysicalMaterial({ color: 0x313136, roughness: 0.62 }),
+      pcb: new THREE.MeshPhysicalMaterial({ color: 0x1d2724, roughness: 0.5, clearcoat: 0.5, clearcoatRoughness: 0.3 }),
+      cip: new THREE.MeshPhysicalMaterial({ color: 0x141416, roughness: 0.35 }),
+      tembaga: new THREE.MeshPhysicalMaterial({ color: 0xe0915a, metalness: 1, roughness: 0.2 }),
+      emas: new THREE.MeshPhysicalMaterial({ color: 0xd8b46a, metalness: 1, roughness: 0.25 }),
+      oren: new THREE.MeshPhysicalMaterial({ color: 0xe1561e, roughness: 0.42, clearcoat: 0.6, clearcoatRoughness: 0.25 }),
+    };
+
+    // ---------- Bentuk ----------
+    const W = 1.0, H = 1.62;
+    function segiBulat(w, h, r) {
+      const s = new THREE.Shape(), x = w / 2, y = h / 2;
+      s.moveTo(-x + r, -y); s.lineTo(x - r, -y); s.absarc(x - r, -y + r, r, -Math.PI / 2, 0);
+      s.lineTo(x, y - r); s.absarc(x - r, y - r, r, 0, Math.PI / 2);
+      s.lineTo(-x + r, y); s.absarc(-x + r, y - r, r, Math.PI / 2, Math.PI);
+      s.lineTo(-x, -y + r); s.absarc(-x + r, -y + r, r, Math.PI, 1.5 * Math.PI);
+      return s;
+    }
+    // Kepingan nipis bersudut bulat (sudut besar, tebal kecil), berpusat pada z = 0.
+    function kepingan(w, h, d, r, mat, lubang = null, bevel = 0.006) {
+      const s = segiBulat(w - 2 * bevel, h - 2 * bevel, r);
+      if (lubang) s.holes.push(segiBulat(...lubang));
+      const g = new THREE.ExtrudeGeometry(s, { depth: d - 2 * bevel, bevelEnabled: true, bevelThickness: bevel, bevelSize: bevel, bevelSegments: 3, curveSegments: 14 });
+      g.translate(0, 0, -(d - 2 * bevel) / 2);
+      return bayang(new THREE.Mesh(g, mat));
+    }
+    const kotak = (w, h, d, r, mat) => bayang(new THREE.Mesh(new RoundedBoxGeometry(w, h, d, 3, r), mat));
+    function bayang(m) { m.castShadow = true; m.receiveShadow = true; return m; }
+    function letak(m, x, y, z) { m.position.set(x, y, z); return m; }
+
+    // Tekstur kanvas (teks dan logo dilukis dengan fon tempatan).
+    function teksturKanvas(w, h) {
+      const c = document.createElement('canvas'); c.width = w; c.height = h;
+      const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
+      return { c, ctx: c.getContext('2d'), t };
+    }
+    function rr(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); }
+
+    // ---------- Bahagian ----------
+    const produk = new THREE.Group();
+    scene.add(produk);
+    const bahagian = [];
+    function bahagianBaru(nama, z, keluar, putar, lewat) {
+      const g = new THREE.Group(); g.position.z = z; produk.add(g);
+      bahagian.push({ nama, g, z, keluar: new THREE.Vector3(...keluar), putar, lewat });
+      return g;
+    }
+
+    // 1. Skrin: kaca hitam dan UI banci.
+    const layar = bahagianBaru('layar', 0.052, [0.04, -0.3, 0.78], [0.04, -0.08, 0.0], 0.0);
+    layar.add(kepingan(W - 0.05, H - 0.05, 0.026, 0.075, bahan.kaca));
+    const ui = teksturKanvas(900, 1500);
+    const satah = new THREE.Mesh(new THREE.PlaneGeometry(0.86, 1.4333), new THREE.MeshBasicMaterial({ map: ui.t, transparent: true, toneMapped: false }));
+    satah.position.z = 0.0142;
+    layar.add(satah);
+
+    // 2. Stylus di sisi kanan.
+    const pen = bahagianBaru('pen', 0, [0.16, -0.06, 0.86], [0.08, 0, 0.26], 0.06);
+    pen.position.x = W / 2 + 0.075;
+    pen.add(bayang(new THREE.Mesh(new THREE.CylinderGeometry(0.026, 0.026, 0.84, 32), bahan.aluminium)));
+    pen.add(letak(bayang(new THREE.Mesh(new THREE.CylinderGeometry(0.029, 0.029, 0.11, 32), bahan.oren)), 0, 0.46, 0));
+    pen.add(letak(bayang(new THREE.Mesh(new THREE.CylinderGeometry(0.026, 0.004, 0.09, 32), bahan.grafit)), 0, -0.465, 0));
+
+    // 3. Rangka aluminium dengan pelindung sudut getah.
+    const rangka = bahagianBaru('rangka', 0, [0, -0.08, 0.26], [0, 0.03, 0], 0.1);
+    rangka.add(kepingan(W + 0.02, H + 0.02, 0.078, 0.1, bahan.aluminium, [W - 0.05, H - 0.05, 0.08], 0.008));
+    rangka.add(letak(kepingan(W - 0.05, H - 0.05, 0.014, 0.08, bahan.magnesium, [0.7, 0.92, 0.04]), 0, 0, -0.024));
+    for (const sy of [0.62, -0.62]) rangka.add(letak(kotak(0.5, 0.05, 0.02, 0.01, bahan.aluminium), 0, sy, -0.012));
+    for (const sx of [-1, 1]) for (const sy of [-1, 1]) rangka.add(letak(kotak(0.2, 0.2, 0.104, 0.04, bahan.getah), sx * (W / 2 - 0.045), sy * (H / 2 - 0.045), 0));
+    rangka.add(letak(kotak(0.03, 0.2, 0.04, 0.012, bahan.aluminium), W / 2 + 0.018, 0.32, 0));
+
+    // 4. Papan litar dengan penyebar haba tembaga.
+    const papan = bahagianBaru('papan', -0.012, [-0.02, 0.12, -0.32], [0, 0.06, -0.02], 0.16);
+    papan.add(kepingan(W - 0.13, H - 0.22, 0.016, 0.05, bahan.pcb));
+    papan.add(letak(kepingan(0.42, 0.5, 0.02, 0.04, bahan.tembaga), 0.1, 0.27, 0.018));
+    papan.add(letak(kotak(0.18, 0.18, 0.022, 0.006, bahan.cip), -0.24, 0.32, 0.019));
+    for (let i = 0; i < 3; i++) papan.add(letak(kotak(0.12, 0.2, 0.018, 0.005, bahan.cip), -0.24 + i * 0.16, -0.12, 0.017));
+    for (let i = 0; i < 9; i++) papan.add(letak(kotak(0.03, 0.07, 0.008, 0.003, bahan.emas), -0.2 + i * 0.05, -0.56, 0.012));
+
+    // 5. Bateri oren dengan label.
+    const bateri = bahagianBaru('bateri', -0.035, [-0.14, 0.3, -0.78], [0, 0.1, 0.04], 0.22);
+    bateri.add(kotak(0.74, 0.96, 0.05, 0.018, bahan.oren));
+    const label = teksturKanvas(640, 380);
+    const labelSatah = new THREE.Mesh(new THREE.PlaneGeometry(0.6, 0.356), new THREE.MeshStandardMaterial({ map: label.t, transparent: true, roughness: 0.6 }));
+    labelSatah.position.set(0, 0.12, 0.026); labelSatah.receiveShadow = true;
+    bateri.add(labelSatah);
+    bateri.add(letak(kotak(0.16, 0.05, 0.02, 0.006, bahan.grafit), 0.2, 0.47, 0.0));
+
+    // 6. Penutup belakang: cangkerang grafit, rusuk dan logo.
+    const belakang = bahagianBaru('belakang', -0.07, [-0.04, 0.5, -1.22], [0, 0.12, -0.02], 0.28);
+    belakang.add(kepingan(W, H, 0.05, 0.11, bahan.grafit));
+    belakang.add(letak(kepingan(W - 0.12, H - 0.12, 0.012, 0.075, bahan.grafit2), 0, 0, 0.026));
+    for (let i = 0; i < 7; i++) belakang.add(letak(kotak(0.62, 0.016, 0.014, 0.006, bahan.grafit), 0, -0.6 + i * 0.075, 0.036));
+    const logo = teksturKanvas(256, 256);
+    const logoSatah = new THREE.Mesh(new THREE.PlaneGeometry(0.22, 0.22), new THREE.MeshStandardMaterial({ map: logo.t, transparent: true, roughness: 0.4 }));
+    logoSatah.position.set(0, 0.36, 0.034);
+    belakang.add(logoSatah);
+
+    // ---------- Lukisan kanvas ----------
+    const ORN = '#E8622A', INK = '#1A0A04', LEMBUT = '#7A6258';
+    function lukisLogo(ctx, x, y, s, latar, huruf) {
+      ctx.fillStyle = latar; rr(ctx, x, y, s, s, s * 0.26); ctx.fill();
+      ctx.fillStyle = huruf; ctx.font = `800 ${s * 0.68}px Inter`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText('R', x + s / 2 + s * 0.02, y + s / 2 + s * 0.03);
+    }
+    function lukisStatik() {
+      const a = label.ctx; a.clearRect(0, 0, 640, 380);
+      a.fillStyle = '#FBF4EF'; rr(a, 0, 0, 640, 380, 34); a.fill();
+      lukisLogo(a, 40, 40, 110, ORN, '#fff');
+      a.textAlign = 'left'; a.textBaseline = 'alphabetic';
+      a.fillStyle = INK; a.font = '800 70px Inter'; a.fillText('REKOD', 176, 120);
+      a.fillStyle = LEMBUT; a.font = '600 30px "JetBrains Mono"'; a.fillText('R1 · BATERI', 180, 160);
+      a.fillStyle = INK; a.fillRect(40, 214, 560, 4);
+      a.font = '600 30px "JetBrains Mono"'; a.fillStyle = INK; a.fillText('BOLEH GANTI DI LAPANGAN', 40, 280);
+      a.fillStyle = LEMBUT; a.fillText('BACA PANDUAN SEBELUM GUNA', 40, 330);
+      label.t.needsUpdate = true;
+      const b = logo.ctx; b.clearRect(0, 0, 256, 256); lukisLogo(b, 8, 8, 240, ORN, '#fff'); logo.t.needsUpdate = true;
+    }
+
+    const kekang = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+    const julat = (t, a, d) => kekang((t - a) / d);
+    const ioQuint = (x) => (x < 0.5 ? 16 * x ** 5 : 1 - Math.pow(-2 * x + 2, 5) / 2);
+    const keluarExpo = (x) => (x >= 1 ? 1 : 1 - Math.pow(2, -10 * x));
+    const ioKubik = (x) => (x < 0.5 ? 4 * x ** 3 : 1 - Math.pow(-2 * x + 2, 3) / 2);
+
+    function lukisUI(t) {
+      const c = ui.ctx, w = 900, h = 1500;
+      c.clearRect(0, 0, w, h);
+      c.save(); rr(c, 0, 0, w, h, 64); c.clip();
+      c.fillStyle = '#FFF7F2'; c.fillRect(0, 0, w, h);
+      const g = c.createLinearGradient(0, 0, 0, 560); g.addColorStop(0, '#F07A3E'); g.addColorStop(1, '#E2561E');
+      c.fillStyle = g; c.fillRect(0, 0, w, 560);
+      // Bar status.
+      c.fillStyle = '#fff'; c.textBaseline = 'alphabetic'; c.textAlign = 'left'; c.font = '600 36px Inter'; c.fillText('08:15', 60, 74);
+      for (let i = 0; i < 4; i++) { c.globalAlpha = i < 3 ? 1 : 0.45; c.fillRect(700 + i * 18, 70 - (i + 1) * 9, 11, (i + 1) * 9); }
+      c.globalAlpha = 1; c.strokeStyle = '#fff'; c.lineWidth = 3; rr(c, 790, 44, 56, 28, 7); c.stroke(); c.fillRect(795, 49, 38, 18);
+      // Jenama dan tajuk.
+      lukisLogo(c, 60, 130, 104, '#fff', ORN);
+      c.textAlign = 'left'; c.fillStyle = '#fff'; c.font = '800 62px Inter'; c.fillText('Rekod', 190, 186);
+      c.globalAlpha = 0.86; c.font = '500 34px Inter'; c.fillText('Banci Isi Rumah', 192, 230); c.globalAlpha = 1;
+      // Kad kemajuan.
+      c.shadowColor = 'rgba(120,40,10,0.18)'; c.shadowBlur = 30; c.shadowOffsetY = 10;
+      c.fillStyle = '#fff'; rr(c, 44, 290, w - 88, 470, 44); c.fill();
+      c.shadowColor = 'transparent';
+      const peratus = 78 + 14 * keluarExpo(julat(t, 0.2, 3.4));
+      const cx = 250, cy = 525, r = 150;
+      c.lineCap = 'round'; c.lineWidth = 34;
+      c.strokeStyle = '#F7DCCD'; c.beginPath(); c.arc(cx, cy, r, 0, Math.PI * 2); c.stroke();
+      c.strokeStyle = ORN; c.beginPath(); c.arc(cx, cy, r, -Math.PI / 2, -Math.PI / 2 + (Math.PI * 2 * peratus) / 100); c.stroke();
+      c.textAlign = 'center'; c.fillStyle = INK; c.font = '800 86px Inter'; c.fillText(`${Math.round(peratus)}%`, cx, cy + 22);
+      c.fillStyle = LEMBUT; c.font = '500 30px Inter'; c.fillText('selesai', cx, cy + 66);
+      const siap = Math.round(33 + 4 * keluarExpo(julat(t, 0.2, 3.4)));
+      c.textAlign = 'left'; c.fillStyle = INK; c.font = '700 40px Inter'; c.fillText('Blok 0412', 470, 380);
+      c.fillStyle = LEMBUT; c.font = '500 28px Inter'; c.fillText('Kawasan 3 · Hari 4', 470, 420);
+      c.fillStyle = LEMBUT; c.font = '600 26px "JetBrains Mono"'; c.fillText('DIHANTAR', 470, 500); c.fillText('BAKI', 470, 620);
+      c.fillStyle = INK; c.font = '800 72px Inter'; c.fillText(String(siap), 470, 572);
+      c.fillStyle = ORN; c.fillText(String(40 - siap), 470, 692);
+      // Senarai isi rumah: baris baharu meluncur masuk bila nombor bertambah.
+      const masuk = ioKubik(julat(t, 1.7, 0.6));
+      const baris = ['IR-0412-037', 'IR-0412-036', 'IR-0412-035', 'IR-0412-034'];
+      c.save(); c.beginPath(); c.rect(0, 800, w, 450); c.clip();
+      baris.forEach((nama, i) => {
+        const y = 806 + (i - 1 + masuk) * 112;
+        const baru = i === 0;
+        c.globalAlpha = baru ? masuk : 1;
+        c.fillStyle = baru ? '#FDE8DC' : '#fff'; rr(c, 44, y, w - 88, 96, 26); c.fill();
+        c.fillStyle = ORN; c.beginPath(); c.arc(104, y + 48, 24, 0, Math.PI * 2); c.fill();
+        c.strokeStyle = '#fff'; c.lineWidth = 6; c.beginPath(); c.moveTo(92, y + 48); c.lineTo(101, y + 58); c.lineTo(117, y + 38); c.stroke();
+        c.fillStyle = INK; c.font = '600 36px Inter'; c.textAlign = 'left'; c.fillText(nama, 150, y + 61);
+        c.fillStyle = baru ? ORN : LEMBUT; c.font = '600 26px "JetBrains Mono"'; c.textAlign = 'right'; c.fillText(baru ? 'BARU' : 'DIHANTAR', w - 80, y + 58);
+      });
+      c.restore(); c.globalAlpha = 1;
+      // Butang.
+      c.fillStyle = INK; rr(c, 44, 1300, w - 88, 120, 36); c.fill();
+      c.fillStyle = '#fff'; c.textAlign = 'center'; c.font = '700 42px Inter'; c.fillText('Hantar data  →', w / 2, 1376);
+      // Kilauan merentas kaca.
+      const k = julat(t, 0.15, 1.1);
+      if (k > 0 && k < 1) {
+        const x = -500 + ioKubik(k) * 1900;
+        const kg = c.createLinearGradient(x - 220, 0, x + 220, 300);
+        kg.addColorStop(0, 'rgba(255,255,255,0)'); kg.addColorStop(0.5, 'rgba(255,255,255,0.28)'); kg.addColorStop(1, 'rgba(255,255,255,0)');
+        c.fillStyle = kg; c.fillRect(0, 0, w, h);
+      }
+      c.restore();
+      ui.t.needsUpdate = true;
+    }
+
+    // ---------- Gerak ----------
+    let sedia = false;
+    const fasa = [0, 1.3, 2.1, 3.4, 4.2, 5.1];
+    __video.on((ms) => {
+      if (!sedia) { lukisStatik(); sedia = true; }
+      const t = ms / 1000;
+      lukisUI(t);
+
+      // Produk berpusing perlahan; kamera bermula dekat (thumbnail penuh) dan berundur ketika produk terurai.
+      const buka = ioKubik(julat(t, 0.7, 2.2));
+      produk.rotation.set(-0.02, 0.34 + 0.26 * buka + 0.03 * t, -0.03);
+      produk.position.set(-0.10 * buka, -0.05 - 0.42 * buka + 0.012 * Math.sin(t * 2.2), 0);
+      const jarak = 6.4 + 5.5 * buka;
+      camera.position.set(0, 0.11 * jarak, jarak);
+      camera.lookAt(0, -0.08 - 0.12 * buka, 0);
+
+      bahagian.forEach((b, i) => {
+        const p = ioQuint(julat(t, 0.9 + b.lewat, 1.35));
+        const apung = Math.sin(t * 2.6 + fasa[i]) * 0.014 * p;
+        b.g.position.set(
+          (b.nama === 'pen' ? W / 2 + 0.075 : 0) + b.keluar.x * p,
+          b.keluar.y * p + apung,
+          b.z + b.keluar.z * p,
+        );
+        b.g.rotation.set(b.putar[0] * p, b.putar[1] * p, b.putar[2] * p + Math.sin(t * 1.9 + fasa[i]) * 0.008 * p);
+      });
+
+      renderer.render(scene, camera);
+    });
+  </script>
+</body>
+</html>
